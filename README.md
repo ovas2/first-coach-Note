@@ -4,4 +4,4 @@
 
 - 기획서: [docs/PLAN.md](docs/PLAN.md)
 - 화면 시안(프로토타입): [prototype/index.html](prototype/index.html) — 크롬·엣지에서 열고 경기 영상 파일을 끌어다 놓으면 바로 써볼 수 있음
-- 현재 단계: 기획 v0.2 + 화면 시안
+- 현재 단계: 기획 v0.3 + 화면 시안 v0.3
