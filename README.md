@@ -4,4 +4,5 @@
 
 - 기획서: [docs/PLAN.md](docs/PLAN.md)
 - 화면 시안(프로토타입): [prototype/index.html](prototype/index.html) — 크롬·엣지에서 열고 경기 영상 파일을 끌어다 놓으면 바로 써볼 수 있음
-- 현재 단계: 기획 v0.5 + 화면 시안 v0.5 (분석 + 프레젠테이션 모드, 정지 그림·자막)
+- MVP 설계서: [docs/MVP.md](docs/MVP.md) — Windows 설치형 앱 (Electron + FFmpeg), 개발 순서 M0~M5
+- 현재 단계: 시안 v0.5 확인 완료 → **MVP 설계 v1.0** (다음: M0 뼈대)
