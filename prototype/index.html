@@ -103,7 +103,29 @@ body.present .badge.ice{display:none}
 .pcs{display:flex;flex-wrap:wrap;gap:5px}
 .textin{position:absolute;z-index:5;width:320px;height:36px;padding:0 10px;border:2px solid var(--ink);border-radius:6px;background:#000;font-size:16px}
 .transport{flex:none;background:var(--p1);border-top:1px solid var(--line);padding:6px 12px 8px}
-.tl{position:relative;height:60px;cursor:pointer;user-select:none;touch-action:none}
+.tl{position:relative;height:60px;cursor:pointer;user-select:none;touch-action:none;overflow:hidden}
+.tcut{position:absolute;inset:0;pointer-events:none;display:none}
+body.trimming .tcut{display:block}
+.tcut i{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,rgba(0,0,0,.78) 0 6px,rgba(60,14,14,.78) 6px 12px)}
+.tcut b{position:absolute;top:0;bottom:0;width:16px;margin-left:-8px;pointer-events:auto;cursor:ew-resize;touch-action:none}
+.tcut b::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:4px;background:#fff;border-radius:2px;box-shadow:0 0 0 1px #000}
+.tcut b::after{content:attr(data-l);position:absolute;top:1px;padding:0 4px;border-radius:3px;background:#fff;color:#0c1016;font-size:11px;font-weight:700;white-space:nowrap}
+.tcut b[data-th=a]::after{left:11px}
+.tcut b[data-th=b]::after{right:11px}
+.trimbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 10px;margin-bottom:6px;border:1px solid var(--slow);border-radius:8px;background:rgba(76,201,240,.07)}
+.trimbar[hidden]{display:none}
+.trimbar>span{display:inline-flex;align-items:center;gap:6px}
+.trimbar .tlen{color:var(--mute)}
+.trimbar .tlen b{color:var(--ink)}
+.trimbar .tlen em{font-style:normal;color:#f5d76e}
+.tchip{height:28px;padding:0 8px;border:1px solid var(--line);border-radius:5px;background:var(--bg);font-variant-numeric:tabular-nums;font-weight:700}
+.tchip:hover{border-color:var(--ink)}
+.trimbar .btn{height:30px}
+.trimd{color:var(--slow)}
+.modal.cfm{z-index:40}
+.modal.cfm .card{width:min(460px,100%)}
+.modal.cfm p{white-space:pre-line}
+.btn.danger{background:#e5484d;border-color:#e5484d;color:#fff;font-weight:700}
 .ticks{position:absolute;left:0;right:0;top:0;height:16px;color:var(--mute);font-size:12px}
 .ticks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
 .ticks span:first-child{transform:none}
@@ -358,11 +380,12 @@ body.present .app{grid-template-rows:minmax(0,1fr)}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#8fbbe0" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="#ff4136"/></svg>Coach Note <small>프로토타입 v0.6</small></div>
+  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#8fbbe0" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="#ff4136"/></svg>Coach Note <small>프로토타입 v0.7</small></div>
   <div class="game" id="game">영상을 열면 파일 정보가 여기에 표시됩니다</div>
   <div class="acts">
     <button class="btn pri" id="openBtn">영상 열기</button>
     <button class="btn" id="sampleBtn">샘플 이벤트</button>
+    <button class="btn" id="trimBtn" title="경기 시작 전·끝난 뒤의 필요 없는 부분 잘라내기">✂ 앞뒤 자르기</button>
     <button class="btn" id="presentBtn">프레젠테이션 모드</button>
     <button class="btn" id="viewBtn">보기 설정</button>
     <button class="btn" id="helpBtn">단축키</button>
@@ -393,7 +416,16 @@ body.present .app{grid-template-rows:minmax(0,1fr)}
       <nav class="tools" id="tools" aria-label="그리기 도구"></nav>
     </div>
     <div class="transport">
-      <div class="tl" id="tl" title="클릭하거나 끌어서 이동 · 휠로 앞뒤 이동"><div class="ticks" id="ticks"></div><div class="lane lr" id="lr"></div><div class="lane li" id="li"></div><div class="lane le" id="le"></div><div class="slows" id="slows"></div><div class="marks" id="marks"></div><div class="pend" id="pend"></div><div class="head" id="head"></div></div>
+      <div class="trimbar" id="trimBar" hidden title="재생바의 흰 막대(시작·끝)를 끌거나, 영상을 첫 페이스오프 장면에 맞춘 뒤 [지금 위치로]. ← → = 1프레임. 원본 파일은 그대로 두고 잘라낸 부분만 숨깁니다.">
+        <b>✂ 앞뒤 자르기</b>
+        <span>경기 시작 <button class="tchip" id="trA" title="눌러서 그 장면 보기"></button><button class="chip" id="trSetA" title="지금 영상 위치를 경기 시작으로">지금 위치로</button></span>
+        <span>경기 끝 <button class="tchip" id="trB" title="눌러서 그 장면 보기"></button><button class="chip" id="trSetB" title="지금 영상 위치를 경기 끝으로">지금 위치로</button></span>
+        <span class="tlen" id="trLen"></span>
+        <span class="sp"></span>
+        <button class="chip" id="trAll" title="잘라낸 부분 없이 영상 전체로">자르기 없애기</button>
+        <button class="btn" id="trCancel">취소</button><button class="btn pri" id="trOk">자르기 적용</button>
+      </div>
+      <div class="tl" id="tl" title="클릭하거나 끌어서 이동 · 휠로 앞뒤 이동"><div class="ticks" id="ticks"></div><div class="lane lr" id="lr"></div><div class="lane li" id="li"></div><div class="lane le" id="le"></div><div class="slows" id="slows"></div><div class="marks" id="marks"></div><div class="pend" id="pend"></div><div class="head" id="head"></div><div class="tcut" id="tcut"><i id="tcA"></i><i id="tcB"></i><b data-th="a" data-l="시작" title="경기 시작 — 끌어서 조정"></b><b data-th="b" data-l="끝" title="경기 끝 — 끌어서 조정"></b></div></div>
       <div class="ctrl">
         <button class="ic" id="prevEv" title="이전 이벤트 (프레젠테이션 모드: 이전 클립)"></button>
         <button class="ic" id="back5" title="5초 뒤로 (Shift+←)"></button>
@@ -503,6 +535,7 @@ body.present .app{grid-template-rows:minmax(0,1fr)}
     <tr><td><kbd>J</kbd></td><td>자막: 지금 위치부터 4초 동안 화면 아래에 글자. 자막이 있는 위치에서 누르면 고치기 (비우면 삭제)</td></tr>
     <tr><td>점 찍어 구역 도구</td><td>점을 차례로 클릭 → 첫 점을 다시 누르거나 더블클릭·<kbd>Enter</kbd> = 완성</td></tr>
     <tr><td><kbd>V</kbd></td><td>재생 위치의 슬로우 구간 다시 보기. 구간 밖이면 방금 3초를 슬로우로</td></tr>
+    <tr><td>[✂ 앞뒤 자르기]</td><td>경기 시작 전·끝난 뒤를 잘라냄. 재생바·시간이 경기 시작 = 0:00 기준이 되고, 잘라낸 부분은 재생되지 않습니다 (원본 파일은 그대로)</td></tr>
     <tr><td><kbd>PageDown</kbd> <kbd>PageUp</kbd></td><td>프레젠테이션 모드: 다음 / 이전 클립 (발표용 리모컨 버튼과 같음)</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>그림 되돌리기</td></tr>
     <tr><td><kbd>Delete</kbd></td><td>선택한 그림 삭제, 그림이 없으면 선택한 이벤트 삭제</td></tr>
@@ -560,6 +593,7 @@ body.present .app{grid-template-rows:minmax(0,1fr)}
   <label for="tmDur">보여줄 시간 (초)</label><input type="number" id="tmDur" min="1" max="60" value="3">
   <div class="cardf"><button class="btn" data-close>취소</button><button class="btn pri" id="tmOk">넣기</button></div>
 </div></div>
+<div class="modal cfm" id="cfm" hidden data-keep><div class="card" role="alertdialog" aria-labelledby="cfmT" aria-describedby="cfmP"><h3 id="cfmT"></h3><p id="cfmP"></p><div class="cardf"><button class="btn" id="cfmNo">취소</button><button class="btn pri" id="cfmOk">확인</button></div></div></div>
 <div class="modal" id="om" hidden><div class="card">
   <h3 id="omT">영상이 만들어졌습니다</h3>
   <video id="omV" controls playsinline></video>
@@ -655,12 +689,21 @@ derive();
 function cleanKw(){for(const k of Object.keys(S.kw)){const c=CAT[k];if(!c||c.type!=='kw')delete S.kw[k];else if(S.kw[k]!=null&&!c.items.some(i=>i[0]===S.kw[k]))S.kw[k]=null}}
 const DEFAULT_ROSTER=['1','4','5','7','8','9','10','11','12','14','15','16','17','18','19','21','22','23','27','30'].map(n=>({n,name:''}));
 
-const S={events:[],kw:{period:'1P',str:'55',spec:null,scout:null},open:{},onIce:{},lead:5,lag:3,filters:new Set(),q:'',sel:null,lastId:null,fresh:null,playing:null,now:null,queue:[],clipA:0,clipEnd:null,clipItem:null,slows:[],pendIn:null,tmpSlow:null,curSeg:null,inSlow:false,prevRate:1,dur:0,has:false,file:null,url:null,key:'fcn:demo',tab:'list',sort:'new',mx:{row:'marked',c1:'str',c2:'period',hide:true},keys:[],caps:[],curKey:null,keyHold:null,lastT:0,capId:null,roster:ls.get('fcn:roster',null)||DEFAULT_ROSTER,ord:{},deck:[],di:-1,dsel:-1,slide:null,fade:0,qpId:null,qpAll:false,pkId:null};
+const S={events:[],kw:{period:'1P',str:'55',spec:null,scout:null},open:{},onIce:{},lead:5,lag:3,filters:new Set(),q:'',sel:null,lastId:null,fresh:null,playing:null,now:null,queue:[],clipA:0,clipEnd:null,clipItem:null,slows:[],pendIn:null,tmpSlow:null,curSeg:null,inSlow:false,prevRate:1,dur:0,has:false,file:null,url:null,key:'fcn:demo',tab:'list',sort:'new',mx:{row:'marked',c1:'str',c2:'period',hide:true},trim:{a:0,b:null},trimEdit:null,keys:[],caps:[],curKey:null,keyHold:null,lastT:0,capId:null,roster:ls.get('fcn:roster',null)||DEFAULT_ROSTER,ord:{},deck:[],di:-1,dsel:-1,slide:null,fade:0,qpId:null,qpAll:false,pkId:null};
 let uid=1,sid=1,did=1,kid=1,cpid=1;
 const D=()=>S.dur||3853;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const fmt=(t,dec)=>{t=Math.max(0,t||0);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;const ss=dec?s.toFixed(1).padStart(4,'0'):String(Math.floor(s)).padStart(2,'0');return(h?h+':'+String(m).padStart(2,'0'):m)+':'+ss};
 const fmtDur=t=>{t=Math.round(t||0);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return h?`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`:`${m}:${String(s).padStart(2,'0')}`};
+/* 경기 구간(앞뒤 자르기): 원본 파일은 그대로, 앞뒤만 숨김. 재생바·시간 표시는 경기 시작 = 0:00
+   VA~VB = 지금 재생바에 보이는 범위 (자르는 중에는 영상 전체) */
+const TA=()=>clamp(S.trim.a||0,0,D()),TB=()=>S.trim.b!=null?clamp(S.trim.b,TA(),D()):D();
+const VA=()=>S.trimEdit?0:TA(),VB=()=>S.trimEdit?D():TB(),VL=()=>Math.max(.001,VB()-VA());
+const vp=t=>(t-VA())/VL()*100;
+const fmtP=(t,dec)=>fmt(t-VA(),dec);
+const isTrimmed=()=>TA()>.05||TB()<D()-.05;
+const inGame=e=>!!S.trimEdit||(e.end>TA()+.01&&e.start<TB()-.01);
+const gameEvents=()=>S.events.filter(inGame);
 const vals=(e,cid)=>cid==='pl'?(e.pl&&e.pl.length?e.pl.slice():[null]):[e.kw[cid]||null];
 const valLabel=(cid,v)=>v==null?'—':cid==='pl'?'#'+v:v;
 const numSort=(a,b)=>(+a-+b)||String(a).localeCompare(String(b));
@@ -714,11 +757,11 @@ const ic={
 /* ---------- 저장 ---------- */
 let saveT,warned=false;
 function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,250)}
-function saveNow(){clearTimeout(saveT);if(!ls.set(S.key,{events:S.events,kw:S.kw,lead:S.lead,lag:S.lag,slows:S.slows,deck:S.deck,keys:S.keys,caps:S.caps})&&!warned){warned=true;toast('저장 공간이 부족합니다 — 큰 이미지를 빼면 저장됩니다')}}
+function saveNow(){clearTimeout(saveT);if(!ls.set(S.key,{events:S.events,kw:S.kw,trim:S.trim,lead:S.lead,lag:S.lag,slows:S.slows,deck:S.deck,keys:S.keys,caps:S.caps})&&!warned){warned=true;toast('저장 공간이 부족합니다 — 큰 이미지를 빼면 저장됩니다')}}
 function load(){
   const d=ls.get(S.key,null);if(!d)return 0;
   S.events=Array.isArray(d.events)?d.events:[];S.events.forEach(e=>{if(!e.pl)e.pl=[]});
-  Object.assign(S.kw,d.kw||{});cleanKw();if(d.lead>=0)S.lead=d.lead;if(d.lag>=0)S.lag=d.lag;
+  Object.assign(S.kw,d.kw||{});cleanKw();S.trim=d.trim&&typeof d.trim.a==='number'?{a:d.trim.a,b:typeof d.trim.b==='number'?d.trim.b:null}:{a:0,b:null};if(d.lead>=0)S.lead=d.lead;if(d.lag>=0)S.lag=d.lag;
   S.slows=Array.isArray(d.slows)?d.slows:[];S.deck=Array.isArray(d.deck)?d.deck:[];S.keys=Array.isArray(d.keys)?d.keys:[];S.caps=Array.isArray(d.caps)?d.caps:[];
   uid=S.events.reduce((m,e)=>Math.max(m,e.id),0)+1;sid=S.slows.reduce((m,s)=>Math.max(m,s.id),0)+1;did=S.deck.reduce((m,s)=>Math.max(m,s.id||0),0)+1;kid=S.keys.reduce((m,s)=>Math.max(m,s.id),0)+1;cpid=S.caps.reduce((m,s)=>Math.max(m,s.id),0)+1;
   return S.events.length;
@@ -780,11 +823,11 @@ function press(id){
   const t=vid.currentTime,m=btnMode(id);
   if(m.mode==='toggle'){
     /* 시작·끝 버튼도 시작을 앞당기고 끝을 늦출 수 있음 (lead/lag) */
-    if(S.open[id]){const o=S.open[id];delete S.open[id];const e=addEvent(b,Math.max(0,o.t-m.lead),Math.min(D(),Math.max(t,o.t+1)+m.lag),o.kw);renderPanel();askWho(e);return}
-    if(c.excl)for(const k of Object.keys(S.open))if(BTN[k]&&BTN[k].c.id===c.id){const o=S.open[k],mk=btnMode(k);delete S.open[k];addEvent(BTN[k],Math.max(0,o.t-mk.lead),Math.min(D(),Math.max(t,o.t+1)+mk.lag),o.kw)}
-    S.open[id]={t,kw:{...S.kw}};renderPanel();toast(`${b.label} 시작 — 끝나는 지점에서 한 번 더 누르세요`);return;
+    if(S.open[id]){const o=S.open[id];delete S.open[id];const e=addEvent(b,Math.max(TA(),o.t-m.lead),Math.min(TB(),Math.max(t,o.t+1)+m.lag),o.kw);renderPanel();askWho(e);return}
+    if(c.excl)for(const k of Object.keys(S.open))if(BTN[k]&&BTN[k].c.id===c.id){const o=S.open[k],mk=btnMode(k);delete S.open[k];addEvent(BTN[k],Math.max(TA(),o.t-mk.lead),Math.min(TB(),Math.max(t,o.t+1)+mk.lag),o.kw)}
+    S.open[id]={t,kw:{...S.kw}};renderPanel();toast(`${b.label} 시작 — 끝나는 지점에서 다시 누르세요`);return;
   }
-  askWho(addEvent(b,Math.max(0,t-m.lead),Math.min(D(),t+m.lag)));
+  askWho(addEvent(b,Math.max(TA(),t-m.lead),Math.min(TB(),t+m.lag)));
 }
 function addEvent(b,start,end,kw,pl){
   const e={id:uid++,code:b.label,cat:b.c.id,start:+start.toFixed(2),end:+end.toFixed(2),kw:{...(kw||S.kw)},pl:pl||[]};
@@ -828,7 +871,7 @@ const chipsHTML=(e,nums)=>nums.map(n=>`<button class="pc${S.onIce[n]?' ice':''}$
 function renderPlayers(){
   if($('#pPlayers').hidden)return;
   const t=target();
-  $('#target').innerHTML=t?`<span>대상 장면</span> ${esc(nm(t))} · ${fmt(t.start)} <span>(${S.sel===t.id?'목록에서 선택':'방금 기록'})</span><div class="pcs">${chipsHTML(t,allNums(t))}</div>`:'<span>장면을 기록하거나 목록에서 고르면 여기서 선수를 넣고 뺄 수 있습니다.</span>';
+  $('#target').innerHTML=t?`<span>대상 장면</span> ${esc(nm(t))} · ${fmtP(t.start)} <span>(${S.sel===t.id?'목록에서 선택':'방금 기록'})</span><div class="pcs">${chipsHTML(t,allNums(t))}</div>`:'<span>장면을 기록하거나 목록에서 고르면 여기서 선수를 넣고 뺄 수 있습니다.</span>';
   $('#plg').innerHTML=S.roster.map(r=>`<button class="k pl${S.onIce[r.n]?' rec':''}" data-ice="${esc(r.n)}" title="${S.onIce[r.n]?'출전 중 — 누르면 끝':'누르면 출전 시작'}"><span>#${esc(r.n)}</span>${r.name?`<small>${esc(r.name)}</small>`:''}</button>`).join('')||'<p class="nodata">명단이 비어 있습니다.</p>';
 }
 $('#plg').addEventListener('click',e=>{const b=e.target.closest('[data-ice]');if(b)toggleIce(b.dataset.ice)});
@@ -852,7 +895,7 @@ $('#qp').addEventListener('click',e=>{if(e.target.closest('[data-qall]')){S.qpAl
 function openPk(id,x,y){S.pkId=id;renderPk();place($('#pk'),x,y)}
 function renderPk(){
   const p=$('#pk'),e=S.pkId!=null&&findEv(S.pkId);if(!e){p.hidden=true;S.pkId=null;return}
-  p.innerHTML=`<h4>${esc(nm(e))} · ${fmt(e.start)} — 선수 지정</h4><div class="pcs">${chipsHTML(e,allNums(e))}</div><p>누르면 넣고, 다시 누르면 뺍니다. 두꺼운 파란 테두리 = 지금 출전 중.</p><div class="cardf"><button class="btn" data-pkx>닫기</button></div>`;p.hidden=false;
+  p.innerHTML=`<h4>${esc(nm(e))} · ${fmtP(e.start)} — 선수 지정</h4><div class="pcs">${chipsHTML(e,allNums(e))}</div><p>누르면 넣고, 다시 누르면 뺍니다. 두꺼운 파란 테두리 = 지금 출전 중.</p><div class="cardf"><button class="btn" data-pkx>닫기</button></div>`;p.hidden=false;
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-pn][data-eid]');if(b){const ev=findEv(+b.dataset.eid);if(ev)togglePl(ev,b.dataset.pn);return}
@@ -866,6 +909,7 @@ $('#rSave').addEventListener('click',()=>{
 
 /* ---------- 필터 ---------- */
 function match(e){
+  if(!inGame(e))return false;
   if(S.q){const hay=(e.code+' '+catOf(e.cat).name+' '+(DESC[e.code]||'')+' '+Object.values(e.kw).join(' ')+' '+plText(e)).toLowerCase();if(!hay.includes(S.q))return false}
   if(!S.filters.size)return true;
   const g={};
@@ -879,11 +923,11 @@ const sumDur=L=>L.reduce((s,e)=>s+(e.end-e.start),0);
 function renderTree(){
   const cnt={},dur={};
   const add=(k,e)=>{cnt[k]=(cnt[k]||0)+1;dur[k]=(dur[k]||0)+e.end-e.start};
-  S.events.forEach(e=>{add('c|'+e.code,e);COLS.forEach(cid=>vals(e,cid).forEach(v=>{if(v!=null)add('k|'+cid+'|'+v,e)}))});
+  gameEvents().forEach(e=>{add('c|'+e.code,e);COLS.forEach(cid=>vals(e,cid).forEach(v=>{if(v!=null)add('k|'+cid+'|'+v,e)}))});
   const grp=(title,list)=>list.length?`<h5>${esc(title)}</h5>`+list.map(([k,l])=>`<button class="ti${S.filters.has(k)?' on':''}" data-f="${esc(k)}" title="${cnt[k]}개 · 총 ${fmtDur(dur[k])}"><span>${esc(l)}</span><b>${cnt[k]}</b></button>`).join(''):'';
   let h='';
   EVCATS.forEach(c=>h+=grp(c.name,itemsOf(c).map(l=>['c|'+l,l]).filter(([k])=>cnt[k])));
-  const known=new Set(EVCATS.map(c=>c.id)),orph=[...new Set(S.events.filter(e=>!known.has(e.cat)).map(e=>e.code))];
+  const known=new Set(EVCATS.map(c=>c.id)),orph=[...new Set(gameEvents().filter(e=>!known.has(e.cat)).map(e=>e.code))];
   h+=grp('기타 (지운 그룹)',orph.map(l=>['c|'+l,l]).filter(([k])=>cnt[k]));
   KWCATS.forEach(c=>h+=grp(c.name,c.items.map(([l])=>['k|'+c.id+'|'+l,l]).filter(([k])=>cnt[k])));
   const pls=[...new Set(S.events.flatMap(e=>e.pl))].sort(numSort);
@@ -896,35 +940,36 @@ function renderChips(){
 function listOrder(L){if(S.sort==='new')return[...L].sort((a,b)=>b.id-a.id);if(S.sort==='desc')return[...L].sort((a,b)=>b.start-a.start||b.id-a.id);return L}
 function renderList(){
   const L=filtered(),tot=sumDur(L);
-  $('#cnt').textContent=S.events.length?`${L.length}개 · 총 ${fmtDur(tot)}${L.length!==S.events.length?' / 전체 '+S.events.length+'개':''}`:'';
+  const GN=gameEvents().length,hid=S.events.length-GN;
+  $('#cnt').textContent=GN?`${L.length}개 · 총 ${fmtDur(tot)}${L.length!==GN?' / 전체 '+GN+'개':''}${hid?` · 잘라낸 부분 ${hid}개 숨김`:''}`:'';
   const fresh=S.fresh;S.fresh=null;
-  if(!S.events.length){$('#tw').innerHTML='<p class="nodata">태그한 장면이 여기에 쌓입니다. 새 태그가 맨 위에 생기고, 행을 클릭하면 그 장면이 재생됩니다.</p>';return}
+  if(!GN){$('#tw').innerHTML=`<p class="nodata">${hid?`잘라낸 부분에만 태그 ${hid}개가 있습니다. [✂ 앞뒤 자르기]에서 범위를 넓히면 다시 보입니다.`:'태그한 장면이 여기에 쌓입니다. 새 태그가 맨 위에 생기고, 행을 클릭하면 그 장면이 재생됩니다.'}</p>`;return}
   if(!L.length){$('#tw').innerHTML='<p class="nodata">조건에 맞는 장면이 없습니다.</p>';return}
   const R=listOrder(L);
-  $('#tw').innerHTML=`<table class="ev"><thead><tr><th class="num" data-sort="new" title="최근 기록순 (새 태그가 맨 위)">#${S.sort==='new'?' ↓':''}</th><th>이름 (몇 번째)</th><th class="num" data-sort="pos" title="누를 때마다 오름차순 ↔ 내림차순">위치 ${S.sort==='asc'?'▲':S.sort==='desc'?'▼':'↕'}</th><th class="num">길이</th><th>카테고리</th>${COLS.map(cid=>`<th>${esc(colName(cid))}</th>`).join('')}<th></th></tr></thead><tbody>${R.map((e,i)=>`<tr data-id="${e.id}" class="${e.id===S.sel?'sel':''} ${e.id===S.playing?'playing':''} ${e.id===fresh?'fresh':''}"><td class="num">${i+1}</td><td title="${esc(DESC[e.code]||'')}"><span class="dot" style="--c:${catOf(e.cat).color}"></span>${esc(e.code)} <span class="ord">(${S.ord[e.id]||1})</span></td><td class="num">${fmt(e.start)}</td><td class="num">${Math.round(e.end-e.start)}초</td><td>${esc(catOf(e.cat).name)}</td>${KWCATS.map(c=>`<td>${esc(e.kw[c.id]||'')}</td>`).join('')}<td class="plc" data-pk="${e.id}" title="눌러서 선수 넣기·빼기">${e.pl.length?esc(plText(e)):'<span class="mute">+ 선수</span>'}</td><td><button class="x ex" data-ex="${e.id}" title="이 클립을 영상 파일로 내보내기" aria-label="내보내기">${ic.dl}</button><button class="x" data-del="${e.id}" title="삭제" aria-label="삭제">×</button></td></tr>`).join('')}</tbody></table>`;
+  $('#tw').innerHTML=`<table class="ev"><thead><tr><th class="num" data-sort="new" title="최근 기록순 (새 태그가 맨 위)">#${S.sort==='new'?' ↓':''}</th><th>이름 (몇 번째)</th><th class="num" data-sort="pos" title="누를 때마다 오름차순 ↔ 내림차순">위치 ${S.sort==='asc'?'▲':S.sort==='desc'?'▼':'↕'}</th><th class="num">길이</th><th>카테고리</th>${COLS.map(cid=>`<th>${esc(colName(cid))}</th>`).join('')}<th></th></tr></thead><tbody>${R.map((e,i)=>`<tr data-id="${e.id}" class="${e.id===S.sel?'sel':''} ${e.id===S.playing?'playing':''} ${e.id===fresh?'fresh':''}"><td class="num">${i+1}</td><td title="${esc(DESC[e.code]||'')}"><span class="dot" style="--c:${catOf(e.cat).color}"></span>${esc(e.code)} <span class="ord">(${S.ord[e.id]||1})</span></td><td class="num">${fmtP(e.start)}</td><td class="num">${Math.round(e.end-e.start)}초</td><td>${esc(catOf(e.cat).name)}</td>${KWCATS.map(c=>`<td>${esc(e.kw[c.id]||'')}</td>`).join('')}<td class="plc" data-pk="${e.id}" title="눌러서 선수 넣기·빼기">${e.pl.length?esc(plText(e)):'<span class="mute">+ 선수</span>'}</td><td><button class="x ex" data-ex="${e.id}" title="이 클립을 영상 파일로 내보내기" aria-label="내보내기">${ic.dl}</button><button class="x" data-del="${e.id}" title="삭제" aria-label="삭제">×</button></td></tr>`).join('')}</tbody></table>`;
   if(fresh!=null&&S.sort==='new')$('#tw').scrollTop=0;
 }
 function renderTL(){
-  const d=D(),pc=t=>t/d*100;
-  const mark=(e,col)=>`<i class="${match(e)?'':'dim'}" style="left:${pc(e.start)}%;width:${pc(e.end-e.start)}%;background:${col}" title="${esc(nm(e))} ${fmt(e.start)}"></i>`;
-  $('#le').innerHTML=S.events.filter(e=>e.cat!=='ppk'&&e.cat!=='ind').map(e=>mark(e,catOf(e.cat).color)).join('');
-  $('#lr').innerHTML=S.events.filter(e=>e.cat==='ppk').map(e=>mark(e,e.code.startsWith('PP')?'#f5d76e':'#ff5a4f')).join('');
-  $('#li').innerHTML=S.events.filter(e=>e.cat==='ind').map(e=>mark(e,CAT.ind.color)).join('');
+  const d=VL(),pc=vp,G=gameEvents();
+  const mark=(e,col)=>`<i class="${match(e)?'':'dim'}" style="left:${pc(e.start)}%;width:${(e.end-e.start)/d*100}%;background:${col}" title="${esc(nm(e))} ${fmtP(e.start)}"></i>`;
+  $('#le').innerHTML=G.filter(e=>e.cat!=='ppk'&&e.cat!=='ind').map(e=>mark(e,catOf(e.cat).color)).join('');
+  $('#lr').innerHTML=G.filter(e=>e.cat==='ppk').map(e=>mark(e,e.code.startsWith('PP')?'#f5d76e':'#ff5a4f')).join('');
+  $('#li').innerHTML=G.filter(e=>e.cat==='ind').map(e=>mark(e,CAT.ind.color)).join('');
   const st=[60,120,300,600,900,1200,1800].find(s=>d/s<=13)||1800;let h='';
-  for(let t=0;t<=d-st*.4;t+=st)h+=`<span style="left:${pc(t)}%">${t?fmt(t):'0'}</span>`;
-  $('#ticks').innerHTML=h;renderSlow();renderMarks();
+  for(let t=0;t<=d-st*.4;t+=st)h+=`<span style="left:${t/d*100}%">${t?fmt(t):'0'}</span>`;
+  $('#ticks').innerHTML=h;renderSlow();renderMarks();renderTrim();
 }
 function renderSlow(){
-  const d=D();
-  $('#slows').innerHTML=S.slows.map(s=>`<i data-sid="${s.id}" style="left:${s.a/d*100}%;width:${(s.b-s.a)/d*100}%" title="슬로우 ${fmt(s.a,1)}~${fmt(s.b,1)} · ${s.rate}× (오른쪽 클릭 = 삭제)"></i>`).join('');
-  const p=$('#pend');if(S.pendIn==null)p.style.display='none';else{p.style.display='block';p.style.left=S.pendIn/d*100+'%'}
+  const d=VL();
+  $('#slows').innerHTML=S.slows.map(s=>`<i data-sid="${s.id}" style="left:${vp(s.a)}%;width:${(s.b-s.a)/d*100}%" title="슬로우 ${fmtP(s.a,1)}~${fmtP(s.b,1)} · ${s.rate}× (오른쪽 클릭 = 삭제)"></i>`).join('');
+  const p=$('#pend');if(S.pendIn==null)p.style.display='none';else{p.style.display='block';p.style.left=vp(S.pendIn)+'%'}
 }
 
 /* ---------- 매트릭스: 횟수 + 시간 ---------- */
 function mxData(){
   const{row,c1}=S.mx;const c2=S.mx.c2===c1?'none':S.mx.c2;
   const rc=row==='all'?EVCATS:[catOf(row)];
-  const evs=S.events.filter(e=>rc.some(c=>c.id===e.cat));
+  const evs=gameEvents().filter(e=>rc.some(c=>c.id===e.cat));
   const V=(e,cid)=>cid==='none'?[null]:vals(e,cid);
   const order=cid=>cid==='none'?[null]:cid==='pl'?[...S.roster.map(r=>r.n),null]:[...catOf(cid).items.map(i=>i[0]),null];
   const cols=[],ck={};
@@ -973,7 +1018,7 @@ function bumpRate(d){
 }
 function needVid(){if(!S.has){toast('영상을 먼저 열어주세요');return false}return true}
 function togglePlay(){if(S.slide){playItem(S.di+1);return}if(!needVid())return;vid.paused?vid.play().catch(()=>{}):vid.pause()}
-function seekTo(t){t=clamp(t,0,D());vid.currentTime=t;S.tmpSlow=null;if(S.clipEnd!=null&&(t<S.clipA-1||t>=S.clipEnd))stopQueue()}
+function seekTo(t){t=clamp(t,VA(),VB());vid.currentTime=t;S.tmpSlow=null;if(S.clipEnd!=null&&(t<S.clipA-1||t>=S.clipEnd))stopQueue()}
 function step(n){if(!needVid())return;vid.pause();seekTo(vid.currentTime+n/30)}
 function skip(s){if(!needVid())return;seekTo(vid.currentTime+s)}
 function stopQueue(){S.clipEnd=null;S.queue=[];S.tmpSlow=null;S.clipItem=null;S.playing=null;S.now=null;markPlaying()}
@@ -996,12 +1041,12 @@ function jumpEv(dir){
 
 /* 슬로우 구간 */
 const segAt=(t,pad)=>S.slows.find(s=>t>=s.a-(pad||0)&&t<s.b+(pad||0));
-function setSlowIn(){if(!needVid())return;S.pendIn=vid.currentTime;renderSlow();toast(`슬로우 시작 ${fmt(S.pendIn,1)} — 끝 지점에서 ] 를 누르세요`)}
+function setSlowIn(){if(!needVid())return;S.pendIn=vid.currentTime;renderSlow();toast(`슬로우 시작 ${fmtP(S.pendIn,1)} — 끝 지점에서 ] 를 누르세요`)}
 function setSlowOut(){
   if(!needVid())return;const b=vid.currentTime;let a=S.pendIn;if(a==null||a>=b-.2)a=Math.max(0,b-3);S.pendIn=null;
   const rate=+$('#slowRate').value;S.slows=S.slows.filter(s=>s.b<=a||s.a>=b);
   S.slows.push({id:sid++,a:+a.toFixed(2),b:+b.toFixed(2),rate});S.slows.sort((x,y)=>x.a-y.a);save();renderSlow();
-  toast(`슬로우 구간 저장 ${fmt(a,1)}~${fmt(b,1)} · ${rate}× — 재생하면 자동으로 느려집니다`);
+  toast(`슬로우 구간 저장 ${fmtP(a,1)}~${fmtP(b,1)} · ${rate}× — 재생하면 자동으로 느려집니다`);
 }
 function replay(){
   if(!needVid())return;const t=vid.currentTime,g=segAt(t,.05)||S.slows.find(s=>t>=s.b&&t<=s.b+1);
@@ -1025,6 +1070,10 @@ function tick(){
     if(S.keyHold&&now>=S.keyHold){S.keyHold=null;if(vid.paused)vid.play().catch(()=>{})}
     if(!vid.paused&&S.keys.length){const dt=t-S.lastT;if(dt>0&&dt<.6){const k=S.keys.find(k=>k.t>S.lastT+1e-3&&k.t<=t+1e-3);if(k)hitKey(k)}}
     S.lastT=vid.currentTime;
+    if(!S.trimEdit&&!S.slide&&isTrimmed()){
+      if(t<TA()-.05)vid.currentTime=TA();
+      else if(t>=TB()-.03&&TB()<D()-.05&&!vid.paused){vid.pause();vid.currentTime=TB();S.clipEnd=null;S.queue=[];toast('경기 끝 지점입니다 — 뒤쪽은 잘라냈습니다')}
+    }
     const cp=!S.slide&&S.caps.find(x=>t>=x.a&&t<x.b);if((cp?cp.id:null)!==S.capId)renderCap();
     if(S.clipEnd!=null&&t>=S.clipEnd){
       if(S.clipItem){S.clipEnd=null;vid.pause();deckEnded()}
@@ -1040,8 +1089,8 @@ function tick(){
     S.curSeg=seg;
     const want=seg?seg.rate:S.prevRate;if(Math.abs(vid.playbackRate-want)>1e-3)vid.playbackRate=want;
     if(!!seg!==S.inSlow){S.inSlow=!!seg;renderBadges()}
-    $('#head').style.left=t/D()*100+'%';
-    $('#time').innerHTML=`${fmt(t,1)} <span>/ ${fmt(D())}</span>`;
+    $('#head').style.left=vp(t)+'%';
+    $('#time').innerHTML=`${fmtP(t,1)} <span>/ ${fmt(VL())}</span>`;
   }
   if(S.slide&&autoDeck()&&(now-S.slide.t0)/1000>=S.slide.it.dur)deckEnded();
   let op=0;
@@ -1082,12 +1131,12 @@ function showErr(m){$('#empty').hidden=false;const e=$('#err');e.textContent=m;e
 vid.addEventListener('loadedmetadata',()=>{
   if(!S.file)return;
   if(!vid.videoWidth){showErr(`'${S.file.name}' — 소리만 읽히고 화면은 해석하지 못했습니다. 영상 코덱이 지원되지 않는 파일입니다. 무료 프로그램 HandBrake로 mp4(H.264)로 변환하면 열립니다.`);return}
-  S.dur=vid.duration;S.has=true;$('#empty').hidden=true;
+  S.dur=vid.duration;S.has=true;$('#empty').hidden=true;if(S.trimEdit)trimEnd();S.trim={a:0,b:null};
   S.events=[];S.open={};S.onIce={};S.filters.clear();S.sel=null;S.lastId=null;S.slows=[];S.pendIn=null;S.deck=[];S.di=-1;S.dsel=-1;S.qpId=null;S.keys=[];S.caps=[];S.capId=null;uid=1;sid=1;did=1;kid=1;cpid=1;
   const n=load();
-  $('#game').innerHTML=`<b>${esc(S.file.name)}</b> · ${vid.videoWidth}×${vid.videoHeight} · ${fmt(vid.duration)} · ${(S.file.size/1e9).toFixed(2)}GB`;
+  renderGame();if(isTrimmed())vid.currentTime=TA();
   fit();renderPanel();renderAll();renderQP();renderDeck();
-  toast(n?`이전에 태그한 ${n}개를 불러왔습니다`:'영상을 열었습니다 — 태깅을 시작하세요');
+  toast((n?`이전에 태그한 ${n}개를 불러왔습니다`:'영상을 열었습니다 — 태깅을 시작하세요')+(isTrimmed()?` · 앞뒤를 자른 경기 ${fmt(TB()-TA())}`:' · 경기 전·후가 길면 [✂ 앞뒤 자르기]'));
 });
 vid.addEventListener('error',()=>{if(S.file)showErr(`'${S.file.name}' 파일은 이 브라우저에서 재생할 수 없는 형식입니다. 무료 프로그램 HandBrake로 mp4(H.264)로 변환하면 열립니다.`)});
 vid.addEventListener('playing',()=>{
@@ -1368,7 +1417,7 @@ function keyframe(){
   const k={id:kid++,t,dur:3,shapes:shapes.slice()};
   if(Z.s!==1)k.z={s:Z.s,x:Z.tx/frame.offsetWidth,y:Z.ty/frame.offsetHeight};
   S.keys.push(k);S.keys.sort((a,b)=>a.t-b.t);loadKey(k);save();renderMarks();if(isPresent())renderDeck();
-  toast(`정지 그림 ${fmt(t,1)} — 지금 그리는 그림이 이 순간에 저장되고, 내보낸 영상에도 들어갑니다 · Space = 계속`);
+  toast(`정지 그림 ${fmtP(t,1)} — 지금 그리는 그림이 이 순간에 저장되고, 내보낸 영상에도 들어갑니다 · Space = 계속`);
 }
 function delKey(id){const k=S.keys.find(x=>x.id===id);if(!k)return;if(S.curKey===k)unloadKey();S.keys=S.keys.filter(x=>x!==k);save();renderMarks();if(isPresent())renderDeck();toast('정지 그림을 지웠습니다')}
 function caption(){
@@ -1378,9 +1427,9 @@ function caption(){
 }
 function renderCap(){const el=$('#capt'),t=vid.currentTime,c=S.has&&!S.slide&&S.caps.find(x=>t>=x.a&&t<x.b);S.capId=c?c.id:null;el.hidden=!c;if(c)el.textContent=c.text}
 function renderMarks(){
-  const d=D();
-  $('#marks').innerHTML=S.caps.map(c=>`<i class="cap" data-cid="${c.id}" style="left:${c.a/d*100}%;width:${(c.b-c.a)/d*100}%" title="자막 ${fmt(c.a,1)} · ${esc(c.text)} (클릭 = 이동 · 오른쪽 클릭 = 삭제)"></i>`).join('')
-   +S.keys.map(k=>`<i class="kf" data-kid="${k.id}" style="left:${k.t/d*100}%" title="정지 그림 ${fmt(k.t,1)} · 그림 ${k.shapes.length}개 (클릭 = 보기 · 오른쪽 클릭 = 삭제)"></i>`).join('');
+  const d=VL();
+  $('#marks').innerHTML=S.caps.map(c=>`<i class="cap" data-cid="${c.id}" style="left:${vp(c.a)}%;width:${(c.b-c.a)/d*100}%" title="자막 ${fmtP(c.a,1)} · ${esc(c.text)} (클릭 = 이동 · 오른쪽 클릭 = 삭제)"></i>`).join('')
+   +S.keys.map(k=>`<i class="kf" data-kid="${k.id}" style="left:${vp(k.t)}%" title="정지 그림 ${fmtP(k.t,1)} · 그림 ${k.shapes.length}개 (클릭 = 보기 · 오른쪽 클릭 = 삭제)"></i>`).join('');
 }
 $('#marks').addEventListener('pointerdown',e=>{
   const k=e.target.closest('[data-kid]'),c=e.target.closest('[data-cid]');if(!k&&!c)return;e.stopPropagation();if(e.button!==0||!needVid())return;
@@ -1394,6 +1443,7 @@ $('#marks').addEventListener('contextmenu',e=>{
 /* ---------- 프레젠테이션 모드: 클립 목록 · 이미지 · 제목 카드 · 페이드 ---------- */
 function isPresent(){return document.body.classList.contains('present')}
 function present(on){
+  if(on&&S.trimEdit){trimEnd();renderAll()}
   if(!on&&REC.on)stopRec();
   document.body.classList.toggle('present',on);
   if(on){
@@ -1411,21 +1461,21 @@ function loadDeck(append,quiet){
   if(!quiet)toast(L.length?`${L.length}개 클립을 프레젠테이션 목록에 ${append?'추가':'불러옴'} (총 ${S.deck.length}개)`:'담을 태그 클립이 없습니다');
 }
 function deckLabel(it){
-  if(it.k==='clip'){const e=findEv(it.ev),nk=S.keys.filter(k=>k.t>=it.a&&k.t<=it.b).length,nc=S.caps.filter(c=>c.b>it.a&&c.a<it.b).length,ns=S.slows.filter(s=>s.b>it.a&&s.a<it.b).length;return{b:e?nm(e):it.code,s:`${fmt(it.a)} · ${Math.round(it.b-it.a)}초${e?[kwText(e.kw),plText(e)].filter(Boolean).map(x=>' · '+x).join(''):''}${ns?' · 슬로우 '+ns:''}${nk?' · 정지 그림 '+nk:''}${nc?' · 자막 '+nc:''}`,c:catOf(it.cat).color}}
+  if(it.k==='clip'){const e=findEv(it.ev),nk=S.keys.filter(k=>k.t>=it.a&&k.t<=it.b).length,nc=S.caps.filter(c=>c.b>it.a&&c.a<it.b).length,ns=S.slows.filter(s=>s.b>it.a&&s.a<it.b).length;return{b:e?nm(e):it.code,s:`${fmtP(it.a)} · ${Math.round(it.b-it.a)}초${e?[kwText(e.kw),plText(e)].filter(Boolean).map(x=>' · '+x).join(''):''}${ns?' · 슬로우 '+ns:''}${nk?' · 정지 그림 '+nk:''}${nc?' · 자막 '+nc:''}`,c:catOf(it.cat).color}}
   if(it.k==='img')return{b:it.name||'이미지',s:`이미지 · ${it.dur}초`,c:'#ffffff'};
   return{b:it.text,s:`제목 카드 · ${it.dur}초`,c:'#ffd60a'};
 }
 const itemLen=it=>{if(it.k!=='clip')return it.dur;let L=it.b-it.a;if($('#autoSlow').checked)S.slows.forEach(s=>{const o=Math.min(s.b,it.b)-Math.max(s.a,it.a);if(o>0)L+=o*(1/s.rate-1)});S.keys.forEach(k=>{if(k.t>=it.a&&k.t<=it.b)L+=k.dur});return L};
 function trimHTML(it,i){
-  if(it.k==='clip')return`<div class="trim">시작 ${fmt(it.a,1)} <button class="tg2" data-ta="${i}">현재 위치로</button> 끝 ${fmt(it.b,1)} <button class="tg2" data-tb="${i}">현재 위치로</button></div>${marksHTML(it)}`;
+  if(it.k==='clip')return`<div class="trim">시작 ${fmtP(it.a,1)} <button class="tg2" data-ta="${i}">현재 위치로</button> 끝 ${fmtP(it.b,1)} <button class="tg2" data-tb="${i}">현재 위치로</button></div>${marksHTML(it)}`;
   return`<div class="trim">보여줄 시간 <input type="number" data-dur="${i}" min="1" max="60" value="${it.dur}"> 초</div>`;
 }
 function marksHTML(it){
   const ks=S.keys.filter(k=>k.t>=it.a-.01&&k.t<=it.b+.01),cs=S.caps.filter(c=>c.b>it.a&&c.a<it.b),sl=S.slows.filter(s=>s.b>it.a&&s.a<it.b);
   const ro=r=>SLOWR.map(x=>`<option value="${x}"${x===r?' selected':''}>${x}×</option>`).join('');
-  const rows=[...sl.map(s=>`<div><b>슬로우</b> ${fmt(s.a,1)}~${fmt(s.b,1)} <select class="sel" data-srate="${s.id}" aria-label="슬로우 속도">${ro(s.rate)}</select><button class="x" data-sdel="${s.id}" title="삭제" aria-label="삭제">×</button></div>`),
-    ...ks.map(k=>`<div><b>정지 그림</b> ${fmt(k.t,1)} · 그림 ${k.shapes.length}개 · 영상 만들 때 <input type="number" data-kdur="${k.id}" min="1" max="30" value="${k.dur}" aria-label="멈추는 초"> 초 멈춤 <button class="tg2" data-kgo="${k.id}">보기</button><button class="x" data-kdel="${k.id}" title="삭제" aria-label="삭제">×</button></div>`),
-    ...cs.map(c=>`<div><b>자막</b> ${fmt(c.a,1)} <input type="text" data-ctext="${c.id}" value="${esc(c.text)}" aria-label="자막"> <input type="number" data-cdur="${c.id}" min="1" max="30" step="0.5" value="${Math.round((c.b-c.a)*10)/10}" aria-label="자막 길이"> 초 <button class="x" data-cdel="${c.id}" title="삭제" aria-label="삭제">×</button></div>`)];
+  const rows=[...sl.map(s=>`<div><b>슬로우</b> ${fmtP(s.a,1)}~${fmtP(s.b,1)} <select class="sel" data-srate="${s.id}" aria-label="슬로우 속도">${ro(s.rate)}</select><button class="x" data-sdel="${s.id}" title="삭제" aria-label="삭제">×</button></div>`),
+    ...ks.map(k=>`<div><b>정지 그림</b> ${fmtP(k.t,1)} · 그림 ${k.shapes.length}개 · 영상 만들 때 <input type="number" data-kdur="${k.id}" min="1" max="30" value="${k.dur}" aria-label="멈추는 초"> 초 멈춤 <button class="tg2" data-kgo="${k.id}">보기</button><button class="x" data-kdel="${k.id}" title="삭제" aria-label="삭제">×</button></div>`),
+    ...cs.map(c=>`<div><b>자막</b> ${fmtP(c.a,1)} <input type="text" data-ctext="${c.id}" value="${esc(c.text)}" aria-label="자막"> <input type="number" data-cdur="${c.id}" min="1" max="30" step="0.5" value="${Math.round((c.b-c.a)*10)/10}" aria-label="자막 길이"> 초 <button class="x" data-cdel="${c.id}" title="삭제" aria-label="삭제">×</button></div>`)];
   return`<div class="mk">${rows.join('')}<div class="hint">재생 중 <b>K</b> = 멈추고 그리기 (정지 그림) · <b>J</b> = 자막 · <b>[ ]</b> = 슬로우 구간 · 슬로우 안에서 <b>↑↓</b> = 속도 · <b>Space</b> = 계속</div></div>`;
 }
 function renderDeck(){
@@ -1510,8 +1560,8 @@ $('#addTitle').addEventListener('click',()=>{$('#tmText').value='';$('#tmSub').v
 $('#tmOk').addEventListener('click',()=>{const t=$('#tmText').value.trim();if(!t){$('#tmText').focus();return}const at=insertAt();S.deck.splice(at,0,{id:did++,k:'title',text:t,sub:$('#tmSub').value.trim(),dur:clamp(+$('#tmDur').value||3,1,60),fi:true,fo:true});if(S.di>=at)S.di++;S.dsel=at;$('#tm').hidden=true;save();renderDeck();toast(`제목 카드를 ${at+1}번째에 넣었습니다`)});
 $('#tmText').addEventListener('keydown',e=>{if(e.key==='Enter')$('#tmOk').click()});
 let deckArmed=0;
-$('#deckLoad').addEventListener('click',()=>{const b=$('#deckLoad');if(!S.deck.length||Date.now()-deckArmed<3000){deckArmed=0;b.textContent='태그 클립 다시 불러오기';loadDeck(false)}else{deckArmed=Date.now();b.textContent='지금 목록이 바뀝니다. 한 번 더';setTimeout(()=>{b.textContent='태그 클립 다시 불러오기'},3000)}});
-$('#deckClear').addEventListener('click',()=>{const b=$('#deckClear');if(Date.now()-deckArmed<3000){deckArmed=0;b.textContent='비우기';endSlide();S.clipItem=null;S.deck=[];S.di=-1;S.dsel=-1;save();renderDeck()}else{deckArmed=Date.now();b.textContent='정말 비우기?';setTimeout(()=>{b.textContent='비우기'},3000)}});
+$('#deckLoad').addEventListener('click',async()=>{if(S.deck.length&&!await ask({t:'클립 목록을 다시 만들까요?',p:'지금 프레젠테이션 클립 목록이 이벤트 목록(지금 필터 결과)으로 바뀝니다.\n직접 넣은 제목 카드·이미지와 바꾼 순서는 사라집니다.',ok:'다시 만들기'}))return;loadDeck(false)});
+$('#deckClear').addEventListener('click',async()=>{if(!S.deck.length)return;if(!await ask({t:'클립 목록을 비울까요?',p:`프레젠테이션 클립 ${S.deck.length}개가 목록에서 빠집니다.\n태그(이벤트 목록)는 그대로 남습니다.`,ok:'비우기',danger:1}))return;endSlide();S.clipItem=null;S.deck=[];S.di=-1;S.dsel=-1;save();renderDeck();toast('클립 목록을 비웠습니다')});
 $('#dPrev').addEventListener('click',()=>playItem(S.di-1));
 $('#dNext').addEventListener('click',()=>playItem(S.di+1));
 $('#deckPlay').addEventListener('click',()=>playItem(0));
@@ -1697,14 +1747,14 @@ async function exportClip(e){
   if(!needVid())return;if(REC.on){toast('녹화 중에는 내보낼 수 없습니다');return}
   stopQueue();endSlide();vid.pause();clearTemp();resetZoom();
   await seekWait(e.start);
-  if(!startRec('clip',safeName(`${e.code}(${S.ord[e.id]||1})_${e.kw.period||''}_${fmt(e.start).replace(/:/g,'-')}`)))return;
+  if(!startRec('clip',safeName(`${e.code}(${S.ord[e.id]||1})_${e.kw.period||''}_${fmtP(e.start).replace(/:/g,'-')}`)))return;
   REC.stopAt=e.end;playClip(e);toast(`${nm(e)} 내보내는 중 — 약 ${Math.round(itemLen({k:'clip',a:e.start,b:e.end}))}초 걸립니다 (슬로우·정지 그림 포함)`);
 }
 
 /* ---------- 샘플 이벤트 ---------- */
 function sample(){
   if(S.events.length){toast('이미 태그가 있습니다. [전체 삭제] 후 다시 눌러주세요');return}
-  const d=D(),P=d/3;let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const A0=TA(),d=TB()-A0,P=d/3;let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
   let W=[['BO',100],['DZC',59],['FC',43],['BONZ',28],['FCNZ',28],['FODZ',23],['C+',20],['C-',18],['FOOZ',16],['BS',15],['FOCI',13],['FONZ',11],['SF',30],['SA',24],['to',18],['ta',14],['hit',12],['LC',9],['OZP',12],['Tracking',10],['LRF',6],['LRA',5],['GF',6],['GA',2],['energy',6],['compete',5],['FCC',6],['BOC',9],['Highlight',6],['Teaching',8],['miss clip',3]];
   W=W.filter(([c])=>CODECAT[c]&&CODECAT[c]!=='ppk');if(!W.length)W=Object.keys(CODECAT).filter(c=>CODECAT[c]!=='ppk').map(c=>[c,10]);if(!W.length){toast('이벤트 버튼이 없습니다 — [✎ 코드 패널 편집]에서 만드세요');return}
   const tot=W.reduce((s,w)=>s+w[1],0),pick=()=>{let r=rnd()*tot;for(const[w,n]of W)if((r-=n)<0)return w;return'BO'};
@@ -1714,6 +1764,7 @@ function sample(){
   const N=Math.max(40,Math.round(560*d/3853));
   for(let i=0;i<N;i++){const t=8+rnd()*(d-16),w=win.find(w=>t>=w.a&&t<=w.b),code=pick(),pl=ros.length&&rnd()<.6?[ros[Math.floor(rnd()*ros.length)]]:[];S.events.push({id:uid++,code,cat:CODECAT[code],start:+Math.max(0,t-S.lead).toFixed(2),end:+Math.min(d,t+S.lag).toFixed(2),kw:{period:per(t),str:w?w.s:'55',spec:null,scout:'광운대'},pl})}
   for(let i=0;i<Math.min(10,ros.length*2);i++){const n=ros[i%Math.min(5,ros.length)],a=5+rnd()*Math.max(1,d-60),b=Math.min(d,a+30+rnd()*20);S.events.push({id:uid++,code:'#'+n,cat:'ind',start:+a.toFixed(2),end:+b.toFixed(2),kw:{period:per(a),str:'55',spec:null,scout:'광운대'},pl:[n]})}
+  if(A0)S.events.forEach(e=>{e.start=+(e.start+A0).toFixed(2);e.end=+(e.end+A0).toFixed(2)});
   S.events.sort((a,z)=>a.start-z.start);save();renderAll();toast(`샘플 이벤트 ${S.events.length}개 — [매트릭스] 탭을 눌러보세요`);
   if(!S.has)$('#empty').hidden=true;
 }
@@ -1758,10 +1809,13 @@ buildMxOptions();
 [['mxRow','row'],['mxC1','c1'],['mxC2','c2']].forEach(([id,k])=>$('#'+id).addEventListener('change',e=>{S.mx[k]=e.target.value;renderMx()}));
 $('#mxHide').addEventListener('change',e=>{S.mx.hide=e.target.checked;renderMx()});
 $('#copyMx').addEventListener('click',()=>copyText(mxTSV()));
-$('#copyList').addEventListener('click',()=>{const L=listOrder(filtered());copyText([['#','이름','몇 번째','위치','길이(초)','카테고리',...COLS.map(colName)].join('\t'),...L.map((e,i)=>[i+1,e.code,S.ord[e.id]||1,fmt(e.start),Math.round(e.end-e.start),catOf(e.cat).name,...KWCATS.map(c=>e.kw[c.id]||''),plText(e)].join('\t'))].join('\n'))});
+$('#copyList').addEventListener('click',()=>{const L=listOrder(filtered());copyText([['#','이름','몇 번째','위치','길이(초)','카테고리',...COLS.map(colName)].join('\t'),...L.map((e,i)=>[i+1,e.code,S.ord[e.id]||1,fmtP(e.start),Math.round(e.end-e.start),catOf(e.cat).name,...KWCATS.map(c=>e.kw[c.id]||''),plText(e)].join('\t'))].join('\n'))});
 $('#playAll').addEventListener('click',()=>{const L=playOrder();if(!L.length)return toast('재생할 장면이 없습니다');if(!S.has)return toast('영상을 먼저 열어주세요');playQueue(L);toast(`${L.length}개 · 총 ${fmtDur(sumDur(L))} 연속 재생`)});
-let armed=0;
-$('#clearAll').addEventListener('click',()=>{const b=$('#clearAll');if(!S.events.length)return;if(Date.now()-armed<3000){S.events=[];S.filters.clear();S.sel=null;S.lastId=null;S.qpId=null;stopQueue();save();renderAll();renderQP();armed=0;b.textContent='전체 삭제';toast('모두 삭제했습니다')}else{armed=Date.now();b.textContent='정말 삭제? 한 번 더';setTimeout(()=>{b.textContent='전체 삭제'},3000)}});
+$('#clearAll').addEventListener('click',async()=>{
+  if(!S.events.length)return;
+  if(!await ask({t:'이벤트를 모두 지울까요?',p:`이 경기의 태그 ${S.events.length}개가 모두 지워집니다.\n지운 태그는 되살릴 수 없습니다.`,ok:'모두 지우기',danger:1}))return;
+  S.events=[];S.filters.clear();S.sel=null;S.lastId=null;S.qpId=null;stopQueue();save();renderAll();renderQP();toast('이벤트를 모두 지웠습니다');
+});
 ['#sampleBtn','#sampleBtn2'].forEach(s=>$(s).addEventListener('click',sample));
 ['#presentBtn','#presentBtn2'].forEach(s=>$(s).addEventListener('click',()=>present(!isPresent())));
 $('#helpBtn').addEventListener('click',()=>$('#help').hidden=false);
@@ -1784,7 +1838,7 @@ $('#viewBtn').addEventListener('click',()=>{$('#vm').hidden=false});
 $('#vReset').addEventListener('click',()=>{Object.assign(VIEW,VIEW0);applyView();ls.set('fcn:view',VIEW)});
 $('#muteBtn').addEventListener('click',()=>{vid.muted=!vid.muted;$('#muteBtn').innerHTML=vid.muted?ic.mute:ic.vol});
 const tl=$('#tl');let tlDrag=false;
-const seekX=ev=>{const r=tl.getBoundingClientRect();seekTo(clamp((ev.clientX-r.left)/r.width,0,1)*D())};
+const seekX=ev=>{const r=tl.getBoundingClientRect();seekTo(VA()+clamp((ev.clientX-r.left)/r.width,0,1)*VL())};
 tl.addEventListener('pointerdown',ev=>{if(ev.button!==0||!needVid())return;tlDrag=true;tl.setPointerCapture(ev.pointerId);endSlide();seekX(ev)});
 tl.addEventListener('pointermove',ev=>{if(tlDrag)seekX(ev)});
 tl.addEventListener('pointerup',()=>tlDrag=false);
@@ -1799,6 +1853,7 @@ document.addEventListener('pointerdown',e=>{
 },true);
 
 addEventListener('keydown',ev=>{
+  if(!$('#cfm').hidden){if(ev.key==='Escape'){ev.preventDefault();cfmR&&cfmR(false)}else if(ev.key==='Enter'){ev.preventDefault();cfmR&&cfmR(true)}return}
   if(ev.target.matches('input,select,textarea')){if(ev.key==='Escape')ev.target.blur();return}
   if(!$('#pop').hidden){if(ev.key==='Escape')closePop();return}
   if(!$('#pk').hidden&&ev.key==='Escape'){S.pkId=null;$('#pk').hidden=true;return}
@@ -1806,6 +1861,7 @@ addEventListener('keydown',ev=>{
   if(open){if(ev.key==='Escape'){if(open.id==='pe')peClose();else{open.hidden=true;$('#omV').pause()}}return}
   if(ev.ctrlKey||ev.metaKey){if(ev.code==='KeyZ'){ev.preventDefault();undo()}return}
   if(ev.altKey)return;
+  if(S.trimEdit&&ev.code==='Escape'){trimEnd();renderAll();toast('자르기를 취소했습니다');return}
   switch(ev.code){
     case'Space':ev.preventDefault();togglePlay();return;
     case'ArrowLeft':ev.preventDefault();ev.shiftKey?skip(-5):step(-1);return;
@@ -1826,7 +1882,7 @@ addEventListener('keydown',ev=>{
   if(ev.code==='KeyV'&&!ev.shiftKey){replay();return}
   if(ev.code==='KeyK'&&!ev.shiftKey){ev.preventDefault();keyframe();return}
   if(ev.code==='KeyJ'&&!ev.shiftKey){ev.preventDefault();caption();return}
-  if(isPresent())return;
+  if(isPresent()||S.trimEdit)return;
   const id=KEYMAP[(ev.shiftKey?'S+':'')+ev.code];
   if(id){ev.preventDefault();if(!ev.repeat)press(id)}
 });
@@ -1849,7 +1905,7 @@ function openEditor(gid,bid){
   closePop();PD=JSON.parse(JSON.stringify(PANEL));
   peG=gid&&PD.groups.some(g=>g.id===gid)?gid:(PD.groups[0]||{}).id||null;
   peB=bid&&pg()&&pg().buttons.some(b=>b.id===bid)?bid:null;
-  peCap=null;peNote=null;peDirty=false;peArm={};$('#peMsg').textContent='';$('#peReset').textContent='기본 패널로';$('#pe').hidden=false;renderPE();
+  peCap=null;peNote=null;peDirty=false;peArm={};$('#peMsg').textContent='';$('#pe').hidden=false;renderPE();
   if(peB){const k=document.querySelector(`#peGrid [data-pb="${CSS.escape(peB)}"]`);if(k)k.scrollIntoView({block:'nearest'})}
 }
 function peClose(force){
@@ -1874,7 +1930,7 @@ function renderPEGroup(){
   <div class="pef"><span class="pl"></span>시작 <input type="number" id="pgLead" min="0" max="120" step="0.5" value="${g.lead}"> 초 ${g.mode==='toggle'?'앞당김':'전'} · 끝 <input type="number" id="pgLag" min="0" max="120" step="0.5" value="${g.lag}"> 초 ${g.mode==='toggle'?'늦춤':'후'}</div>
   <div id="pgDiag">${diagHTML(g)}</div>
   <label class="rad"><input type="checkbox" id="pgExcl"${g.excl?' checked':''}> 이 그룹은 한 번에 하나만 진행 <small>(시작·끝 버튼끼리: 새로 시작하면 진행 중인 것이 자동으로 끝남. 예: PP·PK)</small></label>`:''}
-  <div class="pef pacts">${g.type==='ev'?'<button type="button" class="chip" id="pgAll">모든 버튼을 그룹 기본값으로</button>':''}<button type="button" class="chip warnb" id="pgDel">${peArm.g===g.id?'정말 삭제? 한 번 더':'그룹 삭제'}</button></div>`;
+  <div class="pef pacts">${g.type==='ev'?'<button type="button" class="chip" id="pgAll">모든 버튼을 그룹 기본값으로</button>':''}<button type="button" class="chip warnb" id="pgDel">그룹 삭제</button></div>`;
 }
 function renderPEGrid(){
   const g=pg(),el=$('#peGrid');$('#peBtnsH').hidden=!g;
@@ -1963,9 +2019,9 @@ $('#pe').addEventListener('click',e=>{
     case'pbDup':{if(!g||!b)return;const c=JSON.parse(JSON.stringify(b));c.id=nid('b');c.label=uniqLabel(b.label);c.code=null;c.shift=false;g.buttons.splice(g.buttons.indexOf(b)+1,0,c);peB=c.id;peNote={t:'ok',m:'복제했습니다 (단축키는 비워 둠)'};touch();renderPE();return}
     case'pbDel':{if(!g||!b)return;g.buttons.splice(g.buttons.indexOf(b),1);peB=null;touch();renderPE();$('#peMsg').textContent=`'${b.label}' 버튼을 뺐습니다. 이미 기록한 태그는 목록에 그대로 남습니다.`;return}
     case'pgAll':if(g){g.buttons.forEach(x=>{x.own=false;x.mode=x.lead=x.lag=null});touch();renderPE();$('#peMsg').textContent='이 그룹의 모든 버튼이 그룹 기본값을 따릅니다'}return;
-    case'pgDel':{if(!g)return;if(peArm.g!==g.id){peArm={g:g.id};renderPEGroup();setTimeout(()=>{if(peArm.g===g.id){peArm={};if(PD)renderPEGroup()}},3000);return}
-      const n=evCount(g.id);PD.groups=PD.groups.filter(x=>x!==g);peG=(PD.groups[0]||{}).id||null;peB=null;peArm={};touch();renderPE();$('#peMsg').textContent=`'${g.name}' 그룹을 뺐습니다${n?` — 기록된 태그 ${n}개는 목록에 그대로 남습니다`:''}`;return}
-    case'peReset':if(peArm.r){PD=defaultPanel(true);peG=PD.groups[0].id;peB=null;peArm={};touch();renderPE();$('#peReset').textContent='기본 패널로';$('#peMsg').textContent='처음 패널(다트피쉬 코드)로 되돌렸습니다 — [저장]을 눌러야 적용됩니다'}else{peArm={r:1};$('#peReset').textContent='정말 되돌리기? 한 번 더';setTimeout(()=>{if(peArm.r){peArm.r=0;$('#peReset').textContent='기본 패널로'}},3000)}return;
+    case'pgDel':{if(!g)return;const n=evCount(g.id);
+      ask({t:`'${g.name||'이름 없는'}' 그룹을 지울까요?`,p:`버튼 ${g.buttons.length}개가 같이 빠집니다.${n?`\n이미 기록한 태그 ${n}개는 목록에 그대로 남습니다.`:''}\n[저장]을 누르기 전에는 [취소]로 되돌릴 수 있습니다.`,ok:'그룹 지우기',danger:1}).then(y=>{if(!y||!PD)return;PD.groups=PD.groups.filter(x=>x!==g);peG=(PD.groups[0]||{}).id||null;peB=null;touch();renderPE();$('#peMsg').textContent=`'${g.name}' 그룹을 뺐습니다${n?` — 기록된 태그 ${n}개는 목록에 그대로 남습니다`:''}`});return}
+    case'peReset':ask({t:'처음 패널로 되돌릴까요?',p:'그룹·버튼·단축키·색이 처음 상태(다트피쉬 코드)로 바뀝니다.\n[저장]을 누르기 전에는 [취소]로 되돌릴 수 있습니다.',ok:'처음 패널로'}).then(y=>{if(!y||!PD)return;PD=defaultPanel(true);peG=PD.groups[0].id;peB=null;touch();renderPE();$('#peMsg').textContent='처음 패널(다트피쉬 코드)로 되돌렸습니다 — [저장]을 눌러야 적용됩니다'});return;
     case'peExport':peExport();return;
     case'peImport':$('#peFile').click();return;
     case'peCancel':peClose(true);return;
@@ -2040,6 +2096,68 @@ $('#peFile').addEventListener('change',async e=>{
   catch(x){$('#peMsg').textContent='⚠ 코드 패널 파일이 아닙니다 (Coach Note에서 내보낸 .json 파일을 골라주세요)'}
 });
 $('#editPanel').addEventListener('click',()=>openEditor());
+
+/* ---------- 확인 창 ---------- */
+let cfmR=null;
+function ask({t,p,ok='확인',danger=false}){
+  if(cfmR)cfmR(false);
+  $('#cfmT').textContent=t;$('#cfmP').textContent=p||'';$('#cfmP').hidden=!p;
+  const b=$('#cfmOk');b.textContent=ok;b.classList.toggle('danger',!!danger);b.classList.toggle('pri',!danger);
+  $('#cfm').hidden=false;
+  return new Promise(r=>{cfmR=v=>{cfmR=null;$('#cfm').hidden=true;r(v)}});
+}
+$('#cfmOk').addEventListener('click',()=>cfmR&&cfmR(true));
+$('#cfmNo').addEventListener('click',()=>cfmR&&cfmR(false));
+$('#cfm').addEventListener('click',e=>{if(e.target===$('#cfm')&&cfmR)cfmR(false)});
+
+/* ---------- 앞뒤 자르기 (경기 구간) ----------
+   원본 파일은 그대로 두고 경기 전·후를 숨긴다. 자르는 동안은 재생바에 영상 전체가 보임 */
+function renderGame(){if(!S.file||!S.has)return;$('#game').innerHTML=`<b>${esc(S.file.name)}</b> · ${vid.videoWidth}×${vid.videoHeight} · ${isTrimmed()?`<span class="trimd" title="앞뒤를 잘라낸 경기 구간 (원본 ${fmt(D())})">✂ 경기 ${fmt(TB()-TA())}</span> <span>(원본 ${fmt(D())})</span>`:fmt(D())} · ${(S.file.size/1e9).toFixed(2)}GB`}
+const outside=(T,e)=>!(e.end>T.a+.01&&e.start<T.b-.01);
+function renderTrim(){
+  const T=S.trimEdit;if(!T)return;const d=D(),pa=T.a/d*100,pb=T.b/d*100;
+  $('#tcA').style.cssText=`left:0;width:${pa}%`;$('#tcB').style.cssText=`left:${pb}%;right:0`;
+  $('#tcut [data-th=a]').style.left=pa+'%';$('#tcut [data-th=b]').style.left=pb+'%';
+  $('#trA').textContent=fmt(T.a,1);$('#trB').textContent=fmt(T.b,1);
+  const n=S.events.filter(e=>outside(T,e)).length;
+  $('#trLen').innerHTML=`남는 경기 <b>${fmt(T.b-T.a)}</b> (앞 ${fmt(T.a)} · 뒤 ${fmt(d-T.b)} 잘라냄)${n?` <em>· 태그 ${n}개 숨겨짐</em>`:''}`;
+}
+function trimOpen(){
+  if(!needVid())return;if(isPresent()){toast('프레젠테이션 모드를 끝낸 뒤 자를 수 있습니다');return}
+  if(S.trimEdit)return;stopQueue();vid.pause();
+  S.trimEdit={a:TA(),b:TB()};document.body.classList.add('trimming');$('#trimBar').hidden=false;renderAll();
+  toast('흰 막대(시작·끝)를 끌거나, 장면을 맞추고 [지금 위치로] → [자르기 적용]. ← → = 1프레임');
+}
+function trimEnd(){S.trimEdit=null;document.body.classList.remove('trimming');$('#trimBar').hidden=true}
+function trimSet(k,t){
+  const T=S.trimEdit;if(!T)return;t=+clamp(t,0,D()).toFixed(2);
+  if(k==='a'){if(t>T.b-10){t=Math.max(0,T.b-10);toast('경기 구간은 10초 이상이어야 합니다')}T.a=t}
+  else{if(t<T.a+10){t=Math.min(D(),T.a+10);toast('경기 구간은 10초 이상이어야 합니다')}T.b=t}
+  renderTrim();
+}
+async function trimApply(){
+  const T=S.trimEdit;if(!T)return;const n=S.events.filter(e=>outside(T,e)).length;
+  if(n&&!await ask({t:'잘라낸 부분에 태그가 있습니다',p:`태그 ${n}개가 잘라낸 부분에 있습니다.\n이 태그는 지워지지 않고 숨겨지며, 나중에 범위를 넓히면 다시 보입니다.`,ok:'자르기 적용'}))return;
+  S.trim={a:T.a<.05?0:T.a,b:T.b>D()-.05?null:T.b};trimEnd();
+  const t=vid.currentTime;if(t<TA()||t>TB())vid.currentTime=TA();
+  saveNow();renderAll();renderGame();
+  toast(isTrimmed()?`앞뒤를 잘랐습니다 — 경기 ${fmt(TB()-TA())} · 시간은 경기 시작 = 0:00`:'자르지 않은 영상 전체로 되돌렸습니다');
+}
+$('#trimBtn').addEventListener('click',trimOpen);
+$('#trSetA').addEventListener('click',()=>{trimSet('a',vid.currentTime);toast(`경기 시작 = ${fmt(S.trimEdit.a,1)}`)});
+$('#trSetB').addEventListener('click',()=>{trimSet('b',vid.currentTime);toast(`경기 끝 = ${fmt(S.trimEdit.b,1)}`)});
+$('#trA').addEventListener('click',()=>{vid.pause();seekTo(S.trimEdit.a)});
+$('#trB').addEventListener('click',()=>{vid.pause();seekTo(S.trimEdit.b)});
+$('#trAll').addEventListener('click',()=>{S.trimEdit.a=0;S.trimEdit.b=D();renderTrim();toast('잘라낸 부분 없이 영상 전체 — [자르기 적용]을 눌러야 바뀝니다')});
+$('#trCancel').addEventListener('click',()=>{trimEnd();renderAll();toast('자르기를 취소했습니다')});
+$('#trOk').addEventListener('click',trimApply);
+$('#tcut').addEventListener('pointerdown',e=>{
+  const h=e.target.closest('[data-th]');if(!h||!S.trimEdit)return;e.stopPropagation();e.preventDefault();
+  const k=h.dataset.th;h.setPointerCapture(e.pointerId);vid.pause();
+  const mv=ev=>{const r=$('#tl').getBoundingClientRect();trimSet(k,clamp((ev.clientX-r.left)/r.width,0,1)*D());vid.currentTime=S.trimEdit[k]};
+  const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up)};
+  h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up);
+});
 
 /* ---------- 시작 ---------- */
 load();cleanKw();
