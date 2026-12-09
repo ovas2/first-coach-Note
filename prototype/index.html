@@ -151,11 +151,13 @@ body.present .badge.ice{display:none}
 .lead{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--mute);margin-bottom:4px}
 .lead input,.pop input[type=number],.di input[type=number]{width:56px;height:30px;padding:0 6px;border:1px solid var(--line);border-radius:5px;background:var(--bg);text-align:right}
 .cat h4{margin:12px 0 5px;font-size:13px;font-style:italic;font-weight:600;color:#c9d3df}
+.cat h4 em{font-style:normal;font-weight:400;font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:3px;padding:0 4px;margin-left:6px;vertical-align:1px}
+.pbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 2px;color:var(--mute);font-size:13px}
 .cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(64px*var(--ks,1)),1fr));gap:4px}
 .k{position:relative;height:calc(46px*var(--ks,1));padding:2px;border:0;border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;font-size:calc(13px*var(--ks,1));font-weight:600;overflow:hidden}
 .k span,.k small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.k.kw{background:var(--kw);color:var(--kwi)}
-.k.ev{background:var(--ev);color:var(--evi)}
+.k.kw{background:var(--bc,var(--kw));color:var(--bi,var(--kwi))}
+.k.ev{background:var(--bc,var(--ev));color:var(--bi,var(--evi))}
 .k.pl{background:#dfe5ec;color:#0c1016;font-size:calc(15px*var(--ks,1))}
 .k.pl small{font-size:calc(12px*var(--ks,1));font-weight:400;opacity:.8}
 .k kbd{font-family:inherit;font-size:calc(12px*var(--ks,1));line-height:1;opacity:.75;margin-top:3px}
@@ -276,6 +278,63 @@ body.present .deck{display:flex}
 .pop .row{display:flex;align-items:center;gap:6px;margin:10px 0 4px;color:var(--mute)}
 .pop p{margin:8px 0 0;color:var(--mute);font-size:13px}
 .pop input:disabled{opacity:.4}
+.pop#pop{width:310px}
+.pop #pHint{margin:6px 0 0;line-height:1.45}
+/* 코드 패널 편집 창 */
+.card.pe{width:min(1180px,100%);height:min(94vh,920px);max-height:94vh;display:flex;flex-direction:column;padding:16px 18px;overflow:hidden}
+.card.pe>p{margin:0 0 10px}
+.peb{flex:1;min-height:0;display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px}
+.pel{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);padding-right:12px}
+.pe h5{margin:2px 0 8px;font-size:15px}
+.pe h5 small{color:var(--mute);font-weight:400;font-size:13px}
+#peGroups{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1}
+#peGroups li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;column-gap:8px;align-items:center;padding:6px 8px;margin-bottom:2px;border-radius:6px;cursor:pointer;border:1px solid transparent}
+#peGroups li i{grid-row:1/3;width:12px;height:30px;border-radius:3px}
+#peGroups li b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+#peGroups li small{grid-column:2;color:var(--mute);font-size:12px}
+#peGroups li .mv{grid-column:3;grid-row:1/3;display:flex;flex-direction:column;gap:2px}
+#peGroups li .mv button{width:26px;height:17px;padding:0;border:0;border-radius:3px;background:var(--p3);color:var(--mute);font-size:9px;line-height:1}
+#peGroups li .mv button:hover{color:var(--ink)}
+#peGroups li .mv button:disabled{opacity:.25}
+#peGroups li:hover{background:var(--p2)}
+#peGroups li.on{background:var(--p3);border-color:var(--ink)}
+#peGroups li.none{cursor:default;color:var(--mute)}
+.pel .pacts{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.per{overflow-y:auto;min-height:0;padding:0 6px 10px 0}
+#peGSet,#peBSet{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+#peGSet{margin-bottom:14px}
+.pef{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:7px 0}
+.pef .pl{flex:none;width:96px;color:var(--mute)}
+.card.pe .pef input[type=text]{flex:1;width:auto;min-width:160px;max-width:320px;height:34px;font-size:15px}
+.card.pe input[type=number]{width:70px;height:32px;font-size:14px;text-align:right;padding:0 6px}
+.card.pe label.rad{display:inline-flex;align-items:center;gap:5px;margin:2px 14px 2px 0;color:var(--ink)}
+.card.pe label.rad small{color:var(--mute)}
+.card.pe .penote{margin:4px 0 6px;font-size:13px;color:var(--mute);line-height:1.45}
+.card.pe .penote.ok{color:#7bd389}.card.pe .penote.warn{color:#f5d76e}.card.pe .penote.err{color:#ff8a80}
+.pediag{display:flex;align-items:stretch;height:30px;margin:8px 0 2px;max-width:560px;border-radius:5px;overflow:hidden;font-size:12px}
+.pediag span{display:flex;align-items:center;justify-content:center;padding:0 8px;background:rgba(143,187,224,.2);white-space:nowrap;min-width:56px}
+.pediag span.mid{flex:3;background:rgba(226,120,76,.24)}
+.pediag b{display:flex;align-items:center;padding:0 8px;background:var(--ink);color:#0c1016;font-weight:700;white-space:nowrap}
+.sws{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.sws button{width:22px;height:22px;padding:0;border:2px solid transparent;border-radius:4px}
+.sws button.on{border-color:#fff;box-shadow:inset 0 0 0 1px #000}
+.sws input[type=color]{width:32px;height:24px;padding:0;border:1px solid var(--line);border-radius:4px;background:none;cursor:pointer}
+#peGrid{margin:4px 0 14px}
+#peGrid .k{cursor:pointer;user-select:none}
+#peGrid .k kbd{display:inline;margin:3px 0 0;padding:0;border:0;background:none;color:inherit;font-size:calc(12px*var(--ks,1));line-height:1;opacity:.75}
+#peGrid .k.pick{outline:3px solid #fff;outline-offset:-3px;box-shadow:0 0 0 2px var(--slow)}
+#peGrid .k.drop{box-shadow:-4px 0 0 var(--slow)}
+#peGrid .k.drag{opacity:.4}
+#peGrid .addk{background:none;border:1px dashed var(--line);color:var(--mute)}
+#peGrid .addk:hover{color:var(--ink);border-color:var(--ink);filter:none}
+.kcap{min-width:130px;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--p2);font-weight:700;font-size:15px}
+.kcap:hover{border-color:var(--ink)}
+.kcap.wait{border-color:var(--slow);color:var(--slow);animation:pulse 1s infinite}
+.chip.warnb{color:#ff8a80}
+.chip:disabled{opacity:.4}
+.pef.pacts{margin-top:12px}
+.pefoot{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+#peMsg{flex:1;min-width:200px;color:var(--slow);font-size:13px}
 body.present .top,body.present .panel,body.present .bottom,body.present .split.h{display:none}
 body.present .app{grid-template-rows:minmax(0,1fr)}
 @media (max-width:1000px){
@@ -290,12 +349,16 @@ body.present .app{grid-template-rows:minmax(0,1fr)}
  .tw{max-height:440px}
  .top{flex-wrap:wrap;padding:8px 12px}
  .game{order:3;flex-basis:100%}
+ .peb{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;overflow-y:auto}
+ .pel{border-right:0;padding-right:0}
+ #peGroups{flex:none;max-height:210px}
+ .per{overflow:visible}
 }
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#8fbbe0" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="#ff4136"/></svg>Coach Note <small>프로토타입 v0.5</small></div>
+  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#8fbbe0" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="#ff4136"/></svg>Coach Note <small>프로토타입 v0.6</small></div>
   <div class="game" id="game">영상을 열면 파일 정보가 여기에 표시됩니다</div>
   <div class="acts">
     <button class="btn pri" id="openBtn">영상 열기</button>
@@ -366,9 +429,9 @@ body.present .app{grid-template-rows:minmax(0,1fr)}
     <div class="ptabs"><button class="ptab on" data-ptab="codes">코드 버튼</button><button class="ptab" data-ptab="players">선수 (Individual)</button></div>
     <div id="pCodes">
       <div class="state" id="state"></div>
-      <div class="lead">기본 태그 길이: 앞 <input type="number" id="lead" min="0" max="60"> 초 · 뒤 <input type="number" id="lag" min="0" max="60"> 초</div>
+      <div class="pbar"><button class="chip" id="editPanel" title="버튼·단축키·기록 방식·그룹을 바꾸는 창">✎ 코드 패널 편집</button><span>버튼·단축키·시작·끝·그룹을 내 방식대로</span></div>
       <div id="cats"></div>
-      <p class="legend"><i style="background:var(--kw)"></i>파랑 = 상태 버튼. 켜두면 이후 모든 태그에 자동으로 붙습니다 (줄마다 하나만 켜짐).<br><i style="background:var(--ev)"></i>주황 = 이벤트 버튼. 누른 순간 앞뒤로 장면이 기록됩니다.<br>오른쪽 위에 삼각형이 있는 버튼은 시작·끝을 직접 누르는 버튼입니다.<br><b>버튼을 오른쪽 클릭</b>하면 그 버튼만 길이·방식을 따로 정할 수 있습니다. 버튼 위에 마우스를 올리면 약어 뜻이 보입니다.</p>
+      <p class="legend"><b>상태 버튼</b>(그룹 이름 옆 <i style="background:none;border:1px solid var(--line);width:auto;height:auto;padding:0 3px;font-style:normal;font-size:11px">상태</i>): 켜두면 이후 모든 태그에 자동으로 붙습니다 (그룹마다 하나만 켜짐).<br><b>이벤트 버튼</b>: 누르면 장면이 기록됩니다. 오른쪽 위에 삼각형이 있는 버튼은 시작·끝을 직접 누르는 버튼입니다.<br><b>버튼을 오른쪽 클릭</b>하면 그 버튼의 기록 방식·시작·끝을 바로 바꿀 수 있고, <b>[✎ 코드 패널 편집]</b>에서 버튼 이름·단축키·색·그룹을 마음대로 만들고 바꿀 수 있습니다. 버튼 위에 마우스를 올리면 약어 뜻이 보입니다.</p>
     </div>
     <div id="pPlayers" hidden>
       <div class="target" id="target"></div>
@@ -419,8 +482,9 @@ body.present .app{grid-template-rows:minmax(0,1fr)}
   <h4 id="popT"></h4>
   <label><input type="radio" name="pm" value="auto"> 누르면 앞뒤 자동 기록</label>
   <label><input type="radio" name="pm" value="toggle"> 시작·끝 직접 누르기</label>
-  <div class="row">앞 <input type="number" id="pLead" min="0" max="60"> 초 · 뒤 <input type="number" id="pLag" min="0" max="60"> 초</div>
-  <div class="cardf"><button class="btn" id="popReset">기본값</button><button class="btn pri" id="popOk">확인</button></div>
+  <div class="row">시작 <input type="number" id="pLead" min="0" max="120" step="0.5"> 초 <span id="pLeadW">전</span> · 끝 <input type="number" id="pLag" min="0" max="120" step="0.5"> 초 <span id="pLagW">후</span></div>
+  <p id="pHint"></p>
+  <div class="cardf"><button class="btn" id="popMore" title="이름·단축키·색까지 바꾸기">편집 창…</button><button class="btn" id="popReset" title="이 버튼의 따로 설정을 지우고 그룹 기본값 따르기">그룹 기본값</button><button class="btn pri" id="popOk">확인</button></div>
 </div>
 <div class="pop pk" id="pk" hidden></div>
 
@@ -444,11 +508,30 @@ body.present .app{grid-template-rows:minmax(0,1fr)}
     <tr><td><kbd>Delete</kbd></td><td>선택한 그림 삭제, 그림이 없으면 선택한 이벤트 삭제</td></tr>
     <tr><td>그림 더블클릭</td><td>길이 표시·텍스트 글자 고치기 (텍스트는 끌어서 옮기고, 오른쪽 아래 흰 점으로 크기 조절)</td></tr>
     <tr><td><kbd>Esc</kbd></td><td>그리던 것(점 찍어 구역 포함) 취소 → 선택 해제 → "누가?" 막대 닫기 → 확대 해제 → 도구 해제 → 프레젠테이션 모드 끝내기</td></tr>
-    <tr><td>버튼 오른쪽 클릭</td><td>그 버튼의 길이·방식(앞뒤 자동 / 시작·끝 직접) 설정</td></tr>
+    <tr><td>버튼 오른쪽 클릭</td><td>이벤트 버튼: 그 버튼만 기록 방식(앞뒤 자동 / 시작·끝 직접)과 시작·끝 초 바로 바꾸기 · 상태 버튼: 편집 창 열기</td></tr>
+    <tr><td>[✎ 코드 패널 편집]</td><td>버튼·그룹 만들기·지우기·순서 바꾸기, 이름·뜻·단축키·색, 그룹별 기본 기록 방식. 파일로 내보내 다른 PC에서 불러오기</td></tr>
     <tr><td>목록의 '위치' 제목</td><td>누를 때마다 오름차순 ↔ 내림차순. '#' 제목 = 최근 기록순(새 태그가 맨 위)</td></tr>
     <tr><td>창 경계선 끌기</td><td>영상·코드 패널·목록 크기 조절 (더블클릭 = 원래대로)</td></tr>
   </tbody></table>
   <div class="cardf"><button class="btn" data-close>닫기</button></div>
+</div></div>
+<div class="modal" id="pe" hidden data-keep><div class="card pe" role="dialog" aria-labelledby="peT">
+  <h3 id="peT">코드 패널 편집</h3>
+  <p>버튼·단축키·기록 방식(시작·끝)·그룹을 마음대로 바꿉니다. <b>[저장]</b>을 눌러야 적용되고, 이 PC에 저장됩니다.</p>
+  <div class="peb">
+    <div class="pel">
+      <h5>그룹</h5>
+      <ul id="peGroups"></ul>
+      <div class="pacts"><button class="chip" id="peAddEv">+ 이벤트 그룹</button><button class="chip" id="peAddKw">+ 상태 그룹</button></div>
+    </div>
+    <div class="per">
+      <div id="peGSet"></div>
+      <h5 id="peBtnsH">버튼 <small>— 눌러서 고르기 · 끌어서 순서 바꾸기</small></h5>
+      <div class="cg" id="peGrid"></div>
+      <div id="peBSet"></div>
+    </div>
+  </div>
+  <div class="pefoot"><button class="btn" id="peReset">기본 패널로</button><button class="btn" id="peExport" title="백업하거나 다른 PC로 옮길 때">파일로 내보내기</button><button class="btn" id="peImport">파일 불러오기</button><input type="file" id="peFile" accept=".json,application/json" hidden><span id="peMsg" role="status"></span><button class="btn" id="peCancel">취소</button><button class="btn pri" id="peSave">저장</button></div>
 </div></div>
 <div class="modal" id="vm" hidden><div class="card">
   <h3>보기 설정</h3>
@@ -503,16 +586,76 @@ const CATS=[
  {id:'ind',name:'Shift (출전)',type:'ev',mode:'toggle',color:'#4cc9f0',items:[]}
 ];
 /* 약어 뜻: 코치님 확인 + 기획서 5-2 */
-const DESC={FOCI:'Faceoff center ice',FOOZ:'Faceoff offensive zone',FONZ:'Faceoff neutral zone',FODZ:'Faceoff defensive zone',OZP:'Offensive zone play',DZC:'Defensive zone coverage',LRF:'Line rush for (entry)',LRA:'Line rush against',BONZ:'Breakout neutral zone',BO:'Breakout',BOC:'Breakout control',SF:'Shot for',MS:'Missed shot','C+':'Scoring chance for','C-':'Scoring chance against',GF:'Goal for',GA:'Goal against',FC:'Forecheck',FCNZ:'Neutral zone forecheck',FCC:'Forecheck control',Tracking:'Backcheck (tracking)',SA:'Shot against',to:'Turnover',ta:'Takeaway',BS:'Blocked shot','Miss BS':'Missed block',shm:'Short-handed',dp:'Discipline',LC:'Line change',OMF:'Odd-man rush for',OMA:'Odd-man rush against',head:'Head coach clip'};
-const CAT={},BTN={},KEYMAP={},CODECAT={};
-const KWCATS=CATS.filter(c=>c.type==='kw'),EVCATS=CATS.filter(c=>c.type==='ev');
-const COLS=[...KWCATS.map(c=>c.id),'pl'];
-const colName=cid=>cid==='pl'?'Individual':CAT[cid].name;
+const DEF_DESC={FOCI:'Faceoff center ice',FOOZ:'Faceoff offensive zone',FONZ:'Faceoff neutral zone',FODZ:'Faceoff defensive zone',OZP:'Offensive zone play',DZC:'Defensive zone coverage',LRF:'Line rush for (entry)',LRA:'Line rush against',BONZ:'Breakout neutral zone',BO:'Breakout',BOC:'Breakout control',SF:'Shot for',MS:'Missed shot','C+':'Scoring chance for','C-':'Scoring chance against',GF:'Goal for',GA:'Goal against',FC:'Forecheck',FCNZ:'Neutral zone forecheck',FCC:'Forecheck control',Tracking:'Backcheck (tracking)',SA:'Shot against',to:'Turnover',ta:'Takeaway',BS:'Blocked shot','Miss BS':'Missed block',shm:'Short-handed',dp:'Discipline',LC:'Line change',OMF:'Odd-man rush for',OMA:'Odd-man rush against',head:'Head coach clip'};
 const codeOf=k=>{let s='';if(k.startsWith('Shift+')){s='S+';k=k.slice(6)}return s+(/^[a-z]$/i.test(k)?'Key'+k.toUpperCase():/^\d$/.test(k)?'Digit'+k:k==='/'?'Slash':k==='`'?'Backquote':k)};
-CATS.forEach(c=>{CAT[c.id]=c;c.items.forEach(([label,key])=>{const id=c.id+'|'+label;BTN[id]={c,label,key};if(key)KEYMAP[codeOf(key)]=id;if(c.type==='ev')CODECAT[label]=c.id})});
+/* ---------- 코드 패널 데이터 (코치가 편집 창에서 바꿈) ----------
+   PANEL = {v:1, groups:[{id,name,type:'kw'|'ev',color,mode:'auto'|'toggle',lead,lag,excl,buttons:[
+            {id,label,code,shift,desc,color,own,mode,lead,lag}]}]}
+   - type kw = 상태 버튼(켜두면 이후 태그에 붙음), ev = 이벤트 버튼(장면 기록)
+   - own=false 이면 그룹 기본 방식·길이를 따름. color=null 이면 그룹 색 */
+const RESERVED_IDS=new Set(['ind','pl','none','all']);
+const IND={id:'ind',name:'Shift (출전)',type:'ev',mode:'toggle',lead:0,lag:0,excl:false,color:'#4cc9f0',buttons:[]};
+const num=(v,d,a=0,b=120)=>{v=parseFloat(v);return isFinite(v)?Math.round(Math.min(b,Math.max(a,v))*10)/10:d};
+const hexOk=c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c);
+const nid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const KEYNAME={Slash:'/',Backquote:'`',Semicolon:';',Quote:"'",Comma:',',Period:'.',Minus:'-',Equal:'=',Backslash:'\\',NumpadAdd:'Num+',NumpadSubtract:'Num-',NumpadMultiply:'Num*',NumpadDivide:'Num/',NumpadDecimal:'Num.'};
+const keyName=c=>!c?'':/^Key[A-Z]$/.test(c)?c.slice(3):/^Digit\d$/.test(c)?c.slice(5):/^Numpad\d$/.test(c)?'Num'+c.slice(6):KEYNAME[c]||c;
+const keyLabel=b=>b&&b.code?(b.shift?'Shift+':'')+keyName(b.code):'';
+/* 단축키로 못 쓰는 키 (이미 다른 기능) */
+const RESERVED_KEYS={Space:'재생·정지',ArrowLeft:'프레임 이동',ArrowRight:'프레임 이동',ArrowUp:'재생 속도',ArrowDown:'재생 속도',PageUp:'이전 클립',PageDown:'다음 클립',BracketLeft:'슬로우 시작',BracketRight:'슬로우 끝',KeyV:'다시 보기',KeyK:'정지 그림',KeyJ:'자막',Enter:'구역 완성',Tab:'칸 이동',Escape:'취소',Delete:'삭제',Backspace:'삭제'};
+const SHIFT_FREE=new Set(['KeyV','KeyK','KeyJ']);
+const KEY_OK=/^(Key[A-Z]|Digit\d|Numpad\d|F([2-4]|[6-9]|10)|Slash|Backquote|Semicolon|Quote|Comma|Period|Minus|Equal|Backslash|NumpadAdd|NumpadSubtract|NumpadMultiply|NumpadDivide|NumpadDecimal|Insert|Home|End)$/;
+const keyUsable=(code,shift)=>KEY_OK.test(code)&&!(RESERVED_KEYS[code]&&!(shift&&SHIFT_FREE.has(code)));
+/* 버튼 글자색: 배경과 대비가 큰 쪽 */
+const lum=h=>{const v=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(x=>x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4));return .2126*v[0]+.7152*v[1]+.0722*v[2]};
+const inkFor=h=>hexOk(h)&&lum(h)>.19?'#10151c':'#ffffff';
+const KW_COLOR='#8fbbe0',EV_COLOR='#e2784c';
+const modeText=m=>m.mode==='toggle'?`시작·끝 직접${m.lead||m.lag?` (시작 ${m.lead}초 앞당김 · 끝 ${m.lag}초 늦춤)`:''}`:`누른 순간 앞 ${m.lead}초 · 뒤 ${m.lag}초`;
+const modeDef=(mode,g)=>mode==='toggle'?{lead:0,lag:0}:g&&g.mode==='auto'?{lead:g.lead,lag:g.lag}:{lead:5,lag:3};
+function defaultPanel(fresh){
+  const cfg=fresh?{}:ls.get('fcn:cfg',{});
+  return{v:1,groups:CATS.filter(c=>c.id!=='ind').map(c=>({id:c.id,name:c.name,type:c.type,color:c.type==='kw'?KW_COLOR:c.color||EV_COLOR,mode:c.mode==='toggle'?'toggle':'auto',lead:c.mode==='toggle'?0:5,lag:c.mode==='toggle'?0:3,excl:!!c.excl,
+    buttons:c.items.map(([label,key])=>{const k=key?codeOf(key):'',sh=k.startsWith('S+'),o=c.type==='ev'&&cfg[c.id+'|'+label];
+      return{id:c.id+'|'+label,label,code:k?(sh?k.slice(2):k):null,shift:sh,desc:DEF_DESC[label]||'',color:null,own:!!o,mode:o?(o.mode==='toggle'?'toggle':'auto'):null,lead:o?(o.mode==='toggle'?0:num(o.lead,5)):null,lag:o?(o.mode==='toggle'?0:num(o.lag,3)):null}})}))};
+}
+function validPanel(p){return!!(p&&Array.isArray(p.groups)&&p.groups.every(g=>g&&typeof g.name==='string'&&(g.type==='kw'||g.type==='ev')&&Array.isArray(g.buttons)&&g.buttons.every(b=>b&&typeof b.label==='string')))}
+function normPanel(p){
+  const gids=new Set(),bids=new Set(),keys=new Set();
+  p.groups.forEach(g=>{
+    if(!g.id||typeof g.id!=='string'||RESERVED_IDS.has(g.id)||gids.has(g.id))g.id=nid('g');gids.add(g.id);
+    g.name=String(g.name).slice(0,40);g.color=hexOk(g.color)?g.color:(g.type==='kw'?KW_COLOR:EV_COLOR);
+    g.mode=g.mode==='toggle'?'toggle':'auto';g.lead=num(g.lead,g.mode==='toggle'?0:5);g.lag=num(g.lag,g.mode==='toggle'?0:3);g.excl=!!g.excl;
+    g.buttons.forEach(b=>{
+      if(!b.id||typeof b.id!=='string'||bids.has(b.id))b.id=nid('b');bids.add(b.id);
+      b.label=String(b.label).slice(0,24);b.code=typeof b.code==='string'&&b.code?b.code:null;b.shift=!!(b.code&&b.shift);
+      if(b.code){const k=(b.shift?'S+':'')+b.code;if(!keyUsable(b.code,b.shift)||keys.has(k)){b.code=null;b.shift=false}else keys.add(k)}
+      b.desc=typeof b.desc==='string'?b.desc.slice(0,80):'';
+      b.color=hexOk(b.color)?b.color:null;b.own=g.type==='ev'&&!!b.own;b.mode=b.own?(b.mode==='toggle'?'toggle':'auto'):null;b.lead=b.own?num(b.lead,0):null;b.lag=b.own?num(b.lag,0):null;
+    });
+  });
+  p.v=1;return p;
+}
+let PANEL=(()=>{const p=ls.get('fcn:panel',null);return validPanel(p)?normPanel(p):defaultPanel()})();
+let CAT={},BTN={},KEYMAP={},CODECAT={},DESC={},KWCATS=[],EVCATS=[],COLS=[];
+const GHOST=id=>({id,name:'(지운 그룹)',type:'ev',color:'#8d9aab',items:[],g:{buttons:[]}});
+const catOf=id=>CAT[id]||GHOST(id);
+const colName=cid=>cid==='pl'?'Individual':catOf(cid).name;
+function derive(){
+  CAT={};BTN={};KEYMAP={};CODECAT={};DESC={};
+  [...PANEL.groups,IND].forEach(g=>{
+    const c={id:g.id,name:g.name,type:g.type,color:g.color,mode:g.mode,excl:g.excl,g,items:g.buttons.map(b=>[b.label,keyLabel(b)])};CAT[g.id]=c;
+    g.buttons.forEach(b=>{BTN[b.id]={id:b.id,c,label:b.label,key:keyLabel(b),b};if(b.code)KEYMAP[(b.shift?'S+':'')+b.code]=b.id;if(g.type==='ev'&&!(b.label in CODECAT))CODECAT[b.label]=g.id;if(b.desc)DESC[b.label]=b.desc});
+  });
+  KWCATS=PANEL.groups.filter(g=>g.type==='kw').map(g=>CAT[g.id]);
+  EVCATS=[...PANEL.groups.filter(g=>g.type==='ev').map(g=>CAT[g.id]),CAT.ind];
+  COLS=[...KWCATS.map(c=>c.id),'pl'];
+}
+derive();
+/* 패널이 바뀌면 상태 버튼 값 중 없어진 것 정리 */
+function cleanKw(){for(const k of Object.keys(S.kw)){const c=CAT[k];if(!c||c.type!=='kw')delete S.kw[k];else if(S.kw[k]!=null&&!c.items.some(i=>i[0]===S.kw[k]))S.kw[k]=null}}
 const DEFAULT_ROSTER=['1','4','5','7','8','9','10','11','12','14','15','16','17','18','19','21','22','23','27','30'].map(n=>({n,name:''}));
 
-const S={events:[],kw:{period:'1P',str:'55',spec:null,scout:null},open:{},onIce:{},lead:5,lag:3,filters:new Set(),q:'',sel:null,lastId:null,fresh:null,playing:null,now:null,queue:[],clipA:0,clipEnd:null,clipItem:null,slows:[],pendIn:null,tmpSlow:null,curSeg:null,inSlow:false,prevRate:1,dur:0,has:false,file:null,url:null,key:'fcn:demo',tab:'list',sort:'new',mx:{row:'marked',c1:'str',c2:'period',hide:true},cfg:ls.get('fcn:cfg',{}),keys:[],caps:[],curKey:null,keyHold:null,lastT:0,capId:null,roster:ls.get('fcn:roster',null)||DEFAULT_ROSTER,ord:{},deck:[],di:-1,dsel:-1,slide:null,fade:0,qpId:null,qpAll:false,pkId:null};
+const S={events:[],kw:{period:'1P',str:'55',spec:null,scout:null},open:{},onIce:{},lead:5,lag:3,filters:new Set(),q:'',sel:null,lastId:null,fresh:null,playing:null,now:null,queue:[],clipA:0,clipEnd:null,clipItem:null,slows:[],pendIn:null,tmpSlow:null,curSeg:null,inSlow:false,prevRate:1,dur:0,has:false,file:null,url:null,key:'fcn:demo',tab:'list',sort:'new',mx:{row:'marked',c1:'str',c2:'period',hide:true},keys:[],caps:[],curKey:null,keyHold:null,lastT:0,capId:null,roster:ls.get('fcn:roster',null)||DEFAULT_ROSTER,ord:{},deck:[],di:-1,dsel:-1,slide:null,fade:0,qpId:null,qpAll:false,pkId:null};
 let uid=1,sid=1,did=1,kid=1,cpid=1;
 const D=()=>S.dur||3853;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
@@ -526,7 +669,7 @@ const kwText=kw=>KWCATS.map(c=>kw[c.id]).filter(Boolean).join(' · ');
 const plText=e=>e.pl.map(n=>'#'+n).join(' ');
 const findEv=id=>S.events.find(e=>e.id===id);
 function itemsOf(c){
-  if(c.id!=='ind')return c.items.map(i=>i[0]);
+  if(c.id!=='ind'){const L=c.items.map(i=>i[0]);S.events.forEach(e=>{if(e.cat===c.id&&!L.includes(e.code))L.push(e.code)});return L}
   const set=new Set(S.roster.map(r=>'#'+r.n));S.events.forEach(e=>{if(e.cat==='ind')set.add(e.code)});
   return[...set].sort((a,b)=>numSort(a.slice(1),b.slice(1)));
 }
@@ -570,11 +713,12 @@ const ic={
 
 /* ---------- 저장 ---------- */
 let saveT,warned=false;
-function save(){clearTimeout(saveT);saveT=setTimeout(()=>{if(!ls.set(S.key,{events:S.events,kw:S.kw,lead:S.lead,lag:S.lag,slows:S.slows,deck:S.deck,keys:S.keys,caps:S.caps})&&!warned){warned=true;toast('저장 공간이 부족합니다 — 큰 이미지를 빼면 저장됩니다')}},250)}
+function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,250)}
+function saveNow(){clearTimeout(saveT);if(!ls.set(S.key,{events:S.events,kw:S.kw,lead:S.lead,lag:S.lag,slows:S.slows,deck:S.deck,keys:S.keys,caps:S.caps})&&!warned){warned=true;toast('저장 공간이 부족합니다 — 큰 이미지를 빼면 저장됩니다')}}
 function load(){
   const d=ls.get(S.key,null);if(!d)return 0;
   S.events=Array.isArray(d.events)?d.events:[];S.events.forEach(e=>{if(!e.pl)e.pl=[]});
-  Object.assign(S.kw,d.kw||{});if(d.lead>=0)S.lead=d.lead;if(d.lag>=0)S.lag=d.lag;
+  Object.assign(S.kw,d.kw||{});cleanKw();if(d.lead>=0)S.lead=d.lead;if(d.lag>=0)S.lag=d.lag;
   S.slows=Array.isArray(d.slows)?d.slows:[];S.deck=Array.isArray(d.deck)?d.deck:[];S.keys=Array.isArray(d.keys)?d.keys:[];S.caps=Array.isArray(d.caps)?d.caps:[];
   uid=S.events.reduce((m,e)=>Math.max(m,e.id),0)+1;sid=S.slows.reduce((m,s)=>Math.max(m,s.id),0)+1;did=S.deck.reduce((m,s)=>Math.max(m,s.id||0),0)+1;kid=S.keys.reduce((m,s)=>Math.max(m,s.id),0)+1;cpid=S.caps.reduce((m,s)=>Math.max(m,s.id),0)+1;
   return S.events.length;
@@ -601,22 +745,26 @@ document.querySelectorAll('.split').forEach(sp=>{
 });
 
 /* ---------- 코드 패널 ---------- */
-const btnMode=id=>{const b=BTN[id],c=S.cfg[id]||{};return{mode:c.mode||(b.c.mode==='toggle'?'toggle':'auto'),lead:c.lead??S.lead,lag:c.lag??S.lag,own:!!S.cfg[id]}};
-$('#cats').innerHTML=CATS.filter(c=>c.id!=='ind').map(c=>`<div class="cat"><h4>${esc(c.name)}</h4><div class="cg">${c.items.map(([l,k])=>`<button class="k ${c.type}" data-id="${esc(c.id+'|'+l)}"><span>${esc(l)}</span>${k?`<kbd>[${esc(k)}]</kbd>`:''}</button>`).join('')}</div></div>`).join('');
+/* 버튼 기록 방식: 버튼이 따로 정했으면 그 값, 아니면 그룹 기본값 */
+const btnMode=id=>{const B=BTN[id];if(!B)return{mode:'auto',lead:5,lag:3,own:false};const b=B.b,g=B.c.g;return b.own?{mode:b.mode,lead:b.lead,lag:b.lag,own:true}:{mode:g.mode||'auto',lead:g.lead||0,lag:g.lag||0,own:false}};
+function buildCats(){
+  $('#cats').innerHTML=PANEL.groups.map(g=>`<div class="cat"><h4>${esc(g.name)}${g.type==='kw'?'<em>상태</em>':''}</h4><div class="cg">${g.buttons.map(b=>{const c=b.color||g.color;return`<button class="k ${g.type}" data-id="${esc(b.id)}" style="--bc:${c};--bi:${inkFor(c)}"><span>${esc(b.label)}</span>${b.code?`<kbd>[${esc(keyLabel(b))}]</kbd>`:''}</button>`}).join('')}</div></div>`).join('')||'<p class="nodata">버튼이 없습니다. [✎ 코드 패널 편집]에서 만드세요.</p>';
+}
+buildCats();
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('.k');if(b)press(b.dataset.id)});
 function renderPanel(){
   document.querySelectorAll('#cats .k').forEach(b=>{
-    const id=b.dataset.id,{c,label,key}=BTN[id],d=DESC[label]?' — '+DESC[label]:'';
+    const id=b.dataset.id,B=BTN[id];if(!B)return;const{c,label,key}=B,d=B.b.desc?' — '+B.b.desc:'';
     b.classList.toggle('on',c.type==='kw'&&S.kw[c.id]===label);
     b.classList.toggle('rec',!!S.open[id]);
-    if(c.type==='ev'){const m=btnMode(id);b.classList.toggle('tg',m.mode==='toggle');b.title=`${label}${d}${key?' ['+key+']':''}\n${m.mode==='toggle'?'시작·끝 직접':'앞 '+m.lead+'초 · 뒤 '+m.lag+'초'}${m.own?' (개별 설정)':''} · 오른쪽 클릭 = 설정`}
-    else b.title=`${label}${key?' ['+key+']':''} — 상태 버튼`;
+    if(c.type==='ev'){const m=btnMode(id);b.classList.toggle('tg',m.mode==='toggle');b.title=`${label}${d}${key?' ['+key+']':''}\n${modeText(m)}${m.own?' (이 버튼만 따로)':''} · 오른쪽 클릭 = 설정`}
+    else b.title=`${label}${d}${key?' ['+key+']':''} — 상태 버튼 · 오른쪽 클릭 = 편집`;
   });
   $('#state').innerHTML=KWCATS.map(c=>`<i><span>${esc(c.name)}</span> ${esc(S.kw[c.id]||'—')}</i>`).join('');
   renderBadges();
 }
 function renderBadges(){
-  const b=Object.keys(S.open).map(id=>`<span class="badge rec">● ${esc(BTN[id].label)} 진행 중</span>`);
+  const b=Object.keys(S.open).filter(id=>BTN[id]).map(id=>`<span class="badge rec">● ${esc(BTN[id].label)} 진행 중</span>`);
   const ice=Object.keys(S.onIce);if(ice.length)b.push(`<span class="badge ice">출전 ${ice.length}명</span>`);
   if(S.inSlow)b.push(`<span class="badge slow">SLOW ${vid.playbackRate}×</span>`);
   if(S.curKey)b.push(`<span class="badge kf">⏸ 정지 그림${S.keyHold?'':' · Space = 계속'}</span>`);
@@ -631,8 +779,9 @@ function press(id){
   if(!S.has){toast('영상을 먼저 열어주세요');return}
   const t=vid.currentTime,m=btnMode(id);
   if(m.mode==='toggle'){
-    if(S.open[id]){const o=S.open[id];delete S.open[id];const e=addEvent(b,o.t,Math.max(t,o.t+1),o.kw);renderPanel();askWho(e);return}
-    if(c.excl)for(const k of Object.keys(S.open))if(BTN[k].c.id===c.id){const o=S.open[k];delete S.open[k];addEvent(BTN[k],o.t,Math.max(t,o.t+1),o.kw)}
+    /* 시작·끝 버튼도 시작을 앞당기고 끝을 늦출 수 있음 (lead/lag) */
+    if(S.open[id]){const o=S.open[id];delete S.open[id];const e=addEvent(b,Math.max(0,o.t-m.lead),Math.min(D(),Math.max(t,o.t+1)+m.lag),o.kw);renderPanel();askWho(e);return}
+    if(c.excl)for(const k of Object.keys(S.open))if(BTN[k]&&BTN[k].c.id===c.id){const o=S.open[k],mk=btnMode(k);delete S.open[k];addEvent(BTN[k],Math.max(0,o.t-mk.lead),Math.min(D(),Math.max(t,o.t+1)+mk.lag),o.kw)}
     S.open[id]={t,kw:{...S.kw}};renderPanel();toast(`${b.label} 시작 — 끝나는 지점에서 한 번 더 누르세요`);return;
   }
   askWho(addEvent(b,Math.max(0,t-m.lead),Math.min(D(),t+m.lag)));
@@ -644,24 +793,30 @@ function addEvent(b,start,end,kw,pl){
   return e;
 }
 
-/* 버튼별 설정 */
+/* 버튼별 설정 (오른쪽 클릭) */
 let popId=null;
-$('#cats').addEventListener('contextmenu',e=>{e.preventDefault();const b=e.target.closest('.k.ev');if(b)openPop(b.dataset.id,e.clientX,e.clientY)});
+$('#cats').addEventListener('contextmenu',e=>{const b=e.target.closest('.k');if(!b)return;e.preventDefault();const B=BTN[b.dataset.id];if(!B)return;if(B.c.type==='ev')openPop(B.id,e.clientX,e.clientY);else openEditor(B.c.id,B.id)});
 function openPop(id,x,y){
-  popId=id;const m=btnMode(id);$('#popT').textContent=`${BTN[id].label} 버튼 설정`;
+  popId=id;const m=btnMode(id);$('#popT').textContent=`${BTN[id].label} 버튼 설정${m.own?' (이 버튼만 따로)':''}`;
   document.querySelector(`input[name=pm][value=${m.mode}]`).checked=true;$('#pLead').value=m.lead;$('#pLag').value=m.lag;syncPop();
   const p=$('#pop');p.hidden=false;place(p,x,y);
 }
 function place(p,x,y){const r=p.getBoundingClientRect();p.style.left=clamp(x,8,innerWidth-r.width-8)+'px';p.style.top=clamp(y,8,innerHeight-r.height-8)+'px'}
 function closePop(){const p=$('#pop');if(p.contains(document.activeElement))document.activeElement.blur();p.hidden=true}
-function syncPop(){const tg=document.querySelector('input[name=pm]:checked').value==='toggle';$('#pLead').disabled=$('#pLag').disabled=tg}
-document.querySelectorAll('input[name=pm]').forEach(r=>r.addEventListener('change',syncPop));
+const popMode=()=>({mode:document.querySelector('input[name=pm]:checked').value,lead:num($('#pLead').value,0),lag:num($('#pLag').value,0)});
+function syncPop(){
+  const m=popMode(),tg=m.mode==='toggle';$('#pLeadW').textContent=tg?'앞당김':'전';$('#pLagW').textContent=tg?'늦춤':'후';
+  $('#pHint').textContent=tg?`처음 누른 순간${m.lead?`보다 ${m.lead}초 앞`:''}부터 다시 누른 순간${m.lag?`보다 ${m.lag}초 뒤`:''}까지 기록`:`누른 순간 ${m.lead}초 전 ~ ${m.lag}초 후 (${Math.round((m.lead+m.lag)*10)/10}초) 기록`;
+}
+document.querySelectorAll('input[name=pm]').forEach(r=>r.addEventListener('change',()=>{const v=modeDef(popMode().mode,BTN[popId]&&BTN[popId].c.g);$('#pLead').value=v.lead;$('#pLag').value=v.lag;syncPop()}));
+['#pLead','#pLag'].forEach(s=>$(s).addEventListener('input',syncPop));
+function savePanel(){ls.set('fcn:panel',PANEL);derive();buildCats();renderPanel()}
 $('#popOk').addEventListener('click',()=>{
-  S.cfg[popId]={mode:document.querySelector('input[name=pm]:checked').value,lead:clamp(+$('#pLead').value||0,0,60),lag:clamp(+$('#pLag').value||0,0,60)};
-  ls.set('fcn:cfg',S.cfg);closePop();renderPanel();const m=btnMode(popId);
-  toast(`${BTN[popId].label}: ${m.mode==='toggle'?'시작·끝 직접 누르기':'앞 '+m.lead+'초 · 뒤 '+m.lag+'초'}`);
+  const B=BTN[popId];if(!B)return closePop();const m=popMode();Object.assign(B.b,{own:true,mode:m.mode,lead:m.lead,lag:m.lag});
+  closePop();savePanel();toast(`${B.label}: ${modeText(btnMode(popId))}`);
 });
-$('#popReset').addEventListener('click',()=>{delete S.cfg[popId];ls.set('fcn:cfg',S.cfg);closePop();renderPanel();toast(`${BTN[popId].label}: 기본값으로`)});
+$('#popReset').addEventListener('click',()=>{const B=BTN[popId];if(!B)return closePop();Object.assign(B.b,{own:false,mode:null,lead:null,lag:null});closePop();savePanel();toast(`${B.label}: 그룹 기본값 — ${modeText(btnMode(popId))}`)});
+$('#popMore').addEventListener('click',()=>{const B=BTN[popId];closePop();if(B)openEditor(B.c.id,B.id)});
 
 /* ---------- 선수: 출전(시작·끝) + 장면에 선수 지정 ---------- */
 document.querySelectorAll('.ptab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.ptab').forEach(x=>x.classList.toggle('on',x===b));$('#pCodes').hidden=b.dataset.ptab!=='codes';$('#pPlayers').hidden=b.dataset.ptab!=='players';renderPlayers()}));
@@ -711,7 +866,7 @@ $('#rSave').addEventListener('click',()=>{
 
 /* ---------- 필터 ---------- */
 function match(e){
-  if(S.q){const hay=(e.code+' '+CAT[e.cat].name+' '+(DESC[e.code]||'')+' '+Object.values(e.kw).join(' ')+' '+plText(e)).toLowerCase();if(!hay.includes(S.q))return false}
+  if(S.q){const hay=(e.code+' '+catOf(e.cat).name+' '+(DESC[e.code]||'')+' '+Object.values(e.kw).join(' ')+' '+plText(e)).toLowerCase();if(!hay.includes(S.q))return false}
   if(!S.filters.size)return true;
   const g={};
   for(const f of S.filters){const[t,a,b]=f.split('|');const key=t==='c'?'code':a;(g[key]||(g[key]=[])).push(t==='c'?e.code===a:vals(e,a).includes(b===''?null:b))}
@@ -728,6 +883,8 @@ function renderTree(){
   const grp=(title,list)=>list.length?`<h5>${esc(title)}</h5>`+list.map(([k,l])=>`<button class="ti${S.filters.has(k)?' on':''}" data-f="${esc(k)}" title="${cnt[k]}개 · 총 ${fmtDur(dur[k])}"><span>${esc(l)}</span><b>${cnt[k]}</b></button>`).join(''):'';
   let h='';
   EVCATS.forEach(c=>h+=grp(c.name,itemsOf(c).map(l=>['c|'+l,l]).filter(([k])=>cnt[k])));
+  const known=new Set(EVCATS.map(c=>c.id)),orph=[...new Set(S.events.filter(e=>!known.has(e.cat)).map(e=>e.code))];
+  h+=grp('기타 (지운 그룹)',orph.map(l=>['c|'+l,l]).filter(([k])=>cnt[k]));
   KWCATS.forEach(c=>h+=grp(c.name,c.items.map(([l])=>['k|'+c.id+'|'+l,l]).filter(([k])=>cnt[k])));
   const pls=[...new Set(S.events.flatMap(e=>e.pl))].sort(numSort);
   h+=grp('Individual (장면에 지정한 선수)',pls.map(n=>['k|pl|'+n,'#'+n]));
@@ -744,13 +901,13 @@ function renderList(){
   if(!S.events.length){$('#tw').innerHTML='<p class="nodata">태그한 장면이 여기에 쌓입니다. 새 태그가 맨 위에 생기고, 행을 클릭하면 그 장면이 재생됩니다.</p>';return}
   if(!L.length){$('#tw').innerHTML='<p class="nodata">조건에 맞는 장면이 없습니다.</p>';return}
   const R=listOrder(L);
-  $('#tw').innerHTML=`<table class="ev"><thead><tr><th class="num" data-sort="new" title="최근 기록순 (새 태그가 맨 위)">#${S.sort==='new'?' ↓':''}</th><th>이름 (몇 번째)</th><th class="num" data-sort="pos" title="누를 때마다 오름차순 ↔ 내림차순">위치 ${S.sort==='asc'?'▲':S.sort==='desc'?'▼':'↕'}</th><th class="num">길이</th><th>카테고리</th>${COLS.map(cid=>`<th>${esc(colName(cid))}</th>`).join('')}<th></th></tr></thead><tbody>${R.map((e,i)=>`<tr data-id="${e.id}" class="${e.id===S.sel?'sel':''} ${e.id===S.playing?'playing':''} ${e.id===fresh?'fresh':''}"><td class="num">${i+1}</td><td title="${esc(DESC[e.code]||'')}"><span class="dot" style="--c:${CAT[e.cat].color}"></span>${esc(e.code)} <span class="ord">(${S.ord[e.id]||1})</span></td><td class="num">${fmt(e.start)}</td><td class="num">${Math.round(e.end-e.start)}초</td><td>${esc(CAT[e.cat].name)}</td>${KWCATS.map(c=>`<td>${esc(e.kw[c.id]||'')}</td>`).join('')}<td class="plc" data-pk="${e.id}" title="눌러서 선수 넣기·빼기">${e.pl.length?esc(plText(e)):'<span class="mute">+ 선수</span>'}</td><td><button class="x ex" data-ex="${e.id}" title="이 클립을 영상 파일로 내보내기" aria-label="내보내기">${ic.dl}</button><button class="x" data-del="${e.id}" title="삭제" aria-label="삭제">×</button></td></tr>`).join('')}</tbody></table>`;
+  $('#tw').innerHTML=`<table class="ev"><thead><tr><th class="num" data-sort="new" title="최근 기록순 (새 태그가 맨 위)">#${S.sort==='new'?' ↓':''}</th><th>이름 (몇 번째)</th><th class="num" data-sort="pos" title="누를 때마다 오름차순 ↔ 내림차순">위치 ${S.sort==='asc'?'▲':S.sort==='desc'?'▼':'↕'}</th><th class="num">길이</th><th>카테고리</th>${COLS.map(cid=>`<th>${esc(colName(cid))}</th>`).join('')}<th></th></tr></thead><tbody>${R.map((e,i)=>`<tr data-id="${e.id}" class="${e.id===S.sel?'sel':''} ${e.id===S.playing?'playing':''} ${e.id===fresh?'fresh':''}"><td class="num">${i+1}</td><td title="${esc(DESC[e.code]||'')}"><span class="dot" style="--c:${catOf(e.cat).color}"></span>${esc(e.code)} <span class="ord">(${S.ord[e.id]||1})</span></td><td class="num">${fmt(e.start)}</td><td class="num">${Math.round(e.end-e.start)}초</td><td>${esc(catOf(e.cat).name)}</td>${KWCATS.map(c=>`<td>${esc(e.kw[c.id]||'')}</td>`).join('')}<td class="plc" data-pk="${e.id}" title="눌러서 선수 넣기·빼기">${e.pl.length?esc(plText(e)):'<span class="mute">+ 선수</span>'}</td><td><button class="x ex" data-ex="${e.id}" title="이 클립을 영상 파일로 내보내기" aria-label="내보내기">${ic.dl}</button><button class="x" data-del="${e.id}" title="삭제" aria-label="삭제">×</button></td></tr>`).join('')}</tbody></table>`;
   if(fresh!=null&&S.sort==='new')$('#tw').scrollTop=0;
 }
 function renderTL(){
   const d=D(),pc=t=>t/d*100;
   const mark=(e,col)=>`<i class="${match(e)?'':'dim'}" style="left:${pc(e.start)}%;width:${pc(e.end-e.start)}%;background:${col}" title="${esc(nm(e))} ${fmt(e.start)}"></i>`;
-  $('#le').innerHTML=S.events.filter(e=>e.cat!=='ppk'&&e.cat!=='ind').map(e=>mark(e,CAT[e.cat].color)).join('');
+  $('#le').innerHTML=S.events.filter(e=>e.cat!=='ppk'&&e.cat!=='ind').map(e=>mark(e,catOf(e.cat).color)).join('');
   $('#lr').innerHTML=S.events.filter(e=>e.cat==='ppk').map(e=>mark(e,e.code.startsWith('PP')?'#f5d76e':'#ff5a4f')).join('');
   $('#li').innerHTML=S.events.filter(e=>e.cat==='ind').map(e=>mark(e,CAT.ind.color)).join('');
   const st=[60,120,300,600,900,1200,1800].find(s=>d/s<=13)||1800;let h='';
@@ -766,10 +923,10 @@ function renderSlow(){
 /* ---------- 매트릭스: 횟수 + 시간 ---------- */
 function mxData(){
   const{row,c1}=S.mx;const c2=S.mx.c2===c1?'none':S.mx.c2;
-  const rc=row==='all'?EVCATS:[CAT[row]];
+  const rc=row==='all'?EVCATS:[catOf(row)];
   const evs=S.events.filter(e=>rc.some(c=>c.id===e.cat));
   const V=(e,cid)=>cid==='none'?[null]:vals(e,cid);
-  const order=cid=>cid==='none'?[null]:cid==='pl'?[...S.roster.map(r=>r.n),null]:[...CAT[cid].items.map(i=>i[0]),null];
+  const order=cid=>cid==='none'?[null]:cid==='pl'?[...S.roster.map(r=>r.n),null]:[...catOf(cid).items.map(i=>i[0]),null];
   const cols=[],ck={};
   order(c1).forEach(a=>order(c2).forEach(b=>{const c={a,b,k:a+'¦'+b,tot:0,dur:0};cols.push(c);ck[c.k]=c}));
   const m={},md={},rowTot={},rowDur={};let totalDur=0;
@@ -786,11 +943,11 @@ function renderMx(){
   const X=mxData();MX=X;
   $('#cnt').textContent=X.total?`${X.total}개 · 총 ${fmtDur(X.totalDur)} · 칸마다 위 = 횟수, 아래 = 모인 시간`:'';
   if(!X.total){$('#tw').innerHTML='<p class="nodata">태그가 쌓이면 표가 자동으로 만들어집니다. [샘플 이벤트]로 미리 볼 수 있습니다.</p>';return}
-  const rowName=S.mx.row==='all'?'이벤트':CAT[S.mx.row].name;
+  const rowName=S.mx.row==='all'?'이벤트':catOf(S.mx.row).name;
   $('#tw').innerHTML=`<table class="mx"><thead><tr><th>${esc(rowName)}</th>${X.cols.map((c,j)=>`<th class="num" data-col="${j}" title="이 열 전체 재생">${esc(colLabel(c,X,'\n')).replace(/\n/g,'<br>')}</th>`).join('')}<th class="num">총계</th></tr></thead><tbody>${X.rows.map(r=>`<tr><td data-row="${esc(r)}" title="이 행 전체 재생${DESC[r]?' · '+esc(DESC[r]):''}">${esc(r)}</td>${X.cols.map((c,j)=>{const k=r+'§'+c.k,n=X.m[k]||0;return n?`<td class="num" data-r="${esc(r)}" data-j="${j}">${cell(n,X.md[k])}</td>`:'<td class="num z"></td>'}).join('')}<td class="num tot">${cell(X.rowTot[r]||0,X.rowDur[r]||0)}</td></tr>`).join('')}</tbody><tfoot><tr><td>총계</td>${X.cols.map(c=>`<td class="num">${cell(c.tot,c.dur)}</td>`).join('')}<td class="num">${cell(X.total,X.totalDur)}</td></tr></tfoot></table>`;
 }
 function mxTSV(){
-  const X=mxData(),head=[S.mx.row==='all'?'이벤트':CAT[S.mx.row].name,...X.cols.map(c=>colLabel(c,X,' ')),'총계'].join('\t');
+  const X=mxData(),head=[S.mx.row==='all'?'이벤트':catOf(S.mx.row).name,...X.cols.map(c=>colLabel(c,X,' ')),'총계'].join('\t');
   const block=(title,f,fr,fc,ft)=>[title,head,...X.rows.map(r=>[r,...X.cols.map(c=>f(r,c)),fr(r)].join('\t')),['총계',...X.cols.map(fc),ft].join('\t')].join('\n');
   const sec=v=>v?Math.round(v):'';
   return block('[횟수]',(r,c)=>X.m[r+'§'+c.k]||'',r=>X.rowTot[r]||0,c=>c.tot,X.total)+'\n\n'+block('[시간(초)]',(r,c)=>sec(X.md[r+'§'+c.k]),r=>sec(X.rowDur[r])||0,c=>sec(c.dur),sec(X.totalDur));
@@ -820,7 +977,7 @@ function seekTo(t){t=clamp(t,0,D());vid.currentTime=t;S.tmpSlow=null;if(S.clipEn
 function step(n){if(!needVid())return;vid.pause();seekTo(vid.currentTime+n/30)}
 function skip(s){if(!needVid())return;seekTo(vid.currentTime+s)}
 function stopQueue(){S.clipEnd=null;S.queue=[];S.tmpSlow=null;S.clipItem=null;S.playing=null;S.now=null;markPlaying()}
-function setNow(e,fallback){S.now=e?{name:nm(e),sub:[kwText(e.kw),plText(e)].filter(Boolean).join(' · '),c:CAT[e.cat].color}:fallback||null;renderNow()}
+function setNow(e,fallback){S.now=e?{name:nm(e),sub:[kwText(e.kw),plText(e)].filter(Boolean).join(' · '),c:catOf(e.cat).color}:fallback||null;renderNow()}
 function renderNow(){const c=$('#cname'),on=!!S.now&&$('#showName').checked&&!S.slide;c.hidden=!on;if(on){c.style.setProperty('--c',S.now.c);c.querySelector('b').textContent=S.now.name;const sp=c.querySelector('span');sp.textContent=S.now.sub;sp.hidden=!S.now.sub}}
 function markPlaying(){document.querySelectorAll('#tw tr[data-id]').forEach(tr=>tr.classList.toggle('playing',+tr.dataset.id===S.playing));if(S.playing==null&&!S.clipItem)S.now=null;renderNow()}
 function playClip(e,rest){
@@ -927,7 +1084,7 @@ vid.addEventListener('loadedmetadata',()=>{
   if(!vid.videoWidth){showErr(`'${S.file.name}' — 소리만 읽히고 화면은 해석하지 못했습니다. 영상 코덱이 지원되지 않는 파일입니다. 무료 프로그램 HandBrake로 mp4(H.264)로 변환하면 열립니다.`);return}
   S.dur=vid.duration;S.has=true;$('#empty').hidden=true;
   S.events=[];S.open={};S.onIce={};S.filters.clear();S.sel=null;S.lastId=null;S.slows=[];S.pendIn=null;S.deck=[];S.di=-1;S.dsel=-1;S.qpId=null;S.keys=[];S.caps=[];S.capId=null;uid=1;sid=1;did=1;kid=1;cpid=1;
-  const n=load();$('#lead').value=S.lead;$('#lag').value=S.lag;
+  const n=load();
   $('#game').innerHTML=`<b>${esc(S.file.name)}</b> · ${vid.videoWidth}×${vid.videoHeight} · ${fmt(vid.duration)} · ${(S.file.size/1e9).toFixed(2)}GB`;
   fit();renderPanel();renderAll();renderQP();renderDeck();
   toast(n?`이전에 태그한 ${n}개를 불러왔습니다`:'영상을 열었습니다 — 태깅을 시작하세요');
@@ -1254,7 +1411,7 @@ function loadDeck(append,quiet){
   if(!quiet)toast(L.length?`${L.length}개 클립을 프레젠테이션 목록에 ${append?'추가':'불러옴'} (총 ${S.deck.length}개)`:'담을 태그 클립이 없습니다');
 }
 function deckLabel(it){
-  if(it.k==='clip'){const e=findEv(it.ev),nk=S.keys.filter(k=>k.t>=it.a&&k.t<=it.b).length,nc=S.caps.filter(c=>c.b>it.a&&c.a<it.b).length,ns=S.slows.filter(s=>s.b>it.a&&s.a<it.b).length;return{b:e?nm(e):it.code,s:`${fmt(it.a)} · ${Math.round(it.b-it.a)}초${e?[kwText(e.kw),plText(e)].filter(Boolean).map(x=>' · '+x).join(''):''}${ns?' · 슬로우 '+ns:''}${nk?' · 정지 그림 '+nk:''}${nc?' · 자막 '+nc:''}`,c:(CAT[it.cat]||CAT.marked).color}}
+  if(it.k==='clip'){const e=findEv(it.ev),nk=S.keys.filter(k=>k.t>=it.a&&k.t<=it.b).length,nc=S.caps.filter(c=>c.b>it.a&&c.a<it.b).length,ns=S.slows.filter(s=>s.b>it.a&&s.a<it.b).length;return{b:e?nm(e):it.code,s:`${fmt(it.a)} · ${Math.round(it.b-it.a)}초${e?[kwText(e.kw),plText(e)].filter(Boolean).map(x=>' · '+x).join(''):''}${ns?' · 슬로우 '+ns:''}${nk?' · 정지 그림 '+nk:''}${nc?' · 자막 '+nc:''}`,c:catOf(it.cat).color}}
   if(it.k==='img')return{b:it.name||'이미지',s:`이미지 · ${it.dur}초`,c:'#ffffff'};
   return{b:it.text,s:`제목 카드 · ${it.dur}초`,c:'#ffd60a'};
 }
@@ -1290,7 +1447,7 @@ function playItem(i){
   closeText(true);endSlide();S.di=i;S.dsel=i;S.queue=[];S.tmpSlow=null;
   if(it.k==='clip'){
     const e=findEv(it.ev);S.clipItem=it;S.playing=it.ev;S.clipA=it.a;S.clipEnd=it.b;
-    vid.currentTime=it.a;vid.play().catch(()=>{});setNow(e,{name:it.code,sub:'',c:(CAT[it.cat]||CAT.marked).color});
+    vid.currentTime=it.a;vid.play().catch(()=>{});setNow(e,{name:it.code,sub:'',c:catOf(it.cat).color});
   }else{vid.pause();S.clipItem=null;S.clipEnd=null;S.playing=null;showSlide(it)}
   markPlaying();renderDeck();
   const li=document.querySelector(`#dlist .di[data-i="${i}"]`);if(li)li.scrollIntoView({block:'nearest'});
@@ -1548,11 +1705,12 @@ async function exportClip(e){
 function sample(){
   if(S.events.length){toast('이미 태그가 있습니다. [전체 삭제] 후 다시 눌러주세요');return}
   const d=D(),P=d/3;let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-  const W=[['BO',100],['DZC',59],['FC',43],['BONZ',28],['FCNZ',28],['FODZ',23],['C+',20],['C-',18],['FOOZ',16],['BS',15],['FOCI',13],['FONZ',11],['SF',30],['SA',24],['to',18],['ta',14],['hit',12],['LC',9],['OZP',12],['Tracking',10],['LRF',6],['LRA',5],['GF',6],['GA',2],['energy',6],['compete',5],['FCC',6],['BOC',9],['Highlight',6],['Teaching',8],['miss clip',3]];
+  let W=[['BO',100],['DZC',59],['FC',43],['BONZ',28],['FCNZ',28],['FODZ',23],['C+',20],['C-',18],['FOOZ',16],['BS',15],['FOCI',13],['FONZ',11],['SF',30],['SA',24],['to',18],['ta',14],['hit',12],['LC',9],['OZP',12],['Tracking',10],['LRF',6],['LRA',5],['GF',6],['GA',2],['energy',6],['compete',5],['FCC',6],['BOC',9],['Highlight',6],['Teaching',8],['miss clip',3]];
+  W=W.filter(([c])=>CODECAT[c]&&CODECAT[c]!=='ppk');if(!W.length)W=Object.keys(CODECAT).filter(c=>CODECAT[c]!=='ppk').map(c=>[c,10]);if(!W.length){toast('이벤트 버튼이 없습니다 — [✎ 코드 패널 편집]에서 만드세요');return}
   const tot=W.reduce((s,w)=>s+w[1],0),pick=()=>{let r=rnd()*tot;for(const[w,n]of W)if((r-=n)<0)return w;return'BO'};
   const per=t=>t<P?'1P':t<2*P?'2P':'3P',ros=S.roster.map(r=>r.n);
   const win=[[.18,'PK45','PK 45'],[.42,'PP54','PP 54'],[.55,'PK45','PK 45'],[.71,'PP54','PP 54'],[.86,'PK45','PK 45']].map(([f,c,s])=>({a:f*d,b:Math.min(d,f*d+d*.03),c,s}));
-  win.forEach(w=>S.events.push({id:uid++,code:w.c,cat:'ppk',start:+w.a.toFixed(2),end:+w.b.toFixed(2),kw:{period:per(w.a),str:w.s,spec:null,scout:'광운대'},pl:[]}));
+  if(CAT.ppk&&CAT.ppk.type==='ev')win.forEach(w=>S.events.push({id:uid++,code:w.c,cat:'ppk',start:+w.a.toFixed(2),end:+w.b.toFixed(2),kw:{period:per(w.a),str:w.s,spec:null,scout:'광운대'},pl:[]}));
   const N=Math.max(40,Math.round(560*d/3853));
   for(let i=0;i<N;i++){const t=8+rnd()*(d-16),w=win.find(w=>t>=w.a&&t<=w.b),code=pick(),pl=ros.length&&rnd()<.6?[ros[Math.floor(rnd()*ros.length)]]:[];S.events.push({id:uid++,code,cat:CODECAT[code],start:+Math.max(0,t-S.lead).toFixed(2),end:+Math.min(d,t+S.lag).toFixed(2),kw:{period:per(t),str:w?w.s:'55',spec:null,scout:'광운대'},pl})}
   for(let i=0;i<Math.min(10,ros.length*2);i++){const n=ros[i%Math.min(5,ros.length)],a=5+rnd()*Math.max(1,d-60),b=Math.min(d,a+30+rnd()*20);S.events.push({id:uid++,code:'#'+n,cat:'ind',start:+a.toFixed(2),end:+b.toFixed(2),kw:{period:per(a),str:'55',spec:null,scout:'광운대'},pl:[n]})}
@@ -1587,20 +1745,27 @@ $('#tw').addEventListener('click',e=>{
 });
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
 const opt=list=>list.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('');
-$('#mxRow').innerHTML=opt([...EVCATS.map(c=>[c.id,c.name]),['all','모든 이벤트']]);
-$('#mxC1').innerHTML=$('#mxC2').innerHTML=opt([...COLS.map(c=>[c,colName(c)]),['none','없음']]);
-$('#mxRow').value=S.mx.row;$('#mxC1').value=S.mx.c1;$('#mxC2').value=S.mx.c2;
+function buildMxOptions(){
+  const rows=[...EVCATS.map(c=>c.id),'all'],cols=[...COLS,'none'];
+  if(!rows.includes(S.mx.row))S.mx.row=EVCATS[0]?EVCATS[0].id:'all';
+  if(!cols.includes(S.mx.c1))S.mx.c1=COLS[0]||'none';
+  if(!cols.includes(S.mx.c2))S.mx.c2='none';
+  $('#mxRow').innerHTML=opt([...EVCATS.map(c=>[c.id,c.name]),['all','모든 이벤트']]);
+  $('#mxC1').innerHTML=$('#mxC2').innerHTML=opt([...COLS.map(c=>[c,colName(c)]),['none','없음']]);
+  $('#mxRow').value=S.mx.row;$('#mxC1').value=S.mx.c1;$('#mxC2').value=S.mx.c2;
+}
+buildMxOptions();
 [['mxRow','row'],['mxC1','c1'],['mxC2','c2']].forEach(([id,k])=>$('#'+id).addEventListener('change',e=>{S.mx[k]=e.target.value;renderMx()}));
 $('#mxHide').addEventListener('change',e=>{S.mx.hide=e.target.checked;renderMx()});
 $('#copyMx').addEventListener('click',()=>copyText(mxTSV()));
-$('#copyList').addEventListener('click',()=>{const L=listOrder(filtered());copyText([['#','이름','몇 번째','위치','길이(초)','카테고리',...COLS.map(colName)].join('\t'),...L.map((e,i)=>[i+1,e.code,S.ord[e.id]||1,fmt(e.start),Math.round(e.end-e.start),CAT[e.cat].name,...KWCATS.map(c=>e.kw[c.id]||''),plText(e)].join('\t'))].join('\n'))});
+$('#copyList').addEventListener('click',()=>{const L=listOrder(filtered());copyText([['#','이름','몇 번째','위치','길이(초)','카테고리',...COLS.map(colName)].join('\t'),...L.map((e,i)=>[i+1,e.code,S.ord[e.id]||1,fmt(e.start),Math.round(e.end-e.start),catOf(e.cat).name,...KWCATS.map(c=>e.kw[c.id]||''),plText(e)].join('\t'))].join('\n'))});
 $('#playAll').addEventListener('click',()=>{const L=playOrder();if(!L.length)return toast('재생할 장면이 없습니다');if(!S.has)return toast('영상을 먼저 열어주세요');playQueue(L);toast(`${L.length}개 · 총 ${fmtDur(sumDur(L))} 연속 재생`)});
 let armed=0;
 $('#clearAll').addEventListener('click',()=>{const b=$('#clearAll');if(!S.events.length)return;if(Date.now()-armed<3000){S.events=[];S.filters.clear();S.sel=null;S.lastId=null;S.qpId=null;stopQueue();save();renderAll();renderQP();armed=0;b.textContent='전체 삭제';toast('모두 삭제했습니다')}else{armed=Date.now();b.textContent='정말 삭제? 한 번 더';setTimeout(()=>{b.textContent='전체 삭제'},3000)}});
 ['#sampleBtn','#sampleBtn2'].forEach(s=>$(s).addEventListener('click',sample));
 ['#presentBtn','#presentBtn2'].forEach(s=>$(s).addEventListener('click',()=>present(!isPresent())));
 $('#helpBtn').addEventListener('click',()=>$('#help').hidden=false);
-document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))m.hidden=true}));
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if((e.target===m&&!m.hasAttribute('data-keep'))||e.target.closest('[data-close]'))m.hidden=true}));
 $('#zoomx').addEventListener('click',resetZoom);
 $('#playBtn').addEventListener('click',togglePlay);
 $('#back5').addEventListener('click',()=>skip(-5));$('#fwd5').addEventListener('click',()=>skip(5));
@@ -1618,8 +1783,6 @@ $('#viewBtn').addEventListener('click',()=>{$('#vm').hidden=false});
 [['vKs','ks'],['vLf','lf']].forEach(([id,k])=>$('#'+id).addEventListener('input',e=>{VIEW[k]=+e.target.value;applyView();ls.set('fcn:view',VIEW)}));
 $('#vReset').addEventListener('click',()=>{Object.assign(VIEW,VIEW0);applyView();ls.set('fcn:view',VIEW)});
 $('#muteBtn').addEventListener('click',()=>{vid.muted=!vid.muted;$('#muteBtn').innerHTML=vid.muted?ic.mute:ic.vol});
-$('#lead').addEventListener('change',e=>{S.lead=clamp(+e.target.value||0,0,60);e.target.value=S.lead;save();renderPanel()});
-$('#lag').addEventListener('change',e=>{S.lag=clamp(+e.target.value||0,0,60);e.target.value=S.lag;save();renderPanel()});
 const tl=$('#tl');let tlDrag=false;
 const seekX=ev=>{const r=tl.getBoundingClientRect();seekTo(clamp((ev.clientX-r.left)/r.width,0,1)*D())};
 tl.addEventListener('pointerdown',ev=>{if(ev.button!==0||!needVid())return;tlDrag=true;tl.setPointerCapture(ev.pointerId);endSlide();seekX(ev)});
@@ -1640,7 +1803,7 @@ addEventListener('keydown',ev=>{
   if(!$('#pop').hidden){if(ev.key==='Escape')closePop();return}
   if(!$('#pk').hidden&&ev.key==='Escape'){S.pkId=null;$('#pk').hidden=true;return}
   const open=[...document.querySelectorAll('.modal')].find(m=>!m.hidden);
-  if(open){if(ev.key==='Escape'){open.hidden=true;$('#omV').pause()}return}
+  if(open){if(ev.key==='Escape'){if(open.id==='pe')peClose();else{open.hidden=true;$('#omV').pause()}}return}
   if(ev.ctrlKey||ev.metaKey){if(ev.code==='KeyZ'){ev.preventDefault();undo()}return}
   if(ev.altKey)return;
   switch(ev.code){
@@ -1668,8 +1831,218 @@ addEventListener('keydown',ev=>{
   if(id){ev.preventDefault();if(!ev.repeat)press(id)}
 });
 
+/* ---------- 코드 패널 편집 창 ----------
+   복사본(PD)에서 고치고 [저장]을 눌러야 적용. 이름을 바꾸거나 다른 그룹으로 옮기면 이미 기록한 태그도 같이 바뀜 */
+const GCOLS=['#e2784c','#ff5a4f','#e3b04b','#f5d76e','#7bd389','#34c759','#4cc9f0','#8fbbe0','#5b8def','#b48cf2','#f28cc2','#c9d3df','#8d9aab','#5c6b7e'];
+let PD=null,peG=null,peB=null,peCap=null,peNote=null,peDirty=false,peDrag=null,peArm={};
+const pg=()=>PD&&PD.groups.find(g=>g.id===peG);
+const pb=()=>{const g=pg();return g&&g.buttons.find(b=>b.id===peB)};
+const modeOf=(g,b)=>b&&b.own?{mode:b.mode,lead:b.lead,lag:b.lag}:{mode:g.mode,lead:g.lead,lag:g.lag};
+const evCount=(gid,label)=>S.events.filter(e=>label==null?e.cat===gid||(e.kw&&e.kw[gid]!=null):(e.cat===gid&&e.code===label)||(e.kw&&e.kw[gid]===label)).length;
+function diagHTML(m){
+  const L=+m.lead||0,R=+m.lag||0;
+  if(m.mode==='toggle')return`<div class="pediag">${L?`<span>${L}초 앞당김</span>`:''}<b>● 처음 누름</b><span class="mid">장면</span><b>● 다시 누름</b>${R?`<span>${R}초 늦춤</span>`:''}</div><p class="penote">처음 누른 순간${L?`보다 ${L}초 앞`:''}부터 다시 누른 순간${R?`보다 ${R}초 뒤`:''}까지 기록합니다.</p>`;
+  return`<div class="pediag"><span class="mid" style="flex:${Math.max(L,.6)}">${L}초 전</span><b>● 누름</b><span class="mid" style="flex:${Math.max(R,.6)}">${R}초 후</span></div><p class="penote">누른 순간 ${L}초 전부터 ${R}초 후까지, ${Math.round((L+R)*10)/10}초 장면을 기록합니다.</p>`;
+}
+const swHTML=(who,cur)=>`<div class="sws">${GCOLS.map(c=>`<button type="button" class="${c===(cur||'').toLowerCase()?'on':''}" data-sw="${who}" data-c="${c}" style="background:${c}" title="${c}" aria-label="색 ${c}"></button>`).join('')}<input type="color" data-swc="${who}" value="${hexOk(cur)?cur:'#888888'}" title="다른 색 고르기"></div>`;
+function openEditor(gid,bid){
+  closePop();PD=JSON.parse(JSON.stringify(PANEL));
+  peG=gid&&PD.groups.some(g=>g.id===gid)?gid:(PD.groups[0]||{}).id||null;
+  peB=bid&&pg()&&pg().buttons.some(b=>b.id===bid)?bid:null;
+  peCap=null;peNote=null;peDirty=false;peArm={};$('#peMsg').textContent='';$('#peReset').textContent='기본 패널로';$('#pe').hidden=false;renderPE();
+  if(peB){const k=document.querySelector(`#peGrid [data-pb="${CSS.escape(peB)}"]`);if(k)k.scrollIntoView({block:'nearest'})}
+}
+function peClose(force){
+  if(!force&&peDirty){$('#peMsg').textContent='저장하지 않은 변경이 있습니다 — [저장] 또는 [취소]를 누르세요';return}
+  PD=null;peCap=null;$('#pe').hidden=true;
+}
+function touch(){peDirty=true;$('#peMsg').textContent=''}
+function renderPE(){renderPEGroups();renderPEGroup();renderPEGrid();renderPEBtn()}
+function renderPEGroups(){
+  $('#peGroups').innerHTML=PD.groups.map((g,i)=>`<li data-g="${esc(g.id)}" class="${g.id===peG?'on':''}"><i style="background:${g.color}"></i><b>${esc(g.name)||'(이름 없음)'}</b><small>${g.type==='kw'?'상태':'이벤트'} · 버튼 ${g.buttons.length}</small><span class="mv"><button type="button" data-gmv="-1" title="위로"${i?'':' disabled'}>▲</button><button type="button" data-gmv="1" title="아래로"${i<PD.groups.length-1?'':' disabled'}>▼</button></span></li>`).join('')||'<li class="none">그룹이 없습니다</li>';
+}
+function renderPEGroup(){
+  const g=pg(),el=$('#peGSet');
+  if(!g){el.innerHTML='<p class="penote">왼쪽에서 그룹을 고르거나 새 그룹을 만드세요.</p>';return}
+  const used=evCount(g.id),lock=!!used&&PANEL.groups.some(x=>x.id===g.id);
+  el.innerHTML=`<h5>그룹 설정</h5>
+  <div class="pef"><span class="pl">그룹 이름</span><input type="text" id="pgName" maxlength="40" value="${esc(g.name)}" placeholder="예: Offense"></div>
+  <div class="pef"><span class="pl">종류</span><label class="rad"><input type="radio" name="pgType" value="ev"${g.type==='ev'?' checked':''}${lock?' disabled':''}> 이벤트 버튼 <small>누르면 장면 기록</small></label><label class="rad"><input type="radio" name="pgType" value="kw"${g.type==='kw'?' checked':''}${lock?' disabled':''}> 상태 버튼 <small>켜두면 이후 태그에 붙음 (그룹마다 하나만)</small></label></div>
+  ${lock?`<p class="penote">이 그룹으로 기록한 태그가 ${used}개 있어 종류는 바꿀 수 없습니다.</p>`:''}
+  <div class="pef"><span class="pl">그룹 색</span>${swHTML('g',g.color)}</div>
+  ${g.type==='ev'?`<div class="pef"><span class="pl">기본 기록 방식</span><label class="rad"><input type="radio" name="pgMode" value="auto"${g.mode==='auto'?' checked':''}> 누르면 앞뒤 자동</label><label class="rad"><input type="radio" name="pgMode" value="toggle"${g.mode==='toggle'?' checked':''}> 시작·끝 직접 누르기</label></div>
+  <div class="pef"><span class="pl"></span>시작 <input type="number" id="pgLead" min="0" max="120" step="0.5" value="${g.lead}"> 초 ${g.mode==='toggle'?'앞당김':'전'} · 끝 <input type="number" id="pgLag" min="0" max="120" step="0.5" value="${g.lag}"> 초 ${g.mode==='toggle'?'늦춤':'후'}</div>
+  <div id="pgDiag">${diagHTML(g)}</div>
+  <label class="rad"><input type="checkbox" id="pgExcl"${g.excl?' checked':''}> 이 그룹은 한 번에 하나만 진행 <small>(시작·끝 버튼끼리: 새로 시작하면 진행 중인 것이 자동으로 끝남. 예: PP·PK)</small></label>`:''}
+  <div class="pef pacts">${g.type==='ev'?'<button type="button" class="chip" id="pgAll">모든 버튼을 그룹 기본값으로</button>':''}<button type="button" class="chip warnb" id="pgDel">${peArm.g===g.id?'정말 삭제? 한 번 더':'그룹 삭제'}</button></div>`;
+}
+function renderPEGrid(){
+  const g=pg(),el=$('#peGrid');$('#peBtnsH').hidden=!g;
+  if(!g){el.innerHTML='';return}
+  el.innerHTML=g.buttons.map(b=>{const c=b.color||g.color,m=modeOf(g,b);return`<div class="k ${g.type}${b.id===peB?' pick':''}${g.type==='ev'&&m.mode==='toggle'?' tg':''}" draggable="true" tabindex="0" role="button" data-pb="${esc(b.id)}" style="--bc:${c};--bi:${inkFor(c)}" title="${esc(b.desc||b.label)}"><span>${esc(b.label)||'(이름)'}</span>${b.code?`<kbd>[${esc(keyLabel(b))}]</kbd>`:''}</div>`}).join('')+`<button type="button" class="k addk" id="peAddB">+ 버튼</button>`;
+}
+function renderPEBtn(){
+  const g=pg(),b=pb(),el=$('#peBSet');
+  if(!g){el.innerHTML='';return}
+  if(!b){el.innerHTML='<h5>버튼 설정</h5><p class="penote">위에서 버튼을 고르거나 [+ 버튼]을 누르세요. 버튼을 끌어서 순서를 바꿀 수 있습니다.</p>';return}
+  const m=modeOf(g,b),n=peNote,cap=peCap===b.id,others=PD.groups.filter(x=>x.type===g.type&&x.id!==g.id);
+  let used=0;PANEL.groups.forEach(x=>x.buttons.forEach(y=>{if(y.id===b.id)used=evCount(x.id,y.label)}));
+  el.innerHTML=`<h5 id="pbH">버튼 설정 — ${esc(b.label)||'(이름)'}${used?` <small>· 기록된 태그 ${used}개</small>`:''}</h5>
+  <div class="pef"><span class="pl">이름</span><input type="text" id="pbLabel" maxlength="24" value="${esc(b.label)}" placeholder="예: BO"><small class="penote">목록·매트릭스에 나오는 이름${used?' — 바꾸면 기록된 태그 이름도 같이 바뀝니다':''}</small></div>
+  <div class="pef"><span class="pl">뜻 (선택)</span><input type="text" id="pbDesc" maxlength="80" value="${esc(b.desc)}" placeholder="예: Breakout"><small class="penote">버튼에 마우스를 올리면 보이고, 검색됩니다</small></div>
+  <div class="pef"><span class="pl">단축키</span><button type="button" class="kcap${cap?' wait':''}" id="pbKey">${cap?'키를 누르세요…':esc(keyLabel(b))||'없음'}</button><button type="button" class="chip" id="pbKeyX"${b.code?'':' disabled'}>단축키 지우기</button></div>
+  <p class="penote ${cap?'':n?n.t:''}" id="pbNote">${cap?'원하는 키를 누르세요. Shift+키도 됩니다. (Esc = 그대로 두기 · Backspace = 지우기)':n?esc(n.m):'칸을 누른 뒤 원하는 키를 누르면 바뀝니다. 다른 버튼이 쓰던 키면 그쪽에서 자동으로 빠집니다.'}</p>
+  <div class="pef"><span class="pl">버튼 색</span><label class="rad"><input type="checkbox" id="pbColG"${b.color?'':' checked'}> 그룹 색 그대로</label>${b.color?swHTML('b',b.color):''}</div>
+  ${g.type==='ev'?`<div class="pef"><span class="pl">기록 방식</span><label class="rad"><input type="checkbox" id="pbOwn"${b.own?'':' checked'}> 그룹 기본값 따르기 <small>(${esc(modeText(g))})</small></label></div>
+  ${b.own?`<div class="pef"><span class="pl"></span><label class="rad"><input type="radio" name="pbMode" value="auto"${b.mode==='auto'?' checked':''}> 누르면 앞뒤 자동</label><label class="rad"><input type="radio" name="pbMode" value="toggle"${b.mode==='toggle'?' checked':''}> 시작·끝 직접 누르기</label></div>
+  <div class="pef"><span class="pl"></span>시작 <input type="number" id="pbLead" min="0" max="120" step="0.5" value="${b.lead}"> 초 ${b.mode==='toggle'?'앞당김':'전'} · 끝 <input type="number" id="pbLag" min="0" max="120" step="0.5" value="${b.lag}"> 초 ${b.mode==='toggle'?'늦춤':'후'}</div>`:''}
+  <div id="pbDiag">${diagHTML(m)}</div>`:'<p class="penote">상태 버튼은 누르면 켜지고, 같은 그룹의 다른 버튼을 누르면 그 값으로 바뀝니다. 켜진 값이 이후 모든 태그에 붙습니다.</p>'}
+  <div class="pef pacts"><button type="button" class="chip" id="pbL">◀ 앞으로</button><button type="button" class="chip" id="pbR">뒤로 ▶</button><button type="button" class="chip" id="pbDup">복제</button>${others.length?`<select class="sel" id="pbMove" aria-label="다른 그룹으로 옮기기"><option value="">다른 그룹으로 옮기기…</option>${others.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select>`:''}<button type="button" class="chip warnb" id="pbDel">버튼 삭제</button></div>`;
+}
+function uniqLabel(base){const all=new Set(PD.groups.flatMap(g=>g.buttons.map(b=>b.label)));if(!all.has(base))return base;let i=2;while(all.has(base+i))i++;return base+i}
+function setKey(code,shift){
+  const b=pb();if(!b)return;peCap=null;
+  if(!code){b.code=null;b.shift=false;peNote={t:'',m:'단축키를 지웠습니다'};touch();renderPEGrid();renderPEBtn();return}
+  let other=null;PD.groups.forEach(g=>g.buttons.forEach(x=>{if(x!==b&&x.code===code&&!!x.shift===!!shift){other={x,g};x.code=null;x.shift=false}}));
+  b.code=code;b.shift=!!shift;
+  peNote=other?{t:'warn',m:`[${keyLabel(b)}]는 '${other.x.label}'(${other.g.name}) 버튼이 쓰던 키라서, 그쪽 단축키를 지우고 이 버튼으로 옮겼습니다.`}:{t:'ok',m:`단축키를 [${keyLabel(b)}]로 정했습니다.`};
+  touch();renderPEGrid();renderPEBtn();
+}
+/* 단축키 받기: 다른 단축키보다 먼저 가로챔 */
+addEventListener('keydown',ev=>{
+  if(!peCap||$('#pe').hidden)return;
+  ev.preventDefault();ev.stopImmediatePropagation();
+  if(/^(Shift|Control|Alt|Meta)(Left|Right)$|^CapsLock$|^NumLock$|^Lang\d$|^HangulMode$|^Hanja$/.test(ev.code)||ev.key==='Process'&&!ev.code)return;
+  const n=t=>{peNote={t:'err',m:t};peCap=null;renderPEBtn()};
+  if(ev.code==='Escape'){peCap=null;peNote=null;renderPEBtn();return}
+  if(ev.code==='Backspace'||ev.code==='Delete'){setKey(null);return}
+  if(ev.ctrlKey||ev.altKey||ev.metaKey)return n('Ctrl·Alt 조합은 쓸 수 없습니다. 한 키 또는 Shift+키로 정해주세요.');
+  const why=RESERVED_KEYS[ev.code];
+  if(why&&!(ev.shiftKey&&SHIFT_FREE.has(ev.code)))return n(`[${keyName(ev.code)}] 키는 '${why}'에 쓰고 있어서 고를 수 없습니다.${SHIFT_FREE.has(ev.code)?` [Shift+${keyName(ev.code)}]는 쓸 수 있습니다.`:''}`);
+  if(!KEY_OK.test(ev.code))return n('이 키는 쓸 수 없습니다. 글자·숫자·기호 키나 F2~F4·F6~F10을 써주세요.');
+  setKey(ev.code,ev.shiftKey);
+},true);
+$('#pe').addEventListener('input',e=>{
+  const t=e.target,g=pg(),b=pb();if(!g)return;
+  if(t.id==='pgName'){g.name=t.value;touch();renderPEGroups();renderPEBtn()}
+  else if(t.id==='pbLabel'&&b){b.label=t.value;touch();renderPEGrid();const h=$('#pbH');if(h)h.firstChild.textContent='버튼 설정 — '+(b.label||'(이름)')}
+  else if(t.id==='pbDesc'&&b){b.desc=t.value;touch()}
+  else if((t.id==='pgLead'||t.id==='pgLag')&&t.value!==''){g[t.id==='pgLead'?'lead':'lag']=num(t.value,0);touch();$('#pgDiag').innerHTML=diagHTML(g);renderPEBtn()}
+  else if((t.id==='pbLead'||t.id==='pbLag')&&b&&t.value!==''){b[t.id==='pbLead'?'lead':'lag']=num(t.value,0);touch();$('#pbDiag').innerHTML=diagHTML(modeOf(g,b))}
+});
+$('#pe').addEventListener('change',e=>{
+  const t=e.target,g=pg(),b=pb();if(!g)return;
+  if(/^p[gb](Lead|Lag)$/.test(t.id)){const o=t.id[1]==='g'?g:b;if(o)t.value=o[t.id.endsWith('Lead')?'lead':'lag'];return}
+  if(t.name==='pgType'){g.type=t.value;if(g.color===KW_COLOR&&t.value==='ev')g.color=EV_COLOR;else if(g.color===EV_COLOR&&t.value==='kw')g.color=KW_COLOR;g.buttons.forEach(x=>{x.own=false;x.mode=x.lead=x.lag=null})}
+  else if(t.name==='pgMode'){g.mode=t.value;Object.assign(g,modeDef(t.value))}
+  else if(t.id==='pgExcl')g.excl=t.checked;
+  else if(t.dataset.swc==='g'&&hexOk(t.value))g.color=t.value.toLowerCase();
+  else if(t.dataset.swc==='b'&&b&&hexOk(t.value))b.color=t.value.toLowerCase();
+  else if(t.id==='pbColG'&&b)b.color=t.checked?null:g.color;
+  else if(t.id==='pbOwn'&&b){b.own=!t.checked;if(b.own){b.mode=g.mode;b.lead=g.lead;b.lag=g.lag}else b.mode=b.lead=b.lag=null}
+  else if(t.name==='pbMode'&&b){b.mode=t.value;Object.assign(b,modeDef(t.value,g))}
+  else if(t.id==='pbMove'&&b&&t.value){const to=PD.groups.find(x=>x.id===t.value);if(!to)return;g.buttons.splice(g.buttons.indexOf(b),1);to.buttons.push(b);peG=to.id;peNote={t:'ok',m:`'${to.name}' 그룹으로 옮겼습니다`}}
+  else return;
+  touch();renderPE();
+});
+$('#pe').addEventListener('click',e=>{
+  const t=e.target;
+  if(peCap&&!t.closest('#pbKey')){peCap=null;renderPEBtn()}
+  const li=t.closest('#peGroups li[data-g]'),mv=t.closest('[data-gmv]');
+  if(mv&&li){const i=PD.groups.findIndex(g=>g.id===li.dataset.g),j=i+ +mv.dataset.gmv;if(j>=0&&j<PD.groups.length){const[x]=PD.groups.splice(i,1);PD.groups.splice(j,0,x);touch();renderPEGroups()}return}
+  if(li){if(peG!==li.dataset.g){peG=li.dataset.g;peB=null;peNote=null;peArm={};renderPE()}return}
+  const k=t.closest('#peGrid [data-pb]');if(k){if(peB!==k.dataset.pb){peB=k.dataset.pb;peNote=null;renderPEGrid();renderPEBtn()}return}
+  const sw=t.closest('[data-sw]');if(sw){const g=pg(),b=pb();if(sw.dataset.sw==='g'&&g)g.color=sw.dataset.c;else if(b)b.color=sw.dataset.c;touch();renderPE();return}
+  const id=(t.closest('button[id]')||{}).id,g=pg(),b=pb();
+  switch(id){
+    case'peAddEv':case'peAddKw':{const ty=id==='peAddKw'?'kw':'ev';const ng={id:nid('g'),name:ty==='kw'?'새 상태 그룹':'새 그룹',type:ty,color:ty==='kw'?KW_COLOR:GCOLS[(PD.groups.length+4)%GCOLS.length],mode:'auto',lead:5,lag:3,excl:false,buttons:[]};PD.groups.push(ng);peG=ng.id;peB=null;peArm={};touch();renderPE();const i=$('#pgName');i.focus();i.select();return}
+    case'peAddB':{if(!g)return;const nb={id:nid('b'),label:uniqLabel(g.type==='kw'?'상태':'NEW'),code:null,shift:false,desc:'',color:null,own:false,mode:null,lead:null,lag:null};g.buttons.push(nb);peB=nb.id;peNote=null;touch();renderPE();const i=$('#pbLabel');i.focus();i.select();return}
+    case'pbKey':if(b){peCap=b.id;peNote=null;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();renderPEBtn()}return;
+    case'pbKeyX':setKey(null);return;
+    case'pbL':case'pbR':{if(!g||!b)return;const i=g.buttons.indexOf(b),j=i+(id==='pbL'?-1:1);if(j<0||j>=g.buttons.length)return;g.buttons.splice(i,1);g.buttons.splice(j,0,b);touch();renderPEGrid();return}
+    case'pbDup':{if(!g||!b)return;const c=JSON.parse(JSON.stringify(b));c.id=nid('b');c.label=uniqLabel(b.label);c.code=null;c.shift=false;g.buttons.splice(g.buttons.indexOf(b)+1,0,c);peB=c.id;peNote={t:'ok',m:'복제했습니다 (단축키는 비워 둠)'};touch();renderPE();return}
+    case'pbDel':{if(!g||!b)return;g.buttons.splice(g.buttons.indexOf(b),1);peB=null;touch();renderPE();$('#peMsg').textContent=`'${b.label}' 버튼을 뺐습니다. 이미 기록한 태그는 목록에 그대로 남습니다.`;return}
+    case'pgAll':if(g){g.buttons.forEach(x=>{x.own=false;x.mode=x.lead=x.lag=null});touch();renderPE();$('#peMsg').textContent='이 그룹의 모든 버튼이 그룹 기본값을 따릅니다'}return;
+    case'pgDel':{if(!g)return;if(peArm.g!==g.id){peArm={g:g.id};renderPEGroup();setTimeout(()=>{if(peArm.g===g.id){peArm={};if(PD)renderPEGroup()}},3000);return}
+      const n=evCount(g.id);PD.groups=PD.groups.filter(x=>x!==g);peG=(PD.groups[0]||{}).id||null;peB=null;peArm={};touch();renderPE();$('#peMsg').textContent=`'${g.name}' 그룹을 뺐습니다${n?` — 기록된 태그 ${n}개는 목록에 그대로 남습니다`:''}`;return}
+    case'peReset':if(peArm.r){PD=defaultPanel(true);peG=PD.groups[0].id;peB=null;peArm={};touch();renderPE();$('#peReset').textContent='기본 패널로';$('#peMsg').textContent='처음 패널(다트피쉬 코드)로 되돌렸습니다 — [저장]을 눌러야 적용됩니다'}else{peArm={r:1};$('#peReset').textContent='정말 되돌리기? 한 번 더';setTimeout(()=>{if(peArm.r){peArm.r=0;$('#peReset').textContent='기본 패널로'}},3000)}return;
+    case'peExport':peExport();return;
+    case'peImport':$('#peFile').click();return;
+    case'peCancel':peClose(true);return;
+    case'peSave':peSave();return;
+  }
+});
+/* 버튼 끌어서 순서 바꾸기 */
+$('#peGrid').addEventListener('dragstart',e=>{const k=e.target.closest('[data-pb]');if(!k)return;peDrag=k.dataset.pb;k.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',peDrag)}catch(x){}});
+$('#peGrid').addEventListener('dragover',e=>{if(!peDrag)return;const k=e.target.closest('[data-pb],#peAddB');if(!k)return;e.preventDefault();document.querySelectorAll('#peGrid .drop').forEach(x=>x.classList.remove('drop'));k.classList.add('drop')});
+$('#peGrid').addEventListener('drop',e=>{
+  e.preventDefault();const g=pg(),k=e.target.closest('[data-pb],#peAddB');if(!g||!peDrag||!k)return;
+  const from=g.buttons.findIndex(b=>b.id===peDrag);if(from<0)return;const[x]=g.buttons.splice(from,1);
+  const to=k.id==='peAddB'?g.buttons.length:g.buttons.findIndex(b=>b.id===k.dataset.pb);g.buttons.splice(to<0?g.buttons.length:to,0,x);peB=x.id;peDrag=null;touch();renderPEGrid();renderPEBtn();
+});
+$('#peGrid').addEventListener('dragend',()=>{peDrag=null;document.querySelectorAll('#peGrid .drop,#peGrid .drag').forEach(x=>x.classList.remove('drop','drag'))});
+function peValidate(){
+  const errs=[],seen={};
+  if(!PD.groups.length)errs.push('그룹이 하나도 없습니다. 그룹을 하나 이상 만들어주세요.');
+  PD.groups.forEach(g=>{
+    if(!g.name)errs.push('이름이 없는 그룹이 있습니다. 그룹 이름을 적어주세요.');
+    const inG=new Set();
+    g.buttons.forEach(b=>{const l=b.label;
+      if(!l){errs.push(`'${g.name}' 그룹에 이름이 없는 버튼이 있습니다.`);return}
+      if(inG.has(l))errs.push(`'${g.name}' 그룹에 '${l}' 버튼이 두 개 있습니다. 이름을 다르게 해주세요.`);inG.add(l);
+      if(g.type==='ev'){const s=seen[l];if(s&&s.id!==g.id)errs.push(`'${l}' 버튼이 '${s.name}'와 '${g.name}' 두 그룹에 있습니다. 이벤트 버튼 이름은 겹치지 않게 해주세요.`);seen[l]={id:g.id,name:g.name}}
+    });
+  });
+  return[...new Set(errs)];
+}
+/* 이름 바꿈·그룹 옮김 → 기록된 태그도 같이 */
+function migrateList(list,moves){
+  let n=0;
+  list.forEach(e=>{
+    if(!e)return;const oc=e.cat,ol=e.code,okw=e.kw?{...e.kw}:null;let hit=false;
+    for(const m of moves){
+      if(m.type==='ev'){if(!hit&&oc===m.og&&ol===m.ol){e.cat=m.ng;e.code=m.nl;hit=true}}
+      else if(okw&&okw[m.og]===m.ol){if(m.og!==m.ng&&e.kw[m.og]===m.ol)delete e.kw[m.og];e.kw[m.ng]=m.nl;hit=true}
+    }
+    if(hit)n++;
+  });
+  return n;
+}
+function peSave(){
+  peCap=null;
+  PD.groups.forEach(g=>{g.name=g.name.trim();g.buttons.forEach(b=>{b.label=b.label.trim();b.desc=(b.desc||'').trim()})});
+  const errs=peValidate();if(errs.length){$('#peMsg').textContent='⚠ '+errs[0];renderPE();return}
+  const old={};PANEL.groups.forEach(g=>g.buttons.forEach(b=>old[b.id]={g:g.id,l:b.label}));
+  const moves=[];PD.groups.forEach(g=>g.buttons.forEach(b=>{const o=old[b.id];if(o&&(o.g!==g.id||o.l!==b.label))moves.push({og:o.g,ol:o.l,ng:g.id,nl:b.label,type:g.type})}));
+  let n=0;
+  if(moves.length){
+    n=migrateList(S.events,moves);migrateList(S.deck,moves);
+    const k0={...S.kw};moves.filter(m=>m.type==='kw').forEach(m=>{if(k0[m.og]===m.ol){if(m.og!==m.ng&&S.kw[m.og]===m.ol)S.kw[m.og]=null;S.kw[m.ng]=m.nl}});
+    try{for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(!key||!key.startsWith('fcn:')||key===S.key)continue;const d=ls.get(key,null);if(d&&Array.isArray(d.events)){const c=migrateList(d.events,moves)+migrateList(Array.isArray(d.deck)?d.deck:[],moves);if(c)ls.set(key,d)}}}catch(x){}
+  }
+  PANEL=normPanel(PD);PD=null;ls.set('fcn:panel',PANEL);$('#pe').hidden=true;applyPanel();
+  toast(`코드 패널을 저장했습니다${n?` — 기록된 태그 ${n}개도 새 이름으로 바꿨습니다`:''}`);
+}
+function applyPanel(){
+  derive();buildCats();
+  for(const id of Object.keys(S.open))if(!BTN[id])delete S.open[id];
+  cleanKw();buildMxOptions();renderPanel();renderAll();saveNow();
+}
+async function peExport(){
+  const data=new Blob([JSON.stringify({app:'Coach Note',kind:'code-panel',v:1,panel:PD},null,2)],{type:'application/json'}),name=`CoachNote_panel_${stamp()}.json`;
+  if(DL){try{await DL.save({filename:name,data});toast('코드 패널 파일을 저장했습니다')}catch(e){const c=e&&e.code;toast(c==='declined'?'저장을 취소했습니다':c==='rate_limited'?'잠시 후 다시 눌러주세요':'이 화면에서는 저장할 수 없습니다')}return}
+  if(inClaude){toast('이 화면에서는 파일 저장이 지원되지 않습니다');return}
+  const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('코드 패널 파일을 저장했습니다');
+}
+$('#peFile').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const j=JSON.parse(await f.text()),p=j&&j.panel?j.panel:j;if(!validPanel(p))throw 0;PD=normPanel(p);peG=(PD.groups[0]||{}).id||null;peB=null;peNote=null;peArm={};touch();renderPE();$('#peMsg').textContent=`'${f.name}'을 불러왔습니다 — [저장]을 눌러야 적용됩니다`}
+  catch(x){$('#peMsg').textContent='⚠ 코드 패널 파일이 아닙니다 (Coach Note에서 내보낸 .json 파일을 골라주세요)'}
+});
+$('#editPanel').addEventListener('click',()=>openEditor());
+
 /* ---------- 시작 ---------- */
-load();$('#lead').value=S.lead;$('#lag').value=S.lag;
+load();cleanKw();
 if(S.events.length)$('#empty').hidden=true;
 renderPanel();renderAll();renderDeck();fit();requestAnimationFrame(tick);
 }
