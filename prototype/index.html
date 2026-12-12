@@ -61,9 +61,10 @@ button{cursor:pointer}
 .frame #ui{pointer-events:none}
 .capt{position:absolute;z-index:2;left:50%;bottom:8%;transform:translateX(-50%);max-width:90%;padding:.22em .7em .28em;border-radius:6px;background:rgba(0,0,0,.74);color:#fff;font-weight:700;line-height:1.3;text-align:center;white-space:pre-wrap;pointer-events:none}
 .capt[hidden]{display:none}
-.slide{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:#0c1016}
+.slide{position:absolute;inset:0;display:grid;place-items:center;background:#0c1016;pointer-events:none}
+.slide.im{background:#000}
 .slide[hidden]{display:none}
-.slide img{max-width:100%;max-height:100%;object-fit:contain}
+.slide img{width:100%;height:100%;object-fit:contain}
 .tc{text-align:center;padding:24px}
 .tc h2{margin:0;font-size:clamp(28px,4.4vw,64px);line-height:1.1;text-wrap:balance}
 .tc p{margin:12px 0 0;color:var(--mute);font-size:clamp(16px,1.8vw,26px)}
@@ -268,6 +269,7 @@ body.present .deck{display:flex}
 .dh h3{margin:0;font-size:16px}
 .dh p{margin:0;color:var(--mute);font-size:13px}
 .dacts{display:flex;gap:4px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line)}
+.dacts .brk{flex-basis:100%;height:0}
 .dlist{flex:1;overflow-y:auto;margin:0;padding:6px;list-style:none;font-size:var(--lf,14px)}
 .mk{grid-column:2/-1;display:flex;flex-direction:column;gap:5px;margin-top:7px;padding-top:7px;border-top:1px dashed var(--line);color:var(--mute);font-size:.93em}
 .mk div{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
@@ -394,7 +396,7 @@ body.present .app{grid-template-rows:minmax(0,1fr)}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#8fbbe0" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="#ff4136"/></svg>Coach Note <small>프로토타입 v0.8</small></div>
+  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#8fbbe0" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="#ff4136"/></svg>Coach Note <small>프로토타입 v0.9</small></div>
   <div class="game" id="game">영상을 열면 파일 정보가 여기에 표시됩니다</div>
   <div class="acts">
     <button class="btn pri" id="openBtn">영상 열기</button>
@@ -412,8 +414,7 @@ body.present .app{grid-template-rows:minmax(0,1fr)}
   <section class="view">
     <div class="viewer">
       <div class="stage" id="stage">
-        <div class="frame" id="frame"><video id="vid" preload="auto" playsinline></video><canvas id="ink"></canvas><canvas id="ui"></canvas></div>
-        <div class="slide" id="slide" hidden></div>
+        <div class="frame" id="frame"><video id="vid" preload="auto" playsinline></video><div class="slide" id="slide" hidden></div><canvas id="ink"></canvas><canvas id="ui"></canvas></div>
         <div class="capt" id="capt" hidden></div>
         <div class="fader" id="fader"></div>
         <div class="empty" id="empty">
@@ -495,8 +496,8 @@ body.present .app{grid-template-rows:minmax(0,1fr)}
     <div class="dh"><div><h3>프레젠테이션 클립</h3><p id="deckInfo"></p></div><button class="btn" id="deckExit" title="Esc">끝내기</button></div>
     <div class="dacts">
       <button class="chip" id="dPrev" title="PageUp">◀ 이전</button><button class="chip" id="dNext" title="PageDown">다음 ▶</button>
-      <span class="sp"></span>
-      <button class="chip" id="addImg" title="선택한 클립 뒤에 이미지 넣기">+ 이미지</button><button class="chip" id="addTitle" title="선택한 클립 뒤에 제목 카드 넣기">+ 제목 카드</button>
+      <span class="brk"></span>
+      <button class="chip" id="addSnap" title="영상을 멈추고 지금 화면을 장면 사진으로 넣기 — 그 위에 그리기 (P)">📷 장면 찍기</button><button class="chip" id="addImg" title="선택한 클립 뒤에 이미지 넣기">+ 이미지</button><button class="chip" id="addTitle" title="선택한 클립 뒤에 제목 카드 넣기">+ 제목 카드</button>
       <input type="file" id="imgFile" accept="image/*" hidden>
     </div>
     <ol class="dlist" id="dlist"></ol>
@@ -505,7 +506,7 @@ body.present .app{grid-template-rows:minmax(0,1fr)}
       <label class="ck"><input type="checkbox" id="autoNext"> 클립이 끝나면 자동으로 다음 클립</label>
       <label class="ck"><input type="checkbox" id="showName" checked> 화면 오른쪽 위에 클립 이름 표시</label>
       <div class="row"><button class="btn" id="deckPlay">▶ 처음부터</button><button class="btn rec" id="recBtn" title="화면(영상·그림·이미지)과 경기 소리를 녹화">● 녹화</button></div>
-      <button class="btn pri" id="renderBtn" title="목록 전체를 자동으로 재생하며 영상 파일로 만듭니다">목록 전체를 영상으로 만들기</button>
+      <button class="btn pri" id="renderBtn" title="목록 전체를 영상 파일로 만듭니다 — 재생하지 않고 빠르게">목록 전체를 영상으로 만들기</button>
     </div>
   </aside>
 
@@ -556,6 +557,8 @@ body.present .app{grid-template-rows:minmax(0,1fr)}
     <tr><td>[✂ 경기 자르기]</td><td>경기 시작 전·끝난 뒤, 피리어드 사이 휴식 시간([+ 휴식 시간 추가])을 잘라냄. 재생바·시간은 남은 경기만 이어 붙인 기준(경기 시작 = 0:00)이 되고, 잘라낸 부분은 건너뛰며 재생됩니다 (원본 파일은 그대로)</td></tr>
     <tr><td>[⬇ 경기 영상 저장]</td><td>잘라낸 부분을 뺀 경기 영상을 mp4 파일로 저장 → 다른 코치·선수에게 보내기. 다시 압축하지 않아 화질 그대로이고 몇 초면 끝납니다 (mp4·mov 영상)</td></tr>
     <tr><td><kbd>PageDown</kbd> <kbd>PageUp</kbd></td><td>프레젠테이션 모드: 다음 / 이전 클립 (발표용 리모컨 버튼과 같음)</td></tr>
+    <tr><td><kbd>P</kbd> · [📷 장면 찍기]</td><td>프레젠테이션 모드: 영상을 멈추고 지금 화면을 <b>장면 사진</b>으로 목록에 넣음 → 그 위에 그리기 도구로 설명. 이미지·제목 카드 위에도 그릴 수 있고, 그림은 자동 저장되어 영상 만들기에 들어갑니다</td></tr>
+    <tr><td>[목록 전체를 영상으로 만들기]</td><td>재생하지 않고 영상 파일을 바로 만듭니다 (보통 영상 길이보다 몇 배 빠름). 슬로우·정지 그림·자막·클립 이름·페이드·이미지·제목 카드·장면 사진 모두 들어가고, 슬로우·정지 구간은 소리 없이 만듭니다</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>그림 되돌리기</td></tr>
     <tr><td><kbd>Delete</kbd></td><td>선택한 그림 삭제, 그림이 없으면 선택한 이벤트 삭제</td></tr>
     <tr><td>그림 더블클릭</td><td>길이 표시·텍스트 글자 고치기 (텍스트는 끌어서 옮기고, 오른쪽 아래 흰 점으로 크기 조절)</td></tr>
@@ -625,7 +628,8 @@ body.present .app{grid-template-rows:minmax(0,1fr)}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
-const vid=$('#vid'),stage=$('#stage'),frame=$('#frame'),ink=$('#ink'),ctx=ink.getContext('2d'),ui=$('#ui'),uctx=ui.getContext('2d'),app=$('#app');
+const vid=$('#vid'),stage=$('#stage'),frame=$('#frame'),ink=$('#ink'),ui=$('#ui'),uctx=ui.getContext('2d'),app=$('#app');
+let ctx=ink.getContext('2d');
 
 /* ---------- 코드 패널: 코치님 다트피쉬 코드키 ---------- */
 const CATS=[
@@ -1126,9 +1130,9 @@ function tick(){
     $('#head').style.left=vp(t)+'%';
     $('#time').innerHTML=`${fmtP(t,1)} <span>/ ${fmt(VL())}</span>`;
   }
-  if(S.slide&&autoDeck()&&(now-S.slide.t0)/1000>=S.slide.it.dur)deckEnded();
+  if(S.slide&&!S.slide.hold&&autoDeck()&&(now-S.slide.t0)/1000>=S.slide.it.dur)deckEnded();
   let op=0;
-  if(S.slide){const it=S.slide.it,el=(now-S.slide.t0)/1000;if(it.fi&&el<FD)op=1-el/FD;if(autoDeck()&&it.fo&&it.dur-el<FD)op=Math.max(op,1-Math.max(0,it.dur-el)/FD)}
+  if(S.slide){const it=S.slide.it,el=(now-S.slide.t0)/1000;if(it.fi&&el<FD)op=1-el/FD;if(autoDeck()&&!S.slide.hold&&it.fo&&it.dur-el<FD)op=Math.max(op,1-Math.max(0,it.dur-el)/FD)}
   else if(S.clipItem){const it=S.clipItem;if(it.fi&&t-it.a<FD)op=1-clamp(t-it.a,0,FD)/FD;if(it.fo&&it.b-t<FD)op=Math.max(op,1-clamp(it.b-t,0,FD)/FD)}
   if(op!==S.fade){S.fade=op;$('#fader').style.opacity=op}
   if(REC.on){
@@ -1177,8 +1181,8 @@ vid.addEventListener('playing',()=>{
   if(S.audioChecked)return;S.audioChecked=true;
   setTimeout(()=>{if(!vid.paused&&!vid.muted&&'webkitAudioDecodedByteCount' in vid&&vid.webkitAudioDecodedByteCount===0)toast('소리가 나오지 않는 파일입니다 (소리 없음 또는 오디오 형식 미지원)')},2500);
 });
-vid.addEventListener('play',()=>{$('#playBtn').innerHTML=ic.pause;closeText(true);if(S.curKey)unloadKey();else if(shapes.length||cur){shapes=[];sel=null;cur=null;render()}});
-vid.addEventListener('seeked',()=>{S.lastT=vid.currentTime;if(!vid.paused||!S.has)return;const k=keyNear(vid.currentTime);if(k){if(S.curKey!==k)loadKey(k)}else if(S.curKey)unloadKey()});
+vid.addEventListener('play',()=>{$('#playBtn').innerHTML=ic.pause;closeText(true);if(S.slide)endSlide();if(S.curKey)unloadKey();else if(shapes.length||cur){shapes=[];sel=null;cur=null;render()}});
+vid.addEventListener('seeked',()=>{S.lastT=vid.currentTime;if(S.slide){if(S.slide.it.k!=='snap'||Math.abs(vid.currentTime-S.slide.it.t)<.01)return;endSlide()}if(!vid.paused||!S.has)return;const k=keyNear(vid.currentTime);if(k){if(S.curKey!==k)loadKey(k)}else if(S.curKey)unloadKey()});
 vid.addEventListener('pause',()=>{$('#playBtn').innerHTML=ic.play});
 $('#file').addEventListener('change',e=>{openFile(e.target.files[0]);e.target.value=''});
 ['#openBtn','#openBtn2'].forEach(s=>$(s).addEventListener('click',()=>$('#file').click()));
@@ -1188,7 +1192,9 @@ addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer&&e.dataTra
 /* ---------- 화면 맞추기 / 확대 ---------- */
 let Z={s:1,tx:0,ty:0};
 function applyZ(){frame.style.transform=Z.s===1?'':`translate(${Z.tx}px,${Z.ty}px) scale(${Z.s})`;$('#zoomx').hidden=Z.s===1}
-function resetZoom(){Z={s:1,tx:0,ty:0};applyZ();if(S.curKey&&S.curKey.z){delete S.curKey.z;save()}}
+function resetZoom(){Z={s:1,tx:0,ty:0};applyZ();const h=holder();if(h&&h.z){delete h.z;save()}}
+function holder(){return S.slide?S.slide.it:S.curKey}  /* 지금 그림이 저장되는 곳: 장면 사진·이미지·제목 카드 또는 정지 그림 */
+function zFrom(h){if(h&&h.z){const FW=frame.offsetWidth,FH=frame.offsetHeight;Z={s:h.z.s,tx:h.z.x*FW,ty:h.z.y*FH}}else Z={s:1,tx:0,ty:0};applyZ()}
 function fit(){
   const sw=stage.clientWidth,sh=stage.clientHeight;if(!sw||!sh)return;
   const ar=vid.videoWidth?vid.videoWidth/vid.videoHeight:16/9;
@@ -1196,7 +1202,7 @@ function fit(){
   Object.assign(frame.style,{width:w+'px',height:h+'px',left:(sw-w)/2+'px',top:(sh-h)/2+'px'});
   const dpr=devicePixelRatio||1;ink.width=ui.width=Math.round(w*dpr);ink.height=ui.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);uctx.setTransform(dpr,0,0,dpr,0,0);
   const cs=$('#capt').style;cs.bottom=((sh-h)/2+h*.07)+'px';cs.fontSize=Math.max(14,Math.round(h*.045))+'px';cs.maxWidth=Math.round(w*.9)+'px';
-  resetZoom();render();
+  zFrom(holder());render();
 }
 const ro=new ResizeObserver(fit);ro.observe(stage);
 function zoomTo(sh){
@@ -1204,7 +1210,7 @@ function zoomTo(sh){
   if(w<.03||h<.03){toast('확대할 영역을 끌어서 지정하세요');return}
   const s=clamp(Math.min(1/w,1/h),1,5),FW=frame.offsetWidth,FH=frame.offsetHeight;
   Z={s,tx:clamp(FW*(.5-(x0+w/2)*s),FW-FW*s,0),ty:clamp(FH*(.5-(y0+h/2)*s),FH-FH*s,0)};
-  applyZ();if(S.curKey){S.curKey.z={s,x:Z.tx/FW,y:Z.ty/FH};save()}setTool('none');toast(`${s.toFixed(1)}배 확대 — Esc로 해제${S.curKey?' · 정지 그림에 저장됨':''}`);
+  applyZ();const hd=holder();if(hd){hd.z={s,x:Z.tx/FW,y:Z.ty/FH};save()}setTool('none');toast(`${s.toFixed(1)}배 확대 — Esc로 해제${hd?(S.slide?' · 이 화면에 저장됨':' · 정지 그림에 저장됨'):''}`);
 }
 
 /* ---------- 그리기 ---------- */
@@ -1250,7 +1256,7 @@ function hit(s,P,W,H){
 function moveShape(s,dx,dy){s.p=s.p.map(q=>[q[0]+dx,q[1]+dy]);if(s.pts)s.pts=s.pts.map(q=>[q[0]+dx,q[1]+dy])}
 function topHit(P,W,H){for(let i=shapes.length-1;i>=0;i--)if(hit(shapes[i],P,W,H))return i;return-1}
 ink.addEventListener('pointerdown',ev=>{
-  ev.preventDefault();closePop();
+  ev.preventDefault();closePop();if(S.slide&&REC.kind!=='render')S.slide.hold=true;
   if(!ti.hidden){closeText(true);return}
   const W=ink.clientWidth,H=ink.clientHeight,p=norm(ev),P=[p[0]*W,p[1]*H];
   if(cur&&cur.t==='angle'&&cur.stage===2){cur.p[2]=p;delete cur.stage;shapes.push(cur);cur=null;render();return}
@@ -1289,7 +1295,7 @@ ink.addEventListener('pointermove',ev=>{
     else if(topHit(P,W,H)>=0)c='move';ink.style.cursor=c}
 });
 ink.addEventListener('pointerup',ev=>{
-  if(drag){const d=drag;drag=null;if(d.mode==='click'&&!d.moved)togglePlay();return}
+  if(drag){const d=drag;drag=null;if(d.mode==='click'&&!d.moved&&!S.slide)togglePlay();return}
   if(!cur||cur.t==='poly')return;
   const W=ink.clientWidth,H=ink.clientHeight;
   if(cur.t==='angle'){
@@ -1413,13 +1419,7 @@ function bbox(s,W,H){
 function render(){
   const W=ink.clientWidth,H=ink.clientHeight;ctx.clearRect(0,0,W,H);uctx.clearRect(0,0,W,H);
   const all=cur&&cur.t!=='zoom'?[...shapes,cur]:shapes;
-  const holes=all.filter(isHole);
-  if(holes.length){
-    ctx.save();ctx.fillStyle='rgba(0,0,0,.62)';ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='destination-out';ctx.filter='blur(6px)';
-    holes.forEach(s=>{if(s.t==='spot'){const[cx,cy,rx,ry]=ell(s,W,H,KR.spot);ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,0,0,Math.PI*2)}else zonePath(ctx,s,W,H);ctx.fill()});ctx.restore();
-    holes.forEach(s=>{ctx.save();if(s.t==='spot'){const[cx,cy,rx,ry]=ell(s,W,H,KR.spot);ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,0,0,Math.PI*2)}else{ctx.strokeStyle=s.c;ctx.lineWidth=Math.max(2,W*.0025);if(s.d)ctx.setLineDash([8,6]);zonePath(ctx,s,W,H)}ctx.stroke();ctx.restore()});
-  }
-  all.forEach(s=>{if(!isHole(s))drawShape(s,W,H)});
+  paint(all,W,H);
   if(sel!=null&&shapes[sel]){
     const s=shapes[sel],b=bbox(s,W,H),hd=handleAt(s,W,H);
     if(b){uctx.save();uctx.strokeStyle='rgba(255,255,255,.85)';uctx.lineWidth=1;uctx.setLineDash([5,4]);uctx.strokeRect(b[0]-6,b[1]-6,b[2]+12,b[3]+12);uctx.restore()}
@@ -1427,8 +1427,24 @@ function render(){
   }
   if(cur&&cur.t==='zoom'){const[a,b]=cur.p;uctx.save();uctx.strokeStyle='#fff';uctx.lineWidth=2;uctx.setLineDash([6,5]);uctx.strokeRect(a[0]*W,a[1]*H,(b[0]-a[0])*W,(b[1]-a[1])*H);uctx.restore()}
   if(cur&&cur.t==='poly'){uctx.save();cur.pts.forEach((q,i)=>{uctx.beginPath();uctx.arc(q[0]*W,q[1]*H,i?4:7,0,Math.PI*2);uctx.fillStyle=i?cur.c:'#fff';uctx.strokeStyle='#0c1016';uctx.lineWidth=2;uctx.fill();uctx.stroke()});uctx.restore()}
-  if(S.curKey)save();
+  if(holder()){save();if(S.slide)deckSoon()}
 }
+function paint(all,W,H){
+  const holes=all.filter(isHole);
+  if(holes.length){
+    ctx.save();ctx.fillStyle='rgba(0,0,0,.62)';ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='destination-out';ctx.filter=`blur(${Math.max(3,Math.round(W*.006))}px)`;
+    holes.forEach(s=>{if(s.t==='spot'){const[cx,cy,rx,ry]=ell(s,W,H,KR.spot);ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,0,0,Math.PI*2)}else zonePath(ctx,s,W,H);ctx.fill()});ctx.restore();
+    holes.forEach(s=>{ctx.save();if(s.t==='spot'){const[cx,cy,rx,ry]=ell(s,W,H,KR.spot);ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,0,0,Math.PI*2)}else{ctx.strokeStyle=s.c;ctx.lineWidth=Math.max(2,W*.0025);if(s.d)ctx.setLineDash([8,6]);zonePath(ctx,s,W,H)}ctx.stroke();ctx.restore()});
+  }
+  all.forEach(s=>{if(!isHole(s))drawShape(s,W,H)});
+}
+/* 그림만 따로 그린 투명 층 (구역 어둡게 하기가 영상까지 지우지 않도록) */
+function paintLayer(lx,list,W,H){
+  lx.setTransform(1,0,0,1,0,0);lx.clearRect(0,0,W,H);
+  const keep=list.map(s=>[s._bb,s._lb]),o=ctx;ctx=lx;
+  try{paint(list,W,H)}finally{ctx=o;list.forEach((s,i)=>{s._bb=keep[i][0];s._lb=keep[i][1]})}
+}
+let dsT;function deckSoon(){clearTimeout(dsT);dsT=setTimeout(()=>{const a=document.activeElement;if(isPresent()&&!(a&&a.closest&&a.closest('#dlist')))renderDeck()},500)}
 function finishPoly(){
   if(!cur||cur.t!=='poly')return;const W=ink.clientWidth,H=ink.clientHeight,q=[];
   cur.pts.forEach(p=>{const l=q[q.length-1];if(!l||Math.hypot((p[0]-l[0])*W,(p[1]-l[1])*H)>4)q.push(p)});
@@ -1445,7 +1461,7 @@ function unloadKey(){if(!S.curKey)return;const z=S.curKey.z;S.curKey=null;S.keyH
 function hitKey(k){vid.pause();vid.currentTime=k.t;S.lastT=k.t;loadKey(k);S.keyHold=autoKey()?performance.now()+k.dur*1000:null;renderBadges();if(!S.keyHold)toast('정지 그림 — 설명한 뒤 Space로 계속')}
 function clearTemp(){if(S.curKey)unloadKey();shapes=[];sel=null;cur=null;render()}
 function keyframe(){
-  if(!needVid())return;if(S.slide){toast('이미지·제목 카드에는 정지 그림을 넣을 수 없습니다');return}
+  if(!needVid())return;if(S.slide){toast('이 화면은 멈춰 있는 장면이라 정지 그림이 필요 없습니다 — 그대로 그리면 저장됩니다');return}
   vid.pause();const t=+vid.currentTime.toFixed(3),ex=keyNear(t);
   if(ex){if(S.curKey!==ex)loadKey(ex);toast('이 순간에는 이미 정지 그림이 있습니다 — 그리고 Space로 계속');return}
   const k={id:kid++,t,dur:3,shapes:shapes.slice()};
@@ -1484,7 +1500,7 @@ function present(on){
     if(!S.deck.length)loadDeck(false,true);
     renderDeck();
     if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
-    toast('프레젠테이션 모드 — 오른쪽 목록을 누르면 재생 · PageDown/PageUp = 다음/이전 · 태깅 단축키는 꺼집니다');
+    toast('프레젠테이션 모드 — 오른쪽 목록을 누르면 재생 · PageDown/PageUp = 다음/이전 · P = 장면 찍기 · 태깅 단축키는 꺼집니다');
   }else{endSlide();S.clipItem=null;S.di=-1;S.fade=0;$('#fader').style.opacity=0;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
 }
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&isPresent()&&!REC.on)present(false)});
@@ -1496,13 +1512,36 @@ function loadDeck(append,quiet){
 }
 function deckLabel(it){
   if(it.k==='clip'){const e=findEv(it.ev),nk=S.keys.filter(k=>k.t>=it.a&&k.t<=it.b).length,nc=S.caps.filter(c=>c.b>it.a&&c.a<it.b).length,ns=S.slows.filter(s=>s.b>it.a&&s.a<it.b).length;return{b:e?nm(e):it.code,s:`${fmtP(it.a)} · ${Math.round(it.b-it.a)}초${e?[kwText(e.kw),plText(e)].filter(Boolean).map(x=>' · '+x).join(''):''}${ns?' · 슬로우 '+ns:''}${nk?' · 정지 그림 '+nk:''}${nc?' · 자막 '+nc:''}`,c:catOf(it.cat).color}}
-  if(it.k==='img')return{b:it.name||'이미지',s:`이미지 · ${it.dur}초`,c:'#ffffff'};
-  return{b:it.text,s:`제목 카드 · ${it.dur}초`,c:'#ffd60a'};
+  const n=(it.shapes||[]).length,ns=n?` · 그림 ${n}개`:'';
+  if(it.k==='snap')return{b:'📷 '+(it.name?it.name+' 장면':'장면 사진'),s:`장면 사진 ${fmtP(it.t,1)} · ${it.dur}초${ns||' · 그림 없음'}`,c:'#4cc9f0'};
+  if(it.k==='img')return{b:it.name||'이미지',s:`이미지 · ${it.dur}초${ns}`,c:'#ffffff'};
+  return{b:it.text,s:`제목 카드 · ${it.dur}초${ns}`,c:'#ffd60a'};
 }
-const itemLen=it=>{if(it.k!=='clip')return it.dur;let L=it.b-it.a;if($('#autoSlow').checked)S.slows.forEach(s=>{const o=Math.min(s.b,it.b)-Math.max(s.a,it.a);if(o>0)L+=o*(1/s.rate-1)});S.keys.forEach(k=>{if(k.t>=it.a&&k.t<=it.b)L+=k.dur});return L};
+/* ---------- 빠른 영상 만들기 ----------
+   재생하지 않고 영상 파일을 바로 풀어서(디코드) 슬로우·정지 그림·자막·이름·페이드·이미지·제목 카드·장면 사진을 얹은 뒤 다시 압축(인코드)해 mp4로 묶음.
+   크롬·엣지의 WebCodecs 사용. 안 되는 형식(mkv·webm·조각난 mp4 등)이면 예전처럼 재생하며 만들기로 넘어감 */
+const FPS=30;
+function planOne(it,auto,SG){
+  if(it.k!=='clip')return{it,L:it.dur,P:[{k:it.k==='snap'?'snap':'slide',d:it.dur,T0:0}]};
+  let R=SG.map(s=>({a:Math.max(s.a,it.a),b:Math.min(s.b,it.b)})).filter(r=>r.b-r.a>.01);if(!R.length)R=[{a:it.a,b:it.b}];
+  const keys=S.keys.filter(k=>k.t>=it.a-1e-6&&k.t<=it.b+1e-6),used=new Set(),P=[];
+  for(const r of R){
+    const C=[r.a,r.b];
+    if(auto)S.slows.forEach(s=>{if(s.a>r.a&&s.a<r.b)C.push(s.a);if(s.b>r.a&&s.b<r.b)C.push(s.b)});
+    keys.forEach(k=>{if(k.t>=r.a-1e-6&&k.t<=r.b+1e-6)C.push(clamp(k.t,r.a,r.b))});
+    C.sort((x,y)=>x-y);
+    for(let i=0;i<C.length;i++){
+      for(const k of keys)if(!used.has(k)&&Math.abs(clamp(k.t,r.a,r.b)-C[i])<1e-9){used.add(k);P.push({k:'hold',d:k.dur,m:C[i],key:k})}
+      if(i+1<C.length&&C[i+1]-C[i]>1e-4){const a=C[i],b=C[i+1],g=auto&&segAt((a+b)/2),rate=g?g.rate:1;P.push({k:'play',d:(b-a)/rate,m0:a,m1:b,rate})}
+    }
+  }
+  let T=0;P.forEach(p=>{p.T0=T;T+=p.d});
+  return{it,L:T,P};
+}
+const itemLen=it=>planOne(it,$('#autoSlow').checked,SEGS()).L;
 function trimHTML(it,i){
   if(it.k==='clip')return`<div class="trim">시작 ${fmtP(it.a,1)} <button class="tg2" data-ta="${i}">현재 위치로</button> 끝 ${fmtP(it.b,1)} <button class="tg2" data-tb="${i}">현재 위치로</button></div>${marksHTML(it)}`;
-  return`<div class="trim">보여줄 시간 <input type="number" data-dur="${i}" min="1" max="60" value="${it.dur}"> 초</div>`;
+  return`<div class="trim">보여줄 시간 <input type="number" data-dur="${i}" min="1" max="60" value="${it.dur}"> 초</div><div class="mk"><div class="hint">이 화면을 연 채로 왼쪽 도구로 그리면 바로 저장되고, 영상 만들 때도 들어갑니다${it.k==='snap'?` · 장면 위치 ${fmtP(it.t,1)}`:''}</div></div>`;
 }
 function marksHTML(it){
   const ks=S.keys.filter(k=>k.t>=it.a-.01&&k.t<=it.b+.01),cs=S.caps.filter(c=>c.b>it.a&&c.a<it.b),sl=S.slows.filter(s=>s.b>it.a&&s.a<it.b);
@@ -1517,17 +1556,33 @@ function renderDeck(){
   $('#dlist').innerHTML=S.deck.length?S.deck.map((it,i)=>{const L=deckLabel(it);return`<li class="di${i===S.di?' cur':''}" draggable="true" data-i="${i}"><span class="n">${i+1}</span><b><span class="dot" style="--c:${L.c}"></span>${esc(L.b)}</b><span class="ops"><button class="tg2${it.fi?' on':''}" data-fi="${i}" title="페이드 인 (검은 화면에서 밝아짐)">인</button><button class="tg2${it.fo?' on':''}" data-fo="${i}" title="페이드 아웃 (끝에서 검게 어두워짐)">아웃</button><button class="x" data-drm="${i}" title="목록에서 빼기 (태그는 그대로)" aria-label="빼기">×</button></span><small>${esc(L.s)}</small>${i===S.dsel?trimHTML(it,i):''}</li>`}).join(''):'<li class="nodata">태그한 클립이 없습니다.<br>프레젠테이션 모드를 끝내고 이벤트 목록이나 매트릭스에서 장면을 고른 뒤 [프레젠테이션에 담기]를 누르세요.</li>';
   renderRecUI();
 }
-function endSlide(){if(S.slide){S.slide=null;$('#slide').hidden=true;renderNow()}}
-function showSlide(it){
+function endSlide(){if(!S.slide)return;const z=S.slide.it.z;S.slide=null;$('#slide').hidden=true;shapes=[];sel=null;cur=null;if(z)zFrom(null);render();renderNow();renderCap()}
+function showSlide(it,hold){
+  if(S.curKey)unloadKey();
   const el=$('#slide');
-  el.innerHTML=it.k==='img'?`<img src="${esc(it.src)}" alt="">`:`<div class="tc"><h2>${esc(it.text)}</h2>${it.sub?`<p>${esc(it.sub)}</p>`:''}</div>`;
-  el.hidden=false;S.slide={it,t0:performance.now()};renderNow();
+  if(it.k==='snap'){el.hidden=true;el.innerHTML='';if(Math.abs(vid.currentTime-it.t)>.01)vid.currentTime=it.t}
+  else{el.className='slide'+(it.k==='img'?' im':'');el.innerHTML=it.k==='img'?`<img src="${esc(it.src)}" alt="">`:`<div class="tc"><h2>${esc(it.text)}</h2>${it.sub?`<p>${esc(it.sub)}</p>`:''}</div>`;el.hidden=false}
+  if(!Array.isArray(it.shapes))it.shapes=[];
+  S.slide={it,t0:performance.now(),hold:!!hold};shapes=it.shapes;sel=null;cur=null;zFrom(it);render();renderNow();renderCap();
+}
+/* 📷 장면 찍기: 멈추고 지금 화면(영상 위치)을 목록에 넣음 — 이미지 데이터 대신 위치만 저장 */
+function snapNow(){
+  if(!isPresent())return;if(!needVid())return;
+  if(S.slide){toast(S.slide.it.k==='snap'?'이미 장면 사진입니다 — 그대로 그리면 저장됩니다':'영상 화면에서 눌러주세요 — 이미지·제목 카드는 찍을 수 없습니다');return}
+  closeText(true);vid.pause();
+  const t=+vid.currentTime.toFixed(3),keep=JSON.parse(JSON.stringify(shapes.map(x=>{const{_bb,_lb,...r}=x;return r})));
+  const z=Z.s!==1?{s:Z.s,x:Z.tx/frame.offsetWidth,y:Z.ty/frame.offsetHeight}:null,e=S.clipItem?findEv(S.clipItem.ev):null;
+  const it={id:did++,k:'snap',t,dur:5,fi:false,fo:false,shapes:keep,name:e?nm(e):S.clipItem?S.clipItem.code:''};if(z)it.z=z;
+  const at=S.clipItem&&S.di>=0?S.di+1:insertAt();
+  S.deck.splice(at,0,it);stopQueue();S.di=at;S.dsel=at;showSlide(it,true);save();renderDeck();
+  const li=document.querySelector(`#dlist .di[data-i="${at}"]`);if(li)li.scrollIntoView({block:'nearest'});
+  toast(`장면 사진을 ${at+1}번째에 넣었습니다 — 왼쪽 도구로 그리면 바로 저장되고 영상에도 들어갑니다 · Space = 다음`);
 }
 function playItem(i){
   if(!S.deck.length){toast('프레젠테이션 목록이 비어 있습니다');return}
   if(i>=S.deck.length){toast('마지막 클립입니다');return}
   i=Math.max(0,i);const it=S.deck[i];
-  if(it.k==='clip'&&!needVid())return;
+  if((it.k==='clip'||it.k==='snap')&&!needVid())return;
   closeText(true);endSlide();S.di=i;S.dsel=i;S.queue=[];S.tmpSlow=null;
   if(it.k==='clip'){
     const e=findEv(it.ev);S.clipItem=it;S.playing=it.ev;S.clipA=it.a;S.clipEnd=it.b;
@@ -1588,13 +1643,14 @@ function addImage(f){
     const it={id:did++,k:'img',src:c.toDataURL('image/jpeg',.86),name:f.name.replace(/\.[^.]+$/,''),dur:4,fi:true,fo:true};const at=insertAt();S.deck.splice(at,0,it);if(S.di>=at)S.di++;S.dsel=at;save();renderDeck();toast(`이미지를 ${at+1}번째에 넣었습니다`)};
   im.onerror=()=>{URL.revokeObjectURL(url);toast('이미지를 읽을 수 없습니다')};im.src=url;
 }
+$('#addSnap').addEventListener('click',snapNow);
 $('#addImg').addEventListener('click',()=>$('#imgFile').click());
 $('#imgFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)addImage(f);e.target.value=''});
 $('#addTitle').addEventListener('click',()=>{$('#tmText').value='';$('#tmSub').value='';$('#tmDur').value=3;$('#tm').hidden=false;$('#tmText').focus()});
 $('#tmOk').addEventListener('click',()=>{const t=$('#tmText').value.trim();if(!t){$('#tmText').focus();return}const at=insertAt();S.deck.splice(at,0,{id:did++,k:'title',text:t,sub:$('#tmSub').value.trim(),dur:clamp(+$('#tmDur').value||3,1,60),fi:true,fo:true});if(S.di>=at)S.di++;S.dsel=at;$('#tm').hidden=true;save();renderDeck();toast(`제목 카드를 ${at+1}번째에 넣었습니다`)});
 $('#tmText').addEventListener('keydown',e=>{if(e.key==='Enter')$('#tmOk').click()});
 let deckArmed=0;
-$('#deckLoad').addEventListener('click',async()=>{if(S.deck.length&&!await ask({t:'클립 목록을 다시 만들까요?',p:'지금 프레젠테이션 클립 목록이 이벤트 목록(지금 필터 결과)으로 바뀝니다.\n직접 넣은 제목 카드·이미지와 바꾼 순서는 사라집니다.',ok:'다시 만들기'}))return;loadDeck(false)});
+$('#deckLoad').addEventListener('click',async()=>{if(S.deck.length&&!await ask({t:'클립 목록을 다시 만들까요?',p:'지금 프레젠테이션 클립 목록이 이벤트 목록(지금 필터 결과)으로 바뀝니다.\n직접 넣은 제목 카드·이미지·장면 사진과 바꾼 순서는 사라집니다.',ok:'다시 만들기'}))return;loadDeck(false)});
 $('#deckClear').addEventListener('click',async()=>{if(!S.deck.length)return;if(!await ask({t:'클립 목록을 비울까요?',p:`프레젠테이션 클립 ${S.deck.length}개가 목록에서 빠집니다.\n태그(이벤트 목록)는 그대로 남습니다.`,ok:'비우기',danger:1}))return;endSlide();S.clipItem=null;S.deck=[];S.di=-1;S.dsel=-1;save();renderDeck();toast('클립 목록을 비웠습니다')});
 $('#dPrev').addEventListener('click',()=>playItem(S.di-1));
 $('#dNext').addEventListener('click',()=>playItem(S.di+1));
@@ -1605,31 +1661,32 @@ $('#toDeck').addEventListener('click',()=>loadDeck(true));
 
 /* ---------- 녹화 · 영상 파일 만들기 ---------- */
 const REC={on:false,kind:null};
+const FR={on:false,cancel:false,kind:null,p:0,why:''};
 let DL=null;const inClaude=!!(window.claude&&window.claude.use);
 if(inClaude)Promise.resolve(window.claude.use('downloads')).then(d=>{DL=d}).catch(()=>{});
 function pickMime(){if(!window.MediaRecorder)return'';for(const m of['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'])if(MediaRecorder.isTypeSupported(m))return m;return''}
 const IMG=new Map();
 function imgOf(src){let im=IMG.get(src);if(!im){im=new Image();im.src=src;IMG.set(src,im)}return im}
+function drawSlide(cx,W,H,it){
+  if(it.k==='img'){cx.fillStyle='#000';cx.fillRect(0,0,W,H);const im=imgOf(it.src);if(im.complete&&im.naturalWidth){const k=Math.min(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h)}return}
+  cx.fillStyle='#0c1016';cx.fillRect(0,0,W,H);cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#e9eef5';cx.font=`700 ${Math.round(H*.075)}px Pretendard,"Malgun Gothic",sans-serif`;cx.fillText(it.text,W/2,H/2-(it.sub?H*.04:0),W*.9);
+  if(it.sub){cx.fillStyle='#8d9aab';cx.font=`400 ${Math.round(H*.036)}px Pretendard,"Malgun Gothic",sans-serif`;cx.fillText(it.sub,W/2,H/2+H*.06,W*.9)}
+}
+function drawName(cx,W,H,n){
+  const b=Math.round(H*.042),s=Math.round(H*.024),pad=H*.018;cx.font=`700 ${b}px Pretendard,"Malgun Gothic",sans-serif`;const w1=cx.measureText(n.name).width;cx.font=`400 ${s}px Pretendard,"Malgun Gothic",sans-serif`;const w2=n.sub?cx.measureText(n.sub).width:0;
+  const bw=Math.max(w1,w2)+pad*2+6,bh=b*1.2+(n.sub?s*1.3:0)+pad*1.4,x=W-pad-bw,y=pad;
+  cx.fillStyle='rgba(0,0,0,.74)';cx.fillRect(x,y,bw,bh);cx.fillStyle=n.c;cx.fillRect(x+bw-6,y,6,bh);
+  cx.textAlign='right';cx.textBaseline='top';cx.fillStyle='#fff';cx.font=`700 ${b}px Pretendard,"Malgun Gothic",sans-serif`;cx.fillText(n.name,x+bw-pad-6,y+pad*.7);
+  if(n.sub){cx.fillStyle='#c9d3df';cx.font=`400 ${s}px Pretendard,"Malgun Gothic",sans-serif`;cx.fillText(n.sub,x+bw-pad-6,y+pad*.7+b*1.2)}
+}
+function drawCap(cx,W,H,text){const fs=Math.round(H*.045);cx.font=`700 ${fs}px Pretendard,"Malgun Gothic",sans-serif`;cx.textAlign='center';cx.textBaseline='middle';const w=Math.min(cx.measureText(text).width,W*.86),bw=w+fs*1.4,bh=fs*1.6,y=H-H*.07-bh;cx.fillStyle='rgba(0,0,0,.74)';cx.fillRect(W/2-bw/2,y,bw,bh);cx.fillStyle='#fff';cx.fillText(text,W/2,y+bh/2,W*.86)}
 function compose(){
-  const{cv,cx}=REC,W=cv.width,H=cv.height;
+  const{cv,cx}=REC,W=cv.width,H=cv.height,sl=S.slide&&S.slide.it.k!=='snap'?S.slide.it:null;
   cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.fillStyle='#000';cx.fillRect(0,0,W,H);
-  if(S.slide){
-    const it=S.slide.it;
-    if(it.k==='img'){const im=imgOf(it.src);if(im.complete&&im.naturalWidth){const k=Math.min(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h)}}
-    else{cx.fillStyle='#0c1016';cx.fillRect(0,0,W,H);cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#e9eef5';cx.font=`700 ${Math.round(H*.075)}px Pretendard,"Malgun Gothic",sans-serif`;cx.fillText(it.text,W/2,H/2-(it.sub?H*.04:0),W*.9);if(it.sub){cx.fillStyle='#8d9aab';cx.font=`400 ${Math.round(H*.036)}px Pretendard,"Malgun Gothic",sans-serif`;cx.fillText(it.sub,W/2,H/2+H*.06,W*.9)}}
-  }else{
-    const k=W/(frame.offsetWidth||W);cx.save();cx.translate(Z.tx*k,Z.ty*k);cx.scale(Z.s,Z.s);
-    if(vid.readyState>=2)cx.drawImage(vid,0,0,W,H);if(ink.width)cx.drawImage(ink,0,0,W,H);cx.restore();
-    if(S.now&&$('#showName').checked){
-      const b=Math.round(H*.042),s=Math.round(H*.024),pad=H*.018;cx.font=`700 ${b}px Pretendard,"Malgun Gothic",sans-serif`;const w1=cx.measureText(S.now.name).width;cx.font=`400 ${s}px Pretendard,"Malgun Gothic",sans-serif`;const w2=S.now.sub?cx.measureText(S.now.sub).width:0;
-      const bw=Math.max(w1,w2)+pad*2+6,bh=b*1.2+(S.now.sub?s*1.3:0)+pad*1.4,x=W-pad-bw,y=pad;
-      cx.fillStyle='rgba(0,0,0,.74)';cx.fillRect(x,y,bw,bh);cx.fillStyle=S.now.c;cx.fillRect(x+bw-6,y,6,bh);
-      cx.textAlign='right';cx.textBaseline='top';cx.fillStyle='#fff';cx.font=`700 ${b}px Pretendard,"Malgun Gothic",sans-serif`;cx.fillText(S.now.name,x+bw-pad-6,y+pad*.7);
-      if(S.now.sub){cx.fillStyle='#c9d3df';cx.font=`400 ${s}px Pretendard,"Malgun Gothic",sans-serif`;cx.fillText(S.now.sub,x+bw-pad-6,y+pad*.7+b*1.2)}
-    }
-    const cp=S.capId!=null&&S.caps.find(x=>x.id===S.capId);
-    if(cp){const fs=Math.round(H*.045);cx.font=`700 ${fs}px Pretendard,"Malgun Gothic",sans-serif`;cx.textAlign='center';cx.textBaseline='middle';const w=Math.min(cx.measureText(cp.text).width,W*.86),bw=w+fs*1.4,bh=fs*1.6,y=H-H*.07-bh;cx.fillStyle='rgba(0,0,0,.74)';cx.fillRect(W/2-bw/2,y,bw,bh);cx.fillStyle='#fff';cx.fillText(cp.text,W/2,y+bh/2,W*.86)}
-  }
+  const k=W/(frame.offsetWidth||W);cx.save();cx.translate(Z.tx*k,Z.ty*k);cx.scale(Z.s,Z.s);
+  if(sl)drawSlide(cx,W,H,sl);else if(vid.readyState>=2)cx.drawImage(vid,0,0,W,H);
+  if(ink.width)cx.drawImage(ink,0,0,W,H);cx.restore();
+  if(!S.slide){if(S.now&&$('#showName').checked)drawName(cx,W,H,S.now);const cp=S.capId!=null&&S.caps.find(x=>x.id===S.capId);if(cp)drawCap(cx,W,H,cp.text)}
   if(S.fade>0){cx.globalAlpha=S.fade;cx.fillStyle='#000';cx.fillRect(0,0,W,H);cx.globalAlpha=1}
 }
 function startRec(kind,name){
@@ -1742,9 +1799,12 @@ async function finishRec(){
   const kind=REC.kind;REC.kind=null;REC.chunks=[];renderRecUI();renderBadges();
   if(!blob.size){toast('녹화된 내용이 없습니다');return}
   if(ext==='mp4'){try{const fx=remuxMp4(await blob.arrayBuffer());if(fx&&fx.size)blob=fx}catch(e){}}
-  if(OUT)URL.revokeObjectURL(OUT.url);OUT={blob,name:name+'.'+ext,url:URL.createObjectURL(blob)};
+  showOut(blob,name+'.'+ext,kind,ext==='webm'?' · webm 형식 (유튜브 업로드 가능)':'');
+}
+function showOut(blob,fname,kind,extra){
+  if(OUT)URL.revokeObjectURL(OUT.url);OUT={blob,name:fname,url:URL.createObjectURL(blob)};
   $('#omT').textContent=kind==='clip'?'클립 영상이 만들어졌습니다':kind==='render'?'프레젠테이션 영상이 만들어졌습니다':'녹화가 끝났습니다';
-  $('#omV').src=OUT.url;$('#omP').textContent=`${OUT.name} · ${(blob.size/1048576).toFixed(1)}MB${ext==='webm'?' · webm 형식 (유튜브 업로드 가능)':''}`;
+  $('#omV').src=OUT.url;$('#omP').textContent=`${OUT.name} · ${(blob.size/1048576).toFixed(1)}MB${extra||''}`;
   $('#omSave').hidden=inClaude&&!DL;if($('#omSave').hidden)$('#omP').textContent+=' · 이 화면에서는 파일 저장이 막혀 있어 미리보기만 됩니다';
   vid.pause();$('#om').hidden=false;
 }
@@ -1758,32 +1818,320 @@ $('#omSave').addEventListener('click',saveOut);
 $('#om').addEventListener('click',e=>{if(e.target===$('#om')||e.target.closest('[data-close]'))$('#omV').pause()});
 function renderRecUI(){
   const b=$('#recBtn'),r=$('#renderBtn');
-  const live=REC.on&&REC.kind==='live',rend=REC.on&&REC.kind==='render';
-  b.classList.toggle('on',live);b.textContent=live?`■ 녹화 끝 ${fmt((performance.now()-REC.t0)/1000)}`:'● 녹화';b.disabled=REC.on&&!live;
-  r.textContent=rend?`■ 만들기 취소 (${S.di+1}/${S.deck.length})`:'목록 전체를 영상으로 만들기';r.disabled=REC.on&&!rend;
+  const live=REC.on&&REC.kind==='live',rend=REC.on&&REC.kind==='render',fr=FR.on&&FR.kind==='render';
+  b.classList.toggle('on',live);b.textContent=live?`■ 녹화 끝 ${fmt((performance.now()-REC.t0)/1000)}`:'● 녹화';b.disabled=(REC.on&&!live)||FR.on;
+  r.textContent=fr?`■ 만들기 취소 · ${Math.round(FR.p*100)}%`:rend?`■ 만들기 취소 (${S.di+1}/${S.deck.length})`:'목록 전체를 영상으로 만들기';r.disabled=(REC.on&&!rend)||(FR.on&&!fr);
 }
 const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}`};
 const safeName=s=>s.replace(/[\\/:*?"<>|#]/g,'').replace(/\s+/g,'_');
 const seekWait=t=>new Promise(r=>{if(Math.abs(vid.currentTime-t)<.02)return r();let to;const done=()=>{clearTimeout(to);r()};to=setTimeout(done,2000);vid.addEventListener('seeked',done,{once:true});vid.currentTime=t});
 $('#recBtn').addEventListener('click',()=>{
   if(REC.on&&REC.kind==='live'){stopRec();return}
-  if(!needVid())return;if(startRec('live','Presentation_rec_'+stamp()))toast('녹화 시작 — 재생·멈춤·그리기·이미지가 모두 녹화됩니다 (경기 소리 포함)');
+  if(FR.on)return;if(!needVid())return;if(startRec('live','Presentation_rec_'+stamp()))toast('녹화 시작 — 재생·멈춤·그리기·이미지가 모두 녹화됩니다 (경기 소리 포함)');
 });
 $('#renderBtn').addEventListener('click',async()=>{
+  if(FR.on){if(FR.kind==='render')FR.cancel=true;return}
   if(REC.on&&REC.kind==='render'){REC.kind='live';stopRec();vid.pause();toast('만들기를 멈췄습니다 — 여기까지 만든 영상입니다');return}
+  if(REC.on)return;
   if(!S.deck.length){toast('프레젠테이션 목록이 비어 있습니다');return}
-  if(!needVid())return;
+  if(S.deck.some(it=>it.k==='clip'||it.k==='snap')&&!needVid())return;
   stopQueue();endSlide();vid.pause();clearTemp();resetZoom();
+  const name='Presentation_'+stamp();
+  if(await fastMake(S.deck.slice(),name,'render')!=='fallback')return;
+  if(!needVid())return;
   const f=S.deck[0];if(f.k==='clip')await seekWait(f.a);
-  if(startRec('render','Presentation_'+stamp())){toast(`목록 ${S.deck.length}개를 순서대로 재생하며 영상으로 만듭니다 (약 ${fmtDur(S.deck.reduce((s,it)=>s+itemLen(it),0))} 걸림)`);playItem(0)}
+  if(startRec('render',name)){toast(`${FR.why?FR.why+' ':''}목록 ${S.deck.length}개를 순서대로 재생하며 영상으로 만듭니다 (약 ${fmtDur(S.deck.reduce((s,it)=>s+itemLen(it),0))} 걸림)`);playItem(0)}
 });
 async function exportClip(e){
-  if(!needVid())return;if(REC.on){toast('녹화 중에는 내보낼 수 없습니다');return}
+  if(!needVid())return;if(REC.on||FR.on){toast('영상을 만드는 중에는 내보낼 수 없습니다');return}
+  const name=safeName(`${e.code}(${S.ord[e.id]||1})_${e.kw.period||''}_${fmtP(e.start).replace(/:/g,'-')}`),it={id:0,k:'clip',ev:e.id,code:e.code,cat:e.cat,a:e.start,b:e.end,fi:false,fo:false};
+  if(await fastMake([it],name,'clip')!=='fallback')return;
   stopQueue();endSlide();vid.pause();clearTemp();resetZoom();
   await seekWait(e.start);
-  if(!startRec('clip',safeName(`${e.code}(${S.ord[e.id]||1})_${e.kw.period||''}_${fmtP(e.start).replace(/:/g,'-')}`)))return;
-  REC.stopAt=e.end;playClip(e);toast(`${nm(e)} 내보내는 중 — 약 ${Math.round(itemLen({k:'clip',a:e.start,b:e.end}))}초 걸립니다 (슬로우·정지 그림 포함)`);
+  if(!startRec('clip',name))return;
+  REC.stopAt=e.end;playClip(e);toast(`${FR.why?FR.why+' ':''}${nm(e)} 내보내는 중 — 약 ${Math.round(itemLen(it))}초 걸립니다 (슬로우·정지 그림 포함)`);
 }
+
+const u8of=d=>d instanceof ArrayBuffer?new Uint8Array(d.slice(0)):new Uint8Array(d.buffer.slice(d.byteOffset,d.byteOffset+d.byteLength));
+const yieldUI=()=>new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=()=>{c.port1.close();r()};c.port2.postMessage(0)});
+/* 트랙의 압축 형식 정보(stsd) → WebCodecs 설정 */
+function trackCfg(u8,t){
+  const dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength),u32=p=>dv.getUint32(p),tg=p=>String.fromCharCode(u8[p],u8[p+1],u8[p+2],u8[p+3]);
+  const e=t.stsd.b+8,typ=tg(e+4),eb=e+8,ee=Math.min(t.stsd.e,e+u32(e));
+  const kids=(s,end)=>{const r=[];let q=s;while(q+8<=end){const sz=u32(q);if(sz<8||q+sz>end)break;r.push({t:tg(q+4),b:q+8,e:q+sz});q+=sz}return r};
+  if(t.typ==='vide'){
+    const w=dv.getUint16(eb+24),h=dv.getUint16(eb+26),K=kids(eb+78,ee),hx=n=>n.toString(16).padStart(2,'0');
+    if(typ==='avc1'||typ==='avc3'){const c=K.find(x=>x.t==='avcC');if(!c)return null;const d=u8.slice(c.b,c.e);return{codec:'avc1.'+hx(d[1])+hx(d[2])+hx(d[3]),description:d,codedWidth:w,codedHeight:h}}
+    if(typ==='hvc1'||typ==='hev1'){const c=K.find(x=>x.t==='hvcC');if(!c)return null;const d=u8.slice(c.b,c.e);
+      let cf=((d[2]<<24)|(d[3]<<16)|(d[4]<<8)|d[5])>>>0,rv=0;for(let i=0;i<32;i++){rv=rv*2+(cf&1);cf>>>=1}
+      const cs=Array.from(d.slice(6,12));while(cs.length&&!cs[cs.length-1])cs.pop();
+      return{codec:`${typ}.${['','A','B','C'][d[1]>>6]}${d[1]&31}.${rv.toString(16)}.${d[1]&32?'H':'L'}${d[12]}${cs.map(x=>'.'+x.toString(16)).join('')}`,description:d,codedWidth:w,codedHeight:h}}
+    return null;
+  }
+  if(typ!=='mp4a')return null;
+  const ver=dv.getUint16(eb+8),ch=dv.getUint16(eb+16),sr=u32(eb+24)>>>16,es=kids(eb+28+(ver===1?16:ver===2?36:0),ee).find(x=>x.t==='esds');if(!es)return null;
+  let p=es.b+4,asc=null,oti=0;const len=()=>{let n=0;for(let i=0;i<4;i++){const b=u8[p++];n=n*128+(b&127);if(!(b&128))break}return n};
+  while(p<es.e){const tag=u8[p++],l=len(),st=p;
+    if(tag===3){p+=2;const f=u8[p++];if(f&128)p+=2;if(f&64)p+=u8[p]+1;if(f&32)p+=2;continue}
+    if(tag===4){oti=u8[p];p+=13;continue}
+    if(tag===5){asc=u8.slice(p,p+l);break}
+    p=st+l}
+  if(oti===0x6b||oti===0x69)return{codec:'mp3',sampleRate:sr||44100,numberOfChannels:ch||2};
+  if(!asc||!asc.length)return null;
+  let aot=asc[0]>>3;if(aot===31&&asc.length>1)aot=32+((asc[0]&7)<<3|asc[1]>>5);
+  return{codec:'mp4a.40.'+aot,sampleRate:sr||48000,numberOfChannels:ch||2,description:asc};
+}
+function rotated(u8,t){const dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength),b=t.tkhd.b,o=b+(u8[b]?52:40);return!(dv.getInt32(o)>0&&dv.getInt32(o+4)===0&&dv.getInt32(o+12)===0&&dv.getInt32(o+16)>0)}
+/* 영상 프레임 공급: at(m) = 미디어 시각 m에 가장 가까운 프레임 (필요하면 키프레임으로 건너뜀) */
+function vSource(file,vt,cfg){
+  const SY=[];for(let i=0;i<vt.n;i++)if(!vt.sync||vt.sync[i])SY.push(i);
+  const ds=[];for(let i=0;i<Math.min(vt.n,240);i++)ds.push(vt.dur[i]/vt.ts);ds.sort((a,b)=>a-b);
+  const half=(ds[ds.length>>1]||1/30)/4;  /* 시각이 프레임 경계에 딱 걸릴 때 앞 프레임이 잡히도록 1/4 프레임만 여유 */
+  let dec=null,q=[],next=0,k0=-1,closed=false,err=null,wake=null,flushed=false,cache=null;
+  const ping=()=>{const w=wake;wake=null;if(w)w()};
+  const wait=()=>new Promise(r=>{wake=r;setTimeout(r,40)});
+  const keyAt=m=>{let lo=0,hi=SY.length-1,k=0;while(lo<=hi){const md=(lo+hi)>>1;if(vt.pts[SY[md]]<=m){k=md;lo=md+1}else hi=md-1}return SY[k]};
+  function reset(m){
+    if(dec)try{dec.close()}catch(e){}q.forEach(f=>f.close());q=[];flushed=false;closed=false;err=null;
+    dec=new VideoDecoder({output:f=>{let i=q.length;while(i>0&&q[i-1].timestamp>f.timestamp)i--;q.splice(i,0,f);ping()},error:e=>{err=e;ping()}});
+    dec.ondequeue=ping;dec.configure(cfg);next=k0=keyAt(m);
+  }
+  async function bytes(i){const o=vt.off[i],n=vt.size[i];if(!cache||o<cache.s||o+n>cache.e){const e=Math.min(file.size,Math.max(o+n,o+(8<<20)));cache={s:o,e,u8:new Uint8Array(await file.slice(o,e).arrayBuffer())}}return cache.u8.subarray(o-cache.s,o-cache.s+n)}
+  return{
+    async at(m){
+      m+=half;const mu=m*1e6+1;
+      if(!dec||(q.length&&q[0].timestamp>mu&&(closed||keyAt(m)!==k0))||keyAt(m)>next)reset(m);
+      for(;;){
+        if(err)throw err;
+        while(q.length>1&&q[1].timestamp<=mu){q.shift().close();closed=true}
+        if(q.length&&q[q.length-1].timestamp>mu)break;
+        if(next<vt.n){
+          if(dec.decodeQueueSize>=6){await wait();continue}
+          const i=next++,data=await bytes(i);
+          dec.decode(new EncodedVideoChunk({type:!vt.sync||vt.sync[i]?'key':'delta',timestamp:Math.round(vt.pts[i]*1e6),duration:Math.round(vt.dur[i]/vt.ts*1e6),data}));continue;
+        }
+        if(!flushed){flushed=true;await dec.flush();continue}
+        break;
+      }
+      return q[0]||null;
+    },
+    close(){if(dec)try{dec.close()}catch(e){}q.forEach(f=>f.close());q=[];dec=null}
+  };
+}
+/* 소리: 미디어 m0~m1 구간을 풀어서 PCM(채널별 Float32)으로 */
+async function aPCM(file,at,cfg,m0,m1){
+  let lo=0,hi=at.n-1,j0=0;while(lo<=hi){const md=(lo+hi)>>1;if(at.pts[md]<=m0){j0=md;lo=md+1}else hi=md-1}
+  j0=Math.max(0,j0-2);let j1=j0;while(j1<at.n&&at.pts[j1]<m1)j1++;j1=Math.min(at.n,j1+2);
+  const outs=[];let err=null;
+  const dec=new AudioDecoder({output:a=>outs.push(a),error:e=>{err=e}});dec.configure(cfg);
+  try{
+    for(let j=j0;j<j1;){
+      let k=j+1;while(k<j1&&at.off[k]===at.off[k-1]+at.size[k-1]&&at.off[k]+at.size[k]-at.off[j]<(4<<20))k++;
+      const buf=new Uint8Array(await file.slice(at.off[j],at.off[k-1]+at.size[k-1]).arrayBuffer());
+      for(let x=j;x<k;x++)dec.decode(new EncodedAudioChunk({type:'key',timestamp:Math.round(at.pts[x]*1e6),duration:Math.round(at.dur[x]/at.ts*1e6),data:buf.subarray(at.off[x]-at.off[j],at.off[x]-at.off[j]+at.size[x])}));
+      j=k;
+    }
+    await dec.flush();
+  }finally{try{dec.close()}catch(e){}}
+  if(err)throw err;
+  if(!outs.length)return null;
+  const sr=outs[0].sampleRate,nc=outs[0].numberOfChannels,n=Math.max(0,Math.round((m1-m0)*sr)),ch=Array.from({length:nc},()=>new Float32Array(n));
+  for(const a of outs){
+    const p0=Math.round((a.timestamp/1e6-m0)*sr),nf=a.numberOfFrames,an=Math.min(nc,a.numberOfChannels);
+    if(p0+nf>0&&p0<n){
+      const s=Math.max(0,-p0),e=Math.min(nf,n-p0),tmp=new Float32Array(nf);
+      for(let c=0;c<an;c++){
+        try{a.copyTo(tmp,{planeIndex:c,format:'f32-planar'})}
+        catch(x){if(a.format==='f32'||a.format==='s16'){const all=a.format==='f32'?new Float32Array(nf*a.numberOfChannels):new Int16Array(nf*a.numberOfChannels);a.copyTo(all,{planeIndex:0});const k=a.format==='f32'?1:1/32768;for(let i=0;i<nf;i++)tmp[i]=all[i*a.numberOfChannels+c]*k}else throw x}
+        ch[c].set(tmp.subarray(s,e),p0+s);
+      }
+    }
+    a.close();
+  }
+  return{sr,ch};
+}
+function resamp(x,r){if(Math.abs(r-1)<1e-9)return x;const n=Math.round(x.length*r),y=new Float32Array(n);for(let i=0;i<n;i++){const p=i/r,k=Math.floor(p),f=p-k,a=x[k]||0,b=k+1<x.length?x[k+1]:a;y[i]=a+(b-a)*f}return y}
+async function pickVEnc(W,H){
+  const bitrate=Math.round(clamp(W*H*FPS*.12,2e6,9e6));
+  for(const codec of['avc1.640028','avc1.4d0028','avc1.42e028','avc1.640033','avc1.4d0033','avc1.42e033']){
+    const c={codec,width:W,height:H,bitrate,framerate:FPS,avc:{format:'avc'}};
+    try{if((await VideoEncoder.isConfigSupported(c)).supported)return c}catch(e){}
+  }
+  return null;
+}
+async function pickAEnc(sr,nc){
+  if(!window.AudioEncoder)return null;const ch=Math.min(2,nc||2);
+  for(const c of[{codec:'mp4a.40.2',sampleRate:sr,numberOfChannels:ch,bitrate:128000},{codec:'mp4a.40.2',sampleRate:48000,numberOfChannels:ch,bitrate:128000},{codec:'opus',sampleRate:48000,numberOfChannels:ch,bitrate:128000}]){
+    if(c.codec!=='opus'&&![44100,48000].includes(c.sampleRate))continue;
+    try{if((await AudioEncoder.isConfigSupported(c)).supported)return c}catch(e){}
+  }
+  return null;
+}
+/* 한 장면 그리기 (영상/이미지/제목 + 그림 + 이름 + 자막 + 페이드) */
+function drawOut(cx,lx,lc,W,H,o){
+  cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.fillStyle='#000';cx.fillRect(0,0,W,H);
+  cx.save();if(o.z){cx.translate(o.z.x*W,o.z.y*H);cx.scale(o.z.s,o.z.s)}
+  if(o.slide)drawSlide(cx,W,H,o.slide);else if(o.fr)cx.drawImage(o.fr,0,0,W,H);
+  if(o.shp&&o.shp.length){paintLayer(lx,o.shp,W,H);cx.drawImage(lc,0,0,W,H)}
+  cx.restore();
+  if(o.name)drawName(cx,W,H,o.name);
+  if(o.cap)drawCap(cx,W,H,o.cap);
+  if(o.fade>0){cx.globalAlpha=o.fade;cx.fillStyle='#000';cx.fillRect(0,0,W,H);cx.globalAlpha=1}
+}
+/* 압축된 영상·소리 조각 → mp4 (moov 앞, 1초마다 영상·소리 번갈아 배치) */
+function muxMp4(o){
+  const enc=new TextEncoder();
+  const cat=a=>{const n=a.reduce((s,x)=>s+x.length,0),r=new Uint8Array(n);let i=0;for(const x of a){r.set(x,i);i+=x.length}return r};
+  const b32=n=>{const a=new Uint8Array(4);new DataView(a.buffer).setUint32(0,n>>>0);return a};
+  const b16=n=>{const a=new Uint8Array(2);new DataView(a.buffer).setUint16(0,n&65535);return a};
+  const a32=l=>{const a=new Uint8Array(l.length*4),d=new DataView(a.buffer);for(let i=0;i<l.length;i++)d.setUint32(i*4,l[i]>>>0);return a};
+  const box=(t,...p)=>{const b=cat(p);return cat([b32(b.length+8),enc.encode(t),b])};
+  const full=(t,v,f,...p)=>box(t,b32(v*16777216+f),...p);
+  const zero=n=>new Uint8Array(n);
+  const rle=a=>{const r=[];for(const x of a){const l=r[r.length-1];if(l&&l[1]===x)l[0]++;else r.push([1,x])}return r};
+  const fps=o.fps,V=o.V,A=o.A||[],nV=V.length,sr=A.length?o.aCfg.sampleRate:0,ch=A.length?o.aCfg.numberOfChannels:0;
+  const vpts=V.map(x=>Math.round(x.ts*fps/1e6)),srt=[...vpts].sort((a,b)=>a-b),cto=vpts.map((p,i)=>(p-srt[i])*1000),hasC=cto.some(x=>x);
+  const adur=A.map(x=>x.dur?Math.max(1,Math.round(x.dur*sr/1e6)):(o.aCfg.codec==='opus'?960:1024)),aTot=adur.reduce((s,x)=>s+x,0);
+  const chunks=[];
+  for(let s=0,vi=0,ai=0,aT=0;vi<nV||ai<A.length;s++){
+    const cv={t:'v',i0:vi};while(vi<nV&&vi<(s+1)*fps)vi++;cv.n=vi-cv.i0;if(cv.n)chunks.push(cv);
+    const ca={t:'a',i0:ai};while(ai<A.length&&aT<(s+1)*sr){aT+=adur[ai];ai++}ca.n=ai-ca.i0;if(ca.n)chunks.push(ca);
+  }
+  let rel=0;for(const c of chunks){c.rel=rel;const L=c.t==='v'?V:A;for(let i=c.i0;i<c.i0+c.n;i++)rel+=L[i].b.length}
+  const big=rel+(64<<20)>0xffffffff;
+  const vMs=Math.round(nV/fps*1000),aMs=sr?Math.round(aTot/sr*1000):0;
+  const MAT=a32([0x10000,0,0,0,0x10000,0,0,0,0x40000000]);
+  const stsc=L=>{const e=[];L.forEach((c,x)=>{const l=e[e.length-1];if(!l||l[1]!==c.n)e.push([x+1,c.n,1])});return full('stsc',0,0,b32(e.length),a32(e.flat()))};
+  const co=(L,base)=>{if(!big)return full('stco',0,0,b32(L.length),a32(L.map(c=>base+c.rel)));const a=new Uint8Array(L.length*8),d=new DataView(a.buffer);L.forEach((c,x)=>d.setBigUint64(x*8,BigInt(base+c.rel)));return full('co64',0,0,b32(L.length),a)};
+  const dinf=box('dinf',full('dref',0,0,b32(1),full('url ',0,1)));
+  const hdlr=(t,n)=>full('hdlr',0,0,b32(0),enc.encode(t),zero(12),enc.encode(n+'\0'));
+  const tkhd=(id,dur,vol,w,h)=>full('tkhd',0,3,b32(0),b32(0),b32(id),b32(0),b32(dur),zero(8),b16(0),b16(0),b16(vol),b16(0),MAT,b32(w*65536),b32(h*65536));
+  const mdhd=(ts,dur)=>full('mdhd',0,0,b32(0),b32(0),b32(ts),b32(dur),b16(0x55c4),b16(0));
+  let aEntry=null;
+  if(A.length){
+    const head=[zero(6),b16(1),zero(8),b16(ch),b16(16),b16(0),b16(0),b32(sr*65536)];
+    if(o.aCfg.codec==='opus'){
+      let pre=312,inSr=48000;const d=o.aDesc;if(d&&d.length>=19&&String.fromCharCode(...d.subarray(0,8))==='OpusHead'){const v=new DataView(d.buffer,d.byteOffset,d.byteLength);pre=v.getUint16(10,true);inSr=v.getUint32(12,true)}
+      aEntry=box('Opus',...head,box('dOps',Uint8Array.of(0,ch),b16(pre),b32(inSr),b16(0),Uint8Array.of(0)));
+    }else{
+      let asc=o.aDesc&&o.aDesc.length?o.aDesc:null;
+      if(!asc){const si=[96000,88200,64000,48000,44100,32000,24000,22050,16000,12000,11025,8000,7350].indexOf(sr),v=(2<<11)|((si<0?3:si)<<7)|(ch<<3);asc=Uint8Array.of(v>>8,v&255)}
+      const dsi=cat([Uint8Array.of(5,asc.length),asc]),dcd=cat([Uint8Array.of(4,13+dsi.length,0x40,0x15,0,0,0),b32(128000),b32(128000),dsi]);
+      aEntry=box('mp4a',...head,full('esds',0,0,Uint8Array.of(3,dcd.length+6,0,1,0),dcd,Uint8Array.of(6,1,2)));
+    }
+  }
+  function build(base){
+    const vC=chunks.filter(c=>c.t==='v'),aC=chunks.filter(c=>c.t==='a'),ss=[];V.forEach((x,i)=>{if(x.key)ss.push(i+1)});
+    const vE=box('avc1',zero(6),b16(1),zero(16),b16(o.W),b16(o.H),b32(0x480000),b32(0x480000),b32(0),b16(1),zero(32),b16(0x18),b16(0xffff),box('avcC',o.vDesc));
+    const vst=[full('stsd',0,0,b32(1),vE),full('stts',0,0,b32(1),b32(nV),b32(1000))];
+    if(hasC){const r=rle(cto);vst.push(full('ctts',cto.some(x=>x<0)?1:0,0,b32(r.length),a32(r.flat())))}
+    if(ss.length<nV)vst.push(full('stss',0,0,b32(ss.length),a32(ss)));
+    vst.push(stsc(vC),full('stsz',0,0,b32(0),b32(nV),a32(V.map(x=>x.b.length))),co(vC,base));
+    const traks=[box('trak',tkhd(1,vMs,0,o.W,o.H),box('mdia',mdhd(fps*1000,nV*1000),hdlr('vide','VideoHandler'),box('minf',full('vmhd',0,1,zero(8)),dinf,box('stbl',...vst))))];
+    if(A.length){const r=rle(adur);
+      traks.push(box('trak',tkhd(2,aMs,0x100,0,0),box('mdia',mdhd(sr,aTot),hdlr('soun','SoundHandler'),box('minf',full('smhd',0,0,zero(4)),dinf,box('stbl',full('stsd',0,0,b32(1),aEntry),full('stts',0,0,b32(r.length),a32(r.flat())),stsc(aC),full('stsz',0,0,b32(0),b32(A.length),a32(A.map(x=>x.b.length))),co(aC,base))))))}
+    return box('moov',full('mvhd',0,0,b32(0),b32(0),b32(1000),b32(Math.max(vMs,aMs)),b32(0x10000),b16(0x100),zero(10),MAT,zero(24),b32(traks.length+1)),...traks);
+  }
+  const ftyp=box('ftyp',enc.encode('isom'),b32(512),enc.encode('isomiso2avc1mp41')),hdr=big?16:8;
+  let mv=build(0);mv=build(ftyp.length+mv.length+hdr);
+  const mh=new Uint8Array(hdr),md=new DataView(mh.buffer);
+  if(big){md.setUint32(0,1);mh.set(enc.encode('mdat'),4);md.setBigUint64(8,BigInt(rel+16))}else{md.setUint32(0,rel+8);mh.set(enc.encode('mdat'),4)}
+  const parts=[ftyp,mv,mh];for(const c of chunks){const L=c.t==='v'?V:A;for(let i=c.i0;i<c.i0+c.n;i++)parts.push(L[i].b)}
+  return new Blob(parts,{type:'video/mp4'});
+}
+/* 목록 → 영상 파일. 'done' | 'cancel' | 'fallback'(재생하며 만들기로; FR.why = 이유) */
+async function fastMake(items,name,kind){
+  FR.why='';
+  if(FR.on||REC.on)return'cancel';
+  if(window.__noFast||!window.VideoEncoder||!window.VideoDecoder||!window.VideoFrame){FR.why='이 브라우저는 빠르게 만들기를 지원하지 않아';return'fallback'}
+  const auto=$('#autoSlow').checked,showNm=$('#showName').checked,SG=SEGS();
+  const plan=items.map(it=>planOne(it,auto,SG)).filter(p=>p.L>.02&&p.P.length);
+  if(!plan.length){toast('만들 내용이 없습니다');return'cancel'}
+  const needV=plan.some(p=>p.it.k==='clip'||p.it.k==='snap');
+  let idx=null,vt=null,at=null,vcfg=null,acfg=null;
+  if(needV){
+    if(!S.file||!/\.(mp4|m4v|mov)$/i.test(S.file.name)){FR.why='mp4·mov가 아닌 영상은 빠르게 만들 수 없어';return'fallback'}
+    try{idx=await mp4Index(S.file)}catch(e){FR.why='이 영상 구조는 빠르게 만들 수 없어';return'fallback'}
+    vt=idx.TR.find(t=>t.typ==='vide');at=idx.TR.find(t=>t.typ==='soun');
+    vcfg=vt&&trackCfg(idx.u8,vt);
+    if(!vcfg||rotated(idx.u8,vt)){FR.why='이 영상 형식은 빠르게 만들 수 없어';return'fallback'}
+    try{if(!(await VideoDecoder.isConfigSupported(vcfg)).supported)throw 0}catch(e){FR.why='이 영상 압축 형식은 빠르게 만들 수 없어';return'fallback'}
+    if(at&&window.AudioDecoder){acfg=trackCfg(idx.u8,at);if(acfg)try{if(!(await AudioDecoder.isConfigSupported(acfg)).supported)acfg=null}catch(e){acfg=null}}
+  }
+  const vw=vid.videoWidth||(vcfg&&vcfg.codedWidth)||1280,vh=vid.videoHeight||(vcfg&&vcfg.codedHeight)||720,k=Math.min(1,1920/vw,1920/vh);
+  const W=Math.max(16,Math.round(vw*k/2)*2),H=Math.max(16,Math.round(vh*k/2)*2);
+  const venc=await pickVEnc(W,H);if(!venc){FR.why='이 컴퓨터에서 H.264 압축을 쓸 수 없어';return'fallback'}
+  const wantA=!!(acfg&&plan.some(p=>p.P.some(x=>x.k==='play'&&x.rate===1)));
+  const aenc=wantA?await pickAEnc(acfg.sampleRate,acfg.numberOfChannels):null;
+  const notes=[];if(at&&!acfg)notes.push('원본 소리 형식을 읽지 못해 소리 없이 만들었습니다');else if(wantA&&!aenc)notes.push('이 브라우저는 소리 압축을 못 해 소리 없이 만들었습니다');
+  await Promise.all(plan.filter(p=>p.it.k==='img').map(p=>{const im=imgOf(p.it.src);return im.complete&&im.naturalWidth?0:im.decode?im.decode().catch(()=>{}):0}));
+  try{await document.fonts.ready}catch(e){}
+  const total=plan.reduce((s,p)=>s+Math.max(1,Math.round(p.L*FPS)),0),T0=performance.now();
+  Object.assign(FR,{on:true,cancel:false,kind,p:0});renderRecUI();
+  toast(kind==='render'?`빠르게 만드는 중 — ${plan.length}개 · 영상 ${fmtDur(total/FPS)} 분량 (버튼을 다시 누르면 취소)`:`클립 영상 만드는 중… (${fmtDur(total/FPS)} 분량)`);
+  const V=[],A=[];let vDesc=null,aDesc=null,err=null,src=null,ve=null,ae=null,aFail=false;
+  try{
+    ve=new VideoEncoder({output:(c,m)=>{if(!vDesc&&m&&m.decoderConfig&&m.decoderConfig.description)vDesc=u8of(m.decoderConfig.description);const b=new Uint8Array(c.byteLength);c.copyTo(b);V.push({b,key:c.type==='key',ts:c.timestamp})},error:e=>{err=e}});
+    ve.configure(venc);
+    if(aenc){ae=new AudioEncoder({output:(c,m)=>{if(!aDesc&&m&&m.decoderConfig&&m.decoderConfig.description)aDesc=u8of(m.decoderConfig.description);const b=new Uint8Array(c.byteLength);c.copyTo(b);A.push({b,ts:c.timestamp,dur:c.duration})},error:e=>{err=e}});ae.configure(aenc)}
+    if(needV)src=vSource(S.file,vt,vcfg);
+    const cv=document.createElement('canvas');cv.width=W;cv.height=H;const cx=cv.getContext('2d');
+    const lc=document.createElement('canvas');lc.width=W;lc.height=H;const lx=lc.getContext('2d');
+    const srO=aenc?aenc.sampleRate:0,nc=aenc?aenc.numberOfChannels:0,qWait=e=>new Promise(r=>{e.addEventListener('dequeue',r,{once:true});setTimeout(r,50)});
+    let f=0,aPos=0;
+    for(const pi of plan){
+      const it=pi.it,nF=Math.max(1,Math.round(pi.L*FPS)),f0=f,Lo=nF/FPS,ev=it.k==='clip'?findEv(it.ev):null;
+      const nmT=it.k==='clip'&&showNm?(ev?{name:nm(ev),sub:[kwText(ev.kw),plText(ev)].filter(Boolean).join(' · '),c:catOf(ev.cat).color}:{name:it.code,sub:'',c:catOf(it.cat).color}):null;
+      const fadeAt=tl=>{let op=0;if(it.fi&&tl<FD)op=1-tl/FD;if(it.fo&&Lo-tl<FD)op=Math.max(op,1-Math.max(0,Lo-tl)/FD);return clamp(op,0,1)};
+      for(let j=0;j<nF;j++,f++){
+        if(FR.cancel)throw new Error('cancel');if(err)throw err;
+        const tl=j/FPS;let pc=pi.P[pi.P.length-1];for(const p of pi.P)if(tl<p.T0+p.d){pc=p;break}
+        let fr=null,m=null,shp=null,z=null,slide=null;
+        if(pc.k==='play'){m=Math.min(pc.m1,pc.m0+(tl-pc.T0)*pc.rate);fr=await src.at(m)}
+        else if(pc.k==='hold'){m=pc.m;fr=await src.at(m);shp=pc.key.shapes;z=pc.key.z}
+        else if(pc.k==='snap'){fr=await src.at(it.t);shp=it.shapes;z=it.z}
+        else{slide=it;shp=it.shapes;z=it.z}
+        const cp=m!=null&&S.caps.find(c=>m>=c.a&&m<c.b);
+        drawOut(cx,lx,lc,W,H,{fr,slide,shp,z,name:nmT,cap:cp?cp.text:null,fade:fadeAt(tl)});
+        while(ve.encodeQueueSize>4)await qWait(ve);
+        const vf=new VideoFrame(cv,{timestamp:Math.round(f*1e6/FPS),duration:Math.round(1e6/FPS)});
+        ve.encode(vf,{keyFrame:f%(FPS*2)===0});vf.close();
+        if(f%8===0){FR.p=f/total;renderRecUI();if(kind==='clip'&&f%90===0&&f)toast(`클립 영상 만드는 중 ${Math.round(FR.p*100)}%`);await yieldUI()}
+      }
+      if(ae){
+        const aEnd=Math.round((f0+nF)/FPS*srO),n=aEnd-aPos,buf=Array.from({length:nc},()=>new Float32Array(n));
+        for(const p of pi.P){
+          if(p.k!=='play'||p.rate!==1)continue;
+          let r=null;try{r=await aPCM(S.file,at,acfg,p.m0,p.m1)}catch(e){aFail=true}
+          if(!r)continue;const o=Math.round(p.T0*srO);
+          for(let c=0;c<nc;c++){const x=resamp(r.ch[Math.min(c,r.ch.length-1)],srO/r.sr),L=Math.max(0,Math.min(x.length,n-o));if(L)buf[c].set(x.subarray(0,L),o)}
+        }
+        if(it.fi||it.fo)for(let s=0;s<n;s++){const g=1-fadeAt(s/srO);if(g<1)for(let c=0;c<nc;c++)buf[c][s]*=g}
+        for(let s=0;s<n;s+=4096){
+          const k2=Math.min(4096,n-s),d=new Float32Array(k2*nc);for(let c=0;c<nc;c++)d.set(buf[c].subarray(s,s+k2),c*k2);
+          while(ae.encodeQueueSize>8)await qWait(ae);
+          const ad=new AudioData({format:'f32-planar',sampleRate:srO,numberOfFrames:k2,numberOfChannels:nc,timestamp:Math.round((aPos+s)/srO*1e6),data:d});ae.encode(ad);ad.close();
+        }
+        aPos=aEnd;
+      }
+    }
+    await ve.flush();if(ae)await ae.flush();
+    if(err)throw err;if(!vDesc||!V.length)throw new Error('noenc');
+    if(aFail)notes.push('일부 구간의 소리를 읽지 못했습니다');
+    const blob=muxMp4({W,H,fps:FPS,V,vDesc,A:ae?A:[],aCfg:aenc,aDesc});
+    const ms=performance.now()-T0;
+    window.__lastFast={ms,frames:total,dur:total/FPS,W,H,size:blob.size,audio:ae&&A.length?aenc.codec:null,vcodec:venc.codec,notes};
+    showOut(blob,name+'.mp4',kind,` · ${fmtDur(total/FPS)} · ${Math.max(1,Math.round(ms/1000))}초 만에 만듦${notes.length?' · '+notes.join(' · '):''}`);
+    return'done';
+  }catch(e){
+    if(e&&e.message==='cancel'){toast('만들기를 취소했습니다');return'cancel'}
+    console.warn('fast render failed',e);FR.why='빠르게 만들지 못해서';return'fallback';
+  }finally{
+    if(src)src.close();for(const x of[ve,ae])if(x&&x.state!=='closed')try{x.close()}catch(e){}
+    FR.on=false;FR.cancel=false;FR.kind=null;renderRecUI();
+  }
+}
+
 
 /* ---------- 샘플 이벤트 ---------- */
 function sample(){
@@ -1916,6 +2264,7 @@ addEventListener('keydown',ev=>{
   if(ev.code==='KeyV'&&!ev.shiftKey){replay();return}
   if(ev.code==='KeyK'&&!ev.shiftKey){ev.preventDefault();keyframe();return}
   if(ev.code==='KeyJ'&&!ev.shiftKey){ev.preventDefault();caption();return}
+  if(isPresent()&&ev.code==='KeyP'&&!ev.shiftKey){ev.preventDefault();snapNow();return}
   if(isPresent()||S.trimEdit)return;
   const id=KEYMAP[(ev.shiftKey?'S+':'')+ev.code];
   if(id){ev.preventDefault();if(!ev.repeat)press(id)}
@@ -2235,7 +2584,8 @@ $('#tcut').addEventListener('pointerdown',e=>{
    다시 압축하지 않고(스트림 복사) 남은 구간의 표본만 골라 새 mp4로 묶는다 → 화질 그대로, 몇 초면 끝남.
    영상은 각 구간 시작 직전의 키프레임부터라 구간 시작이 조금(보통 1~2초 안) 앞당겨질 수 있다.
    원본 바이트는 file.slice로 그대로 이어 붙이므로 큰 파일도 메모리를 거의 쓰지 않는다 */
-async function cutMp4(file,segs){
+/* mp4·mov의 표본표(moov)만 읽어 트랙별 표본 위치·시각 정리 — 경기 영상 저장(그대로 복사)과 빠른 영상 만들기(디코드)가 같이 씀 */
+async function mp4Index(file){
   const F=file.size,rd=async(o,n)=>new DataView(await file.slice(o,Math.min(F,o+n)).arrayBuffer());
   const tg=(d,p)=>String.fromCharCode(d.getUint8(p),d.getUint8(p+1),d.getUint8(p+2),d.getUint8(p+3));
   let o=0,mo=null;
@@ -2277,6 +2627,10 @@ async function cutMp4(file,segs){
     const pts=new Float64Array(n);for(let i=0;i<n;i++)pts[i]=(dts[i]+cto[i]-mt0)/ts+delay;
     TR.push({typ,tkhd,mdhd,hdlr,nk,stsd,ts,n,size,dts,dur,cto,hasC:!!ctts,sync,off,chk,sdi,pts});
   }
+  return{TR,mvTs,mvhd,u8,F};
+}
+async function cutMp4(file,segs){
+  const{TR,mvTs,mvhd,u8,F}=await mp4Index(file);
   const vt=TR.find(t=>t.typ==='vide'),at=TR.find(t=>t.typ==='soun');if(!vt)throw new Error('novideo');
   const isSync=i=>!vt.sync||vt.sync[i]===1,SY=[];for(let i=0;i<vt.n;i++)if(isSync(i))SY.push(i);if(!SY.length)throw new Error('bad');
   /* 구간마다: 영상 = 구간 시작 직전 키프레임 ~ 구간 끝 (B프레임 순서가 끊기지 않는 지점), 소리 = 영상 길이에 맞춰 누적 오차 없이 */
