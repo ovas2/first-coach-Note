@@ -65,6 +65,8 @@ button{cursor:pointer}
 .slide.im{background:#000}
 .slide[hidden]{display:none}
 .slide img{width:100%;height:100%;object-fit:contain}
+.frame #xv{object-fit:contain;background:#000}
+.frame #xv[hidden]{display:none}
 .tc{text-align:center;padding:24px}
 .tc h2{margin:0;font-size:clamp(28px,4.4vw,64px);line-height:1.1;text-wrap:balance}
 .tc p{margin:12px 0 0;color:var(--mute);font-size:clamp(16px,1.8vw,26px)}
@@ -299,7 +301,7 @@ body.present .deck{display:flex}
 .mk b{color:var(--ink);font-weight:600}
 .mk input[type=text]{flex:1;min-width:110px;height:28px;padding:0 6px;border:1px solid var(--line);border-radius:5px;background:var(--bg)}
 .mk .sel{height:28px}
-.mk .hint{font-size:.9em;line-height:1.5}
+.mk .hint{display:block;font-size:.9em;line-height:1.5}
 .di{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:7px 8px;border-radius:6px;border:1px solid transparent;cursor:pointer}
 .di:hover{background:var(--p2)}
 .di.cur{background:var(--p3);border-color:var(--ink)}
@@ -419,7 +421,7 @@ body.present .app{grid-template-rows:minmax(0,1fr)}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#8fbbe0" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="#ff4136"/></svg>Coach Note <small>프로토타입 v1.0</small></div>
+  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#8fbbe0" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="#ff4136"/></svg>Coach Note <small>프로토타입 v1.1</small></div>
   <div class="game" id="game">영상을 열면 파일 정보가 여기에 표시됩니다</div>
   <div class="acts">
     <button class="btn pri" id="openBtn">영상 열기</button>
@@ -437,7 +439,7 @@ body.present .app{grid-template-rows:minmax(0,1fr)}
   <section class="view">
     <div class="viewer">
       <div class="stage" id="stage">
-        <div class="frame" id="frame"><video id="vid" preload="auto" playsinline></video><div class="slide" id="slide" hidden></div><canvas id="ink"></canvas><canvas id="ui"></canvas></div>
+        <div class="frame" id="frame"><video id="vid" preload="auto" playsinline></video><div class="slide" id="slide" hidden></div><video id="xv" preload="auto" playsinline hidden></video><canvas id="ink"></canvas><canvas id="ui"></canvas></div>
         <div class="capt" id="capt" hidden></div>
         <div class="fader" id="fader"></div>
         <div class="empty" id="empty">
@@ -520,8 +522,8 @@ body.present .app{grid-template-rows:minmax(0,1fr)}
     <div class="dacts">
       <button class="chip" id="dPrev" title="PageUp">◀ 이전</button><button class="chip" id="dNext" title="PageDown">다음 ▶</button>
       <span class="brk"></span>
-      <button class="chip" id="addSnap" title="영상을 멈추고 지금 화면을 장면 사진으로 넣기 — 그 위에 그리기 (P)">📷 장면 찍기</button><button class="chip" id="addImg" title="선택한 클립 뒤에 이미지 넣기">+ 이미지</button><button class="chip" id="addTitle" title="선택한 클립 뒤에 제목 카드 넣기">+ 제목 카드</button>
-      <input type="file" id="imgFile" accept="image/*" hidden>
+      <button class="chip" id="addSnap" title="영상을 멈추고 지금 화면을 장면 캡쳐로 넣기 — 그 위에 그리기 (P)">📷 장면 캡쳐</button><button class="chip" id="addImg" title="선택한 클립 뒤에 이미지 넣기">+ 이미지</button><button class="chip" id="addTitle" title="선택한 클립 뒤에 제목 카드 넣기">+ 제목 카드</button><button class="chip" id="addVid" title="갖고 있는 영상 파일(드릴 설명·다른 경기·NHL 장면 등)을 선택한 클립 뒤에 넣기 — 목록에 끌어다 놓아도 됩니다">+ 영상</button>
+      <input type="file" id="imgFile" accept="image/*" hidden><input type="file" id="vidFile" accept="video/*,.mkv,.mov,.m4v,.mp4,.webm" multiple hidden>
     </div>
     <ol class="dlist" id="dlist"></ol>
     <div class="dfoot">
@@ -581,8 +583,9 @@ body.present .app{grid-template-rows:minmax(0,1fr)}
     <tr><td>[✂ 경기 자르기]</td><td>경기 시작 전·끝난 뒤, 피리어드 사이 휴식 시간([+ 휴식 시간 추가])을 잘라냄. 재생바·시간은 남은 경기만 이어 붙인 기준(경기 시작 = 0:00)이 되고, 잘라낸 부분은 건너뛰며 재생됩니다 (원본 파일은 그대로)</td></tr>
     <tr><td>[⬇ 경기 영상 저장]</td><td>잘라낸 부분을 뺀 경기 영상을 mp4 파일로 저장 → 다른 코치·선수에게 보내기. 다시 압축하지 않아 화질 그대로이고 몇 초면 끝납니다 (mp4·mov 영상)</td></tr>
     <tr><td><kbd>PageDown</kbd> <kbd>PageUp</kbd></td><td>프레젠테이션 모드: 다음 / 이전 클립 (발표용 리모컨 버튼과 같음)</td></tr>
-    <tr><td><kbd>P</kbd> · [📷 장면 찍기]</td><td>프레젠테이션 모드: 영상을 멈추고 지금 화면을 <b>장면 사진</b>으로 목록에 넣음 → 그 위에 그리기 도구로 설명. 이미지·제목 카드 위에도 그릴 수 있고, 그림은 자동 저장되어 영상 만들기에 들어갑니다</td></tr>
-    <tr><td>[목록 전체를 영상으로 만들기]</td><td>재생하지 않고 영상 파일을 바로 만듭니다 (보통 영상 길이보다 몇 배 빠름). 슬로우·캡쳐·자막·클립 이름·페이드·이미지·제목 카드·장면 사진 모두 들어가고, 슬로우·정지 구간은 소리 없이 만듭니다</td></tr>
+    <tr><td><kbd>P</kbd> · [📷 장면 캡쳐]</td><td>프레젠테이션 모드: 영상을 멈추고 지금 화면을 <b>장면 캡쳐</b>로 목록에 넣음 → 그 위에 그리기 도구로 설명. 이미지·제목 카드 위에도 그릴 수 있고, 그림은 자동 저장되어 영상 만들기에 들어갑니다</td></tr>
+    <tr><td>[목록 전체를 영상으로 만들기]</td><td>재생하지 않고 영상 파일을 바로 만듭니다 (보통 영상 길이보다 몇 배 빠름). 슬로우·캡쳐·자막·클립 이름·페이드·이미지·제목 카드·내 영상·장면 캡쳐 모두 들어가고, 슬로우·정지 구간은 소리 없이 만듭니다</td></tr>
+    <tr><td>[+ 영상]</td><td>프레젠테이션 모드: 갖고 있는 영상 파일(드릴 설명·다른 경기·NHL 장면 등)을 목록에 넣기. 여러 개를 한 번에 고르거나 목록에 끌어다 놓아도 됩니다. 재생 중 <kbd>Space</kbd>·<kbd>←</kbd><kbd>→</kbd>·<kbd>↑</kbd><kbd>↓</kbd>·그리기·<kbd>P</kbd>(장면 캡쳐)가 되고, 목록에서 이름·시작·끝을 다듬습니다. 파일은 브라우저에 복사해 두어 다음에 열어도 남습니다 (안 남으면 [파일 다시 연결])</td></tr>
     <tr><td>이벤트 고치기 (목록)</td><td>행을 골라(방금 기록한 이벤트는 바로) <b>이름·위치·길이·상태 칸을 클릭</b>하거나 <kbd>Enter</kbd> → 글자로 고치기. <kbd>Tab</kbd> = 다음 칸, <kbd>Enter</kbd> = 저장, <kbd>Esc</kbd> = 취소. 위치는 12:03.4 · +2 · -1.5처럼, 길이는 초(8 · 6.5 · +1)로. 위치를 바꾸면 길이는 그대로 통째로 옮겨집니다</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>←</kbd> <kbd>→</kbd> · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>←</kbd> <kbd>→</kbd></td><td>고른 이벤트의 시작 · 끝을 0.5초씩 (화면이 그 순간으로 이동)</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>[</kbd> <kbd>]</kbd></td><td>고른 이벤트의 시작 · 끝을 지금 재생 위치로 (←→로 프레임을 맞춘 뒤)</td></tr>
@@ -1176,23 +1179,24 @@ $('#rate').innerHTML=RATES.map(r=>`<option value="${r}"${r===1?' selected':''}>$
 function setRate(r){S.prevRate=r;$('#rate').value=String(r);toast(`재생 속도 ${r}×`)}
 const SLOWR=[0.1,0.25,0.5,0.75];
 function bumpRate(d){
-  const g=S.has&&segAt(vid.currentTime,.05);
+  const g=S.has&&!S.xv&&segAt(vid.currentTime,.05);
   if(g){const i=SLOWR.indexOf(g.rate);g.rate=SLOWR[clamp((i<0?2:i)+d,0,SLOWR.length-1)];$('#slowRate').value=String(g.rate);save();renderSlow();renderBadges();if(isPresent())renderDeck();toast(`이 슬로우 구간 속도 ${g.rate}×`);return}
   setRate(RATES[clamp(RATES.indexOf(S.prevRate)+d,0,RATES.length-1)]);
 }
 function needVid(){if(!S.has){toast('영상을 먼저 열어주세요');return false}return true}
-function togglePlay(){if(S.slide){playItem(S.di+1);return}if(!needVid())return;vid.paused?vid.play().catch(()=>{}):vid.pause()}
+function togglePlay(){if(S.slide){playItem(S.di+1);return}if(S.xv){xvToggle();return}if(!needVid())return;vid.paused?vid.play().catch(()=>{}):vid.pause()}
 function seekTo(t){
+  if(S.xv)endXV();if(S.slide&&S.slide.it.vf)endSlide();
   if(S.trimEdit)t=clamp(t,0,D());
   else{t=clamp(t,TA(),TB());const h=HOLES().find(x=>t>=x.a-.015&&t<x.b);if(h)t=t<(vid.currentTime||0)?Math.max(TA(),h.a-1/30):h.b}
   vid.currentTime=t;S.tmpSlow=null;if(S.clipEnd!=null&&(t<S.clipA-1||t>=S.clipEnd))stopQueue()}
 const seekRel=dt=>seekTo(fromV(toV(vid.currentTime)+dt));
-function step(n){if(!needVid())return;vid.pause();seekRel(n/30)}
-function skip(s){if(!needVid())return;seekRel(s)}
+function step(n){if(S.xv){xv.pause();xvSeek(xv.currentTime+n/30);return}if(!needVid())return;vid.pause();seekRel(n/30)}
+function skip(s){if(S.xv){xvSeek(xv.currentTime+s);return}if(!needVid())return;seekRel(s)}
 function stopQueue(){S.clipEnd=null;S.queue=[];S.tmpSlow=null;S.clipItem=null;S.playing=null;S.now=null;markPlaying()}
 function setNow(e,fallback){S.now=e?{name:nm(e),sub:[kwText(e.kw),plText(e)].filter(Boolean).join(' · '),c:catOf(e.cat).color}:fallback||null;renderNow()}
 function renderNow(){const c=$('#cname'),on=!!S.now&&$('#showName').checked&&!S.slide;c.hidden=!on;if(on){c.style.setProperty('--c',S.now.c);c.querySelector('b').textContent=S.now.name;const sp=c.querySelector('span');sp.textContent=S.now.sub;sp.hidden=!S.now.sub}}
-function markPlaying(){document.querySelectorAll('#tw tr[data-id]').forEach(tr=>tr.classList.toggle('playing',+tr.dataset.id===S.playing));if(S.playing==null&&!S.clipItem)S.now=null;renderNow()}
+function markPlaying(){document.querySelectorAll('#tw tr[data-id]').forEach(tr=>tr.classList.toggle('playing',+tr.dataset.id===S.playing));if(S.playing==null&&!S.clipItem&&!S.xv)S.now=null;renderNow()}
 function playClip(e,rest){
   if(!S.has){toast('영상을 열면 이 장면이 재생됩니다');return}
   endSlide();S.tmpSlow=null;S.clipItem=null;S.queue=rest||[];S.playing=e.id;S.clipA=e.start;S.clipEnd=e.end;
@@ -1243,7 +1247,7 @@ function tick(){
       else if(t>=TB()-.03&&TB()<D()-.05&&!vid.paused){vid.pause();vid.currentTime=TB();S.clipEnd=null;S.queue=[];toast('경기 끝 지점입니다 — 뒤쪽은 잘라냈습니다')}
       else{const h=HOLES().find(x=>t>=x.a-.02&&t<x.b-.02);if(h&&(!vid.paused||t>=h.a+.02))vid.currentTime=h.b}
     }
-    const cp=!S.slide&&S.caps.find(x=>t>=x.a&&t<x.b);if((cp?cp.id:null)!==S.capId)renderCap();
+    const cp=!S.slide&&!S.xv&&S.caps.find(x=>t>=x.a&&t<x.b);if((cp?cp.id:null)!==S.capId)renderCap();
     if(S.clipEnd!=null&&t>=S.clipEnd){
       if(S.clipItem){S.clipEnd=null;vid.pause();deckEnded()}
       else if(S.queue.length){const n=S.queue.shift();playClip(n,S.queue)}
@@ -1262,9 +1266,15 @@ function tick(){
     $('#head').style.left=vp(t)+'%';
     $('#time').innerHTML=`${fmtP(t,1)} <span>/ ${fmt(VL())}</span>`;
   }
+  if(S.xv){const it=S.xv.it,xt=xv.currentTime;
+    if(!xv.paused&&xt>=it.b-.03)xvDone();
+    if(Math.abs(xv.playbackRate-S.prevRate)>1e-3)xv.playbackRate=S.prevRate;
+    $('#time').innerHTML=`🎬 ${fmtX(xt)} <span>/ ${fmtX(it.b)}</span>`;
+  }
   if(S.slide&&!S.slide.hold&&autoDeck()&&(now-S.slide.t0)/1000>=S.slide.it.dur)deckEnded();
   let op=0;
   if(S.slide){const it=S.slide.it,el=(now-S.slide.t0)/1000;if(it.fi&&el<FD)op=1-el/FD;if(autoDeck()&&!S.slide.hold&&it.fo&&it.dur-el<FD)op=Math.max(op,1-Math.max(0,it.dur-el)/FD)}
+  else if(S.xv){const it=S.xv.it,xt=xv.currentTime;if(it.fi&&xt-it.a<FD)op=1-clamp(xt-it.a,0,FD)/FD;if(it.fo&&it.b-xt<FD)op=Math.max(op,1-clamp(it.b-xt,0,FD)/FD)}
   else if(S.clipItem){const it=S.clipItem;if(it.fi&&t-it.a<FD)op=1-clamp(t-it.a,0,FD)/FD;if(it.fo&&it.b-t<FD)op=Math.max(op,1-clamp(it.b-t,0,FD)/FD)}
   if(op!==S.fade){S.fade=op;$('#fader').style.opacity=op}
   if(REC.on){
@@ -1277,12 +1287,14 @@ function tick(){
 /* 마우스 휠 = 앞뒤 이동 */
 let wAcc=0;
 function onWheel(ev){
-  if(!S.has||!$('#empty').hidden)return;ev.preventDefault();
+  if(!S.xv&&(!S.has||!$('#empty').hidden))return;ev.preventDefault();
   const dy=(ev.deltaY||ev.deltaX)*(ev.deltaMode===1?33:1);let n=0;
   if(ev.ctrlKey&&ev.currentTarget===tl&&!S.trimEdit){const r=tl.getBoundingClientRect();zoomTL(Math.exp(-clamp(dy,-300,300)*.0025),clamp((ev.clientX-r.left)/r.width,0,1));return}
   if(Math.abs(dy)>=90){n=Math.sign(dy);wAcc=0}else{wAcc+=dy;if(Math.abs(wAcc)>=40){n=Math.sign(wAcc);wAcc=0}}
   if(!n)return;
   const stepS=ev.ctrlKey?5:ev.shiftKey?1:1/30;
+  if(S.xv&&ev.currentTarget===stage){if(stepS<1)xv.pause();xvSeek(xv.currentTime+n*stepS);return}
+  if(!S.has)return;
   if(stepS<1)vid.pause();seekRel(n*stepS);
 }
 const tl=$('#tl');
@@ -1295,7 +1307,7 @@ function openFile(f){
   if(!/^video\//.test(f.type)&&!/\.(mkv|avi|ts|m2ts|mov|mp4|webm|m4v)$/i.test(f.name)){toast('영상 파일이 아닙니다');return}
   if(REC.on)stopRec();
   if(S.url)URL.revokeObjectURL(S.url);
-  stopQueue();endSlide();S.curKey=null;S.keyHold=null;shapes=[];sel=null;cur=null;render();
+  stopQueue();endSlide();endXV();S.curKey=null;S.keyHold=null;shapes=[];sel=null;cur=null;render();
   S.file=f;S.url=URL.createObjectURL(f);S.has=false;S.audioChecked=false;S.key='fcn:'+f.name+':'+f.size;
   $('#err').hidden=true;vid.src=S.url;vid.load();
 }
@@ -1307,7 +1319,7 @@ vid.addEventListener('loadedmetadata',()=>{
   S.events=[];S.open={};S.onIce={};S.filters.clear();S.sel=null;S.lastId=null;S.slows=[];S.pendIn=null;S.deck=[];S.di=-1;S.dsel=-1;S.qpId=null;S.keys=[];S.caps=[];S.capId=null;uid=1;sid=1;did=1;kid=1;cpid=1;
   const n=load();
   renderGame();if(isTrimmed())vid.currentTime=TA();
-  fit();renderPanel();renderAll();renderQP();renderDeck();
+  fit();renderPanel();renderAll();renderQP();renderDeck();xfRestore();
   toast((n?`이전에 태그한 ${n}개를 불러왔습니다`:'영상을 열었습니다 — 태깅을 시작하세요')+(isTrimmed()?` · 잘라낸 경기 ${fmt(GL())}`:' · 경기 전·후와 휴식 시간은 [✂ 경기 자르기]로 잘라낼 수 있습니다'));
 });
 vid.addEventListener('error',()=>{if(S.file)showErr(`'${S.file.name}' 파일은 이 브라우저에서 재생할 수 없는 형식입니다. 무료 프로그램 HandBrake로 mp4(H.264)로 변환하면 열립니다.`)});
@@ -1315,19 +1327,19 @@ vid.addEventListener('playing',()=>{
   if(S.audioChecked)return;S.audioChecked=true;
   setTimeout(()=>{if(!vid.paused&&!vid.muted&&'webkitAudioDecodedByteCount' in vid&&vid.webkitAudioDecodedByteCount===0)toast('소리가 나오지 않는 파일입니다 (소리 없음 또는 오디오 형식 미지원)')},2500);
 });
-vid.addEventListener('play',()=>{$('#playBtn').innerHTML=ic.pause;closeText(true);if(S.slide)endSlide();if(S.curKey)unloadKey();else if(shapes.length||cur){shapes=[];sel=null;cur=null;render()}});
-vid.addEventListener('seeked',()=>{S.lastT=vid.currentTime;if(S.slide){if(S.slide.it.k!=='snap'||Math.abs(vid.currentTime-S.slide.it.t)<.01)return;endSlide()}if(!vid.paused||!S.has)return;const k=keyNear(vid.currentTime);if(k){if(S.curKey!==k)loadKey(k)}else if(S.curKey)unloadKey()});
-vid.addEventListener('pause',()=>{$('#playBtn').innerHTML=ic.play});
+vid.addEventListener('play',()=>{$('#playBtn').innerHTML=ic.pause;closeText(true);if(S.xv)endXV();if(S.slide)endSlide();if(S.curKey)unloadKey();else if(shapes.length||cur){shapes=[];sel=null;cur=null;render()}});
+vid.addEventListener('seeked',()=>{S.lastT=vid.currentTime;if(S.slide){if(S.slide.it.k!=='snap'||S.slide.it.vf||Math.abs(vid.currentTime-S.slide.it.t)<.01)return;endSlide()}if(!vid.paused||!S.has)return;const k=keyNear(vid.currentTime);if(k){if(S.curKey!==k)loadKey(k)}else if(S.curKey)unloadKey()});
+vid.addEventListener('pause',()=>{if(!S.xv)$('#playBtn').innerHTML=ic.play});
 $('#file').addEventListener('change',e=>{openFile(e.target.files[0]);e.target.value=''});
 ['#openBtn','#openBtn2'].forEach(s=>$(s).addEventListener('click',()=>$('#file').click()));
 addEventListener('dragover',e=>e.preventDefault());
-addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)openFile(f)});
+addEventListener('drop',e=>{e.preventDefault();if(isPresent()){dropFiles(e);return}const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)openFile(f)});
 
 /* ---------- 화면 맞추기 / 확대 ---------- */
 let Z={s:1,tx:0,ty:0};
 function applyZ(){frame.style.transform=Z.s===1?'':`translate(${Z.tx}px,${Z.ty}px) scale(${Z.s})`;$('#zoomx').hidden=Z.s===1}
 function resetZoom(){Z={s:1,tx:0,ty:0};applyZ();const h=holder();if(h&&h.z){delete h.z;save()}}
-function holder(){return S.slide?S.slide.it:S.curKey}  /* 지금 그림이 저장되는 곳: 장면 사진·이미지·제목 카드 또는 캡쳐 */
+function holder(){return S.slide?S.slide.it:S.curKey}  /* 지금 그림이 저장되는 곳: 장면 캡쳐·이미지·제목 카드 또는 캡쳐 */
 function zFrom(h){if(h&&h.z){const FW=frame.offsetWidth,FH=frame.offsetHeight;Z={s:h.z.s,tx:h.z.x*FW,ty:h.z.y*FH}}else Z={s:1,tx:0,ty:0};applyZ()}
 function fit(){
   const sw=stage.clientWidth,sh=stage.clientHeight;if(!sw||!sh)return;
@@ -1609,7 +1621,7 @@ function caption(){
   const t=vid.currentTime,ex=S.caps.find(c=>t>=c.a&&t<c.b),fr=frame.getBoundingClientRect();
   openText({clientX:fr.left+fr.width/2-160,clientY:fr.bottom-fr.height*.14},null,{mode:'cap',t,c:ex,val:ex?ex.text:''});
 }
-function renderCap(){const el=$('#capt'),t=vid.currentTime,c=S.has&&!S.slide&&S.caps.find(x=>t>=x.a&&t<x.b);S.capId=c?c.id:null;el.hidden=!c;if(c)el.textContent=c.text}
+function renderCap(){const el=$('#capt'),t=vid.currentTime,c=S.has&&!S.slide&&!S.xv&&S.caps.find(x=>t>=x.a&&t<x.b);S.capId=c?c.id:null;el.hidden=!c;if(c)el.textContent=c.text}
 function renderMarks(){
   const d=VL();
   $('#marks').innerHTML=S.caps.map(c=>`<i class="cap" data-cid="${c.id}" style="left:${vp(c.a)}%;width:${Math.max(0,vp(c.b)-vp(c.a))}%" title="자막 ${fmtP(c.a,1)} · ${esc(c.text)} (클릭 = 이동 · 오른쪽 클릭 = 삭제)"></i>`).join('')
@@ -1635,10 +1647,85 @@ function present(on){
     if(!S.deck.length)loadDeck(false,true);
     renderDeck();
     if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
-    toast('프레젠테이션 모드 — 오른쪽 목록을 누르면 재생 · PageDown/PageUp = 다음/이전 · P = 장면 찍기 · 태깅 단축키는 꺼집니다');
-  }else{endSlide();S.clipItem=null;S.di=-1;S.fade=0;$('#fader').style.opacity=0;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+    toast('프레젠테이션 모드 — 오른쪽 목록을 누르면 재생 · PageDown/PageUp = 다음/이전 · P = 장면 캡쳐 · [+ 영상] = 갖고 있는 영상 넣기 · 태깅 단축키는 꺼집니다'+(S.deck.some(xMiss)?' · ⚠ 다시 연결할 영상 파일이 있습니다':''));
+  }else{endSlide();endXV();S.clipItem=null;S.di=-1;S.fade=0;$('#fader').style.opacity=0;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
 }
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&isPresent()&&!REC.on)present(false)});
+/* ---------- 내 영상 (경기 영상이 아닌 다른 영상 파일을 프레젠테이션에 넣기) ----------
+   파일은 브라우저 저장소(IndexedDB)에 복사해 두어 다음에 열어도 남음. 못 남기면(용량·권한) 목록에서 [파일 다시 연결] */
+const xv=$('#xv'),XF=new Map(),XCOL='#b48cf2',XMAX=2**30;
+const fkOf=f=>f.name+'|'+f.size;
+const itFk=it=>it&&(it.k==='vid'?it.fk:it.k==='snap'?it.vf||null:null);
+const xMiss=it=>{const k=itFk(it);return!!k&&!XF.has(k)};
+const needMain=it=>it.k==='clip'||(it.k==='snap'&&!it.vf);
+const fmtX=t=>fmt(t,1),secTxt=s=>s<60?Math.round(s)+'초':fmtDur(s);
+let IDBP=null;
+function idb(){return IDBP||(IDBP=new Promise(r=>{try{const q=indexedDB.open('fcn-media',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>r(q.result);q.onerror=q.onblocked=()=>r(null)}catch(e){r(null)}}))}
+async function idbDo(mode,fn){const db=await idb();if(!db)return null;return new Promise(r=>{try{const tx=db.transaction('f',mode),q=fn(tx.objectStore('f'));tx.oncomplete=()=>r(q&&q.result!==undefined?q.result:null);tx.onerror=tx.onabort=()=>r(null)}catch(e){r(null)}})}
+const idbPut=(k,f)=>idbDo('readwrite',s=>s.put(f,k)),idbGet=k=>idbDo('readonly',s=>s.get(k)),idbDel=k=>idbDo('readwrite',s=>s.delete(k)),idbKeys=()=>idbDo('readonly',s=>s.getAllKeys());
+function xfSet(f){const fk=fkOf(f);if(!XF.has(fk)){XF.set(fk,{file:f,url:URL.createObjectURL(f)});if(f.size<=XMAX)idbPut(fk,f)}return fk}
+/* 경기 영상을 열 때: 목록의 내 영상 파일을 저장소에서 다시 꺼냄 */
+async function xfRestore(){
+  const ks=[...new Set(S.deck.map(itFk).filter(k=>k&&!XF.has(k)))];let n=0;
+  for(const k of ks){const f=await idbGet(k);if(f&&f.size!=null&&!XF.has(k)){XF.set(k,{file:f,url:URL.createObjectURL(f)});n++}}
+  if(n)renderDeck();return n;
+}
+/* 어느 경기의 목록에도 없는 내 영상은 저장소에서 지움 */
+async function xfGC(){
+  const keys=await idbKeys();if(!keys||!keys.length)return;
+  const used=new Set(S.deck.map(itFk).filter(Boolean));
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith('fcn:')||k===S.key)continue;const v=localStorage.getItem(k)||'';if(v.indexOf('"vid"')<0&&v.indexOf('"vf"')<0)continue;try{(JSON.parse(v).deck||[]).forEach(it=>{const f=itFk(it);if(f)used.add(f)})}catch(e){}}}catch(e){return}
+  for(const k of keys)if(!used.has(k))await idbDel(k);
+}
+function probeVid(f){
+  return new Promise(res=>{
+    const v=document.createElement('video'),u=URL.createObjectURL(f);let done=false;
+    const fin=r=>{if(done)return;done=true;clearTimeout(to);v.removeAttribute('src');v.load();URL.revokeObjectURL(u);res(r)};
+    const ok=()=>fin(v.videoWidth&&isFinite(v.duration)&&v.duration>0?{len:v.duration,w:v.videoWidth,h:v.videoHeight}:null);
+    v.preload='metadata';v.muted=true;
+    v.onloadedmetadata=()=>{if(isFinite(v.duration))ok();else{v.ondurationchange=()=>{if(isFinite(v.duration))ok()};v.currentTime=1e7}};
+    v.onerror=()=>fin(null);const to=setTimeout(()=>fin(null),20000);v.src=u;
+  });
+}
+const isVidFile=f=>/^video\//.test(f.type)||/\.(mkv|avi|ts|m2ts|mov|mp4|webm|m4v)$/i.test(f.name);
+async function addVideos(files){
+  const L=[...files].filter(isVidFile);if(!L.length){toast('영상 파일이 아닙니다');return}
+  toast(L.length>1?`영상 ${L.length}개 읽는 중…`:`'${L[0].name}' 읽는 중…`);
+  let at=insertAt(),n=0;const bad=[];
+  for(const f of L){
+    const m=await probeVid(f);if(!m){bad.push(f.name);continue}
+    const fk=xfSet(f),len=+m.len.toFixed(3);
+    S.deck.splice(at,0,{id:did++,k:'vid',name:f.name.replace(/\.[^.]+$/,'').slice(0,60),fk,a:0,b:len,len,w:m.w,h:m.h,fi:false,fo:false});
+    if(S.di>=at)S.di++;S.dsel=at;at++;n++;
+  }
+  if(n){save();renderDeck();const li=document.querySelector(`#dlist .di[data-i="${S.dsel}"]`);if(li)li.scrollIntoView({block:'nearest'})}
+  toast((n?(n>1?`영상 ${n}개를 넣었습니다`:`영상을 ${S.dsel+1}번째에 넣었습니다`)+' — 누르면 재생 · 이름·시작·끝은 목록에서 다듬기':'')+(bad.length?`${n?' · ':''}'${bad.join("', '")}' — 이 브라우저에서 재생할 수 없는 영상입니다 (HandBrake로 mp4(H.264) 변환 후 넣어주세요)`:''));
+}
+let relinkI=-1;
+async function relink(i,f){
+  const it=S.deck[i],old=itFk(it);if(!old)return;
+  const m=await probeVid(f);if(!m){toast(`'${f.name}' — 이 브라우저에서 재생할 수 없는 영상입니다`);return}
+  const fk=xfSet(f);let n=0;
+  S.deck.forEach(x=>{if(x.k==='vid'&&x.fk===old){x.fk=fk;x.len=+m.len.toFixed(3);x.w=m.w;x.h=m.h;x.b=Math.min(x.b,x.len);x.a=Math.min(x.a,Math.max(0,x.b-.3));n++}else if(x.k==='snap'&&x.vf===old){x.vf=fk;n++}});
+  save();renderDeck();xfGC();toast(`'${f.name}' 파일을 연결했습니다${n>1?` (목록 ${n}곳)`:''}`);
+}
+/* 내 영상 화면(xv): 경기 영상(vid) 위에 겹쳐서 보여 줌 */
+function xvShow(fk,t){
+  const x=XF.get(fk);if(!x)return false;
+  if(xv.dataset.fk!==fk){xv.src=x.url;xv.dataset.fk=fk}
+  xv.hidden=false;if(Math.abs(xv.currentTime-t)>.01)xv.currentTime=t;return true;
+}
+function xvHide(){if(xv.hidden)return;xv.pause();xv.hidden=true}
+function endXV(){if(!S.xv)return;S.xv=null;xvHide();if(shapes.length||cur){shapes=[];sel=null;cur=null;render()}S.now=null;renderNow();renderCap()}
+function xvSeek(t){const X=S.xv;if(!X)return;xv.currentTime=clamp(t,X.it.a,Math.max(X.it.a,X.it.b-.02));X.done=false}
+function xvToggle(){const X=S.xv;if(!X)return;if(xv.paused){if(xv.currentTime>=X.it.b-.05||xv.currentTime<X.it.a-.05)xv.currentTime=X.it.a;X.done=false;xv.play().catch(()=>{})}else xv.pause()}
+function xvDone(){const X=S.xv;if(!X||X.done)return;X.done=true;xv.pause();deckEnded()}
+function xvPrep(it){return new Promise(r=>{if(!xvShow(it.fk,it.a))return r();xv.hidden=true;if(xv.readyState>=2&&!xv.seeking)return r();let t=0;const d=()=>{clearTimeout(t);xv.removeEventListener('seeked',d);xv.removeEventListener('loadeddata',d);r()};xv.addEventListener('seeked',d);xv.addEventListener('loadeddata',d);t=setTimeout(d,3000)})}
+xv.addEventListener('play',()=>{if(!S.xv)return;$('#playBtn').innerHTML=ic.pause;closeText(true);if(shapes.length||cur){shapes=[];sel=null;cur=null;render()}});
+xv.addEventListener('pause',()=>{if(S.xv)$('#playBtn').innerHTML=ic.play});
+xv.addEventListener('ended',xvDone);
+xv.addEventListener('error',()=>{if(!xv.hidden&&xv.getAttribute('src'))toast('이 영상 파일을 재생할 수 없습니다')});
+const xvNo=()=>{toast('내 영상에서는 쓸 수 없습니다 — 그리기 · P(장면 캡쳐) · ↑↓(재생 속도)는 됩니다');return true};
 const clipItem=e=>({id:did++,k:'clip',ev:e.id,code:e.code,cat:e.cat,a:e.start,b:e.end,fi:false,fo:false});
 function loadDeck(append,quiet){
   const L=filtered();
@@ -1646,17 +1733,19 @@ function loadDeck(append,quiet){
   if(!quiet)toast(L.length?`${L.length}개 클립을 프레젠테이션 목록에 ${append?'추가':'불러옴'} (총 ${S.deck.length}개)`:'담을 태그 클립이 없습니다');
 }
 function deckLabel(it){
+  if(it.k==='vid')return{b:'🎬 '+it.name,s:`내 영상 · ${secTxt(it.b-it.a)}${it.a>.05||it.b<it.len-.05?` (${fmtX(it.a)}~${fmtX(it.b)})`:''}${XF.has(it.fk)?'':' · ⚠ 파일 다시 연결 필요'}`,c:XCOL};
   if(it.k==='clip'){const e=findEv(it.ev),nk=S.keys.filter(k=>k.t>=it.a&&k.t<=it.b).length,nc=S.caps.filter(c=>c.b>it.a&&c.a<it.b).length,ns=S.slows.filter(s=>s.b>it.a&&s.a<it.b).length;return{b:e?nm(e):it.code,s:`${fmtP(it.a)} · ${Math.round(it.b-it.a)}초${e?[kwText(e.kw),plText(e)].filter(Boolean).map(x=>' · '+x).join(''):''}${ns?' · 슬로우 '+ns:''}${nk?' · 캡쳐 '+nk:''}${nc?' · 자막 '+nc:''}`,c:catOf(it.cat).color}}
   const n=(it.shapes||[]).length,ns=n?` · 그림 ${n}개`:'';
-  if(it.k==='snap')return{b:'📷 '+(it.name?it.name+' 장면':'장면 사진'),s:`장면 사진 ${fmtP(it.t,1)} · ${it.dur}초${ns||' · 그림 없음'}`,c:'#4cc9f0'};
+  if(it.k==='snap')return{b:'📷 '+(it.name?it.name+' 장면':'장면 캡쳐'),s:`장면 캡쳐 ${it.vf?'🎬 '+fmtX(it.t):fmtP(it.t,1)} · ${it.dur}초${ns||' · 그림 없음'}${xMiss(it)?' · ⚠ 파일 다시 연결 필요':''}`,c:'#4cc9f0'};
   if(it.k==='img')return{b:it.name||'이미지',s:`이미지 · ${it.dur}초${ns}`,c:'#ffffff'};
   return{b:it.text,s:`제목 카드 · ${it.dur}초${ns}`,c:'#ffd60a'};
 }
 /* ---------- 빠른 영상 만들기 ----------
-   재생하지 않고 영상 파일을 바로 풀어서(디코드) 슬로우·캡쳐·자막·이름·페이드·이미지·제목 카드·장면 사진을 얹은 뒤 다시 압축(인코드)해 mp4로 묶음.
+   재생하지 않고 영상 파일을 바로 풀어서(디코드) 슬로우·캡쳐·자막·이름·페이드·이미지·제목 카드·내 영상·장면 캡쳐를 얹은 뒤 다시 압축(인코드)해 mp4로 묶음.
    크롬·엣지의 WebCodecs 사용. 안 되는 형식(mkv·webm·조각난 mp4 등)이면 예전처럼 재생하며 만들기로 넘어감 */
 const FPS=30;
 function planOne(it,auto,SG){
+  if(it.k==='vid'){const d=Math.max(.05,it.b-it.a);return{it,L:d,P:[{k:'play',d,m0:it.a,m1:it.b,rate:1,T0:0}]}}
   if(it.k!=='clip')return{it,L:it.dur,P:[{k:it.k==='snap'?'snap':'slide',d:it.dur,T0:0}]};
   let R=SG.map(s=>({a:Math.max(s.a,it.a),b:Math.min(s.b,it.b)})).filter(r=>r.b-r.a>.01);if(!R.length)R=[{a:it.a,b:it.b}];
   const keys=S.keys.filter(k=>k.t>=it.a-1e-6&&k.t<=it.b+1e-6),used=new Set(),P=[];
@@ -1675,8 +1764,10 @@ function planOne(it,auto,SG){
 }
 const itemLen=it=>planOne(it,$('#autoSlow').checked,SEGS()).L;
 function trimHTML(it,i){
+  if(it.k==='vid'){const ok=XF.has(it.fk),cut=it.a>.05||it.b<it.len-.05;
+    return`<div class="trim">이름 <input type="text" data-vname="${i}" maxlength="60" value="${esc(it.name)}" aria-label="이름"></div><div class="trim">시작 ${fmtX(it.a)} <button class="tg2" data-va="${i}">현재 위치로</button> 끝 ${fmtX(it.b)} <button class="tg2" data-vb="${i}">현재 위치로</button>${cut?` <button class="tg2" data-vfull="${i}" title="잘라낸 앞뒤 되돌리기">처음~끝 전체</button>`:''}</div><div class="mk"><div class="hint">${ok?`재생 중 <b>Space</b> = 멈춤·계속 · <b>← →</b> = 한 프레임 · <b>↑↓</b> = 재생 속도 · <b>P</b> = 장면 캡쳐 (멈추고 그 위에 그리기) · 원본 길이 ${fmtX(it.len)}`:`⚠ 이 영상 파일이 연결되어 있지 않습니다 (브라우저 저장 공간에 넣지 못했거나 지워짐) <button class="tg2" data-vrel="${i}">파일 다시 연결</button>`}</div></div>`}
   if(it.k==='clip')return`<div class="trim">시작 ${fmtP(it.a,1)} <button class="tg2" data-ta="${i}">현재 위치로</button> 끝 ${fmtP(it.b,1)} <button class="tg2" data-tb="${i}">현재 위치로</button></div>${marksHTML(it)}`;
-  return`<div class="trim">보여줄 시간 <input type="number" data-dur="${i}" min="1" max="60" value="${it.dur}"> 초</div><div class="mk"><div class="hint">이 화면을 연 채로 왼쪽 도구로 그리면 바로 저장되고, 영상 만들 때도 들어갑니다${it.k==='snap'?` · 장면 위치 ${fmtP(it.t,1)}`:''}</div></div>`;
+  return`<div class="trim">보여줄 시간 <input type="number" data-dur="${i}" min="1" max="60" value="${it.dur}"> 초</div><div class="mk"><div class="hint">이 화면을 연 채로 왼쪽 도구로 그리면 바로 저장되고, 영상 만들 때도 들어갑니다${it.k==='snap'?` · 장면 위치 ${it.vf?'🎬 '+fmtX(it.t):fmtP(it.t,1)}`:''}${xMiss(it)?` <button class="tg2" data-vrel="${i}">파일 다시 연결</button>`:''}</div></div>`;
 }
 function marksHTML(it){
   const ks=S.keys.filter(k=>k.t>=it.a-.01&&k.t<=it.b+.01),cs=S.caps.filter(c=>c.b>it.a&&c.a<it.b),sl=S.slows.filter(s=>s.b>it.a&&s.a<it.b);
@@ -1688,40 +1779,46 @@ function marksHTML(it){
 }
 function renderDeck(){
   $('#deckInfo').textContent=S.deck.length?`${S.deck.length}개 · 총 ${fmtDur(S.deck.reduce((s,it)=>s+itemLen(it),0))}`:'비어 있음';
-  $('#dlist').innerHTML=S.deck.length?S.deck.map((it,i)=>{const L=deckLabel(it);return`<li class="di${i===S.di?' cur':''}" draggable="true" data-i="${i}"><span class="n">${i+1}</span><b><span class="dot" style="--c:${L.c}"></span>${esc(L.b)}</b><span class="ops"><button class="tg2${it.fi?' on':''}" data-fi="${i}" title="페이드 인 (검은 화면에서 밝아짐)">인</button><button class="tg2${it.fo?' on':''}" data-fo="${i}" title="페이드 아웃 (끝에서 검게 어두워짐)">아웃</button><button class="x" data-drm="${i}" title="목록에서 빼기 (태그는 그대로)" aria-label="빼기">×</button></span><small>${esc(L.s)}</small>${i===S.dsel?trimHTML(it,i):''}</li>`}).join(''):'<li class="nodata">태그한 클립이 없습니다.<br>프레젠테이션 모드를 끝내고 이벤트 목록이나 매트릭스에서 장면을 고른 뒤 [프레젠테이션에 담기]를 누르세요.</li>';
+  $('#dlist').innerHTML=S.deck.length?S.deck.map((it,i)=>{const L=deckLabel(it);return`<li class="di${i===S.di?' cur':''}" draggable="true" data-i="${i}"><span class="n">${i+1}</span><b><span class="dot" style="--c:${L.c}"></span>${esc(L.b)}</b><span class="ops"><button class="tg2${it.fi?' on':''}" data-fi="${i}" title="페이드 인 (검은 화면에서 밝아짐)">인</button><button class="tg2${it.fo?' on':''}" data-fo="${i}" title="페이드 아웃 (끝에서 검게 어두워짐)">아웃</button><button class="x" data-drm="${i}" title="목록에서 빼기 (태그는 그대로)" aria-label="빼기">×</button></span><small>${esc(L.s)}</small>${i===S.dsel?trimHTML(it,i):''}</li>`}).join(''):'<li class="nodata">태그한 클립이 없습니다.<br>프레젠테이션 모드를 끝내고 이벤트 목록이나 매트릭스에서 장면을 고른 뒤 [프레젠테이션에 담기]를 누르세요.<br>갖고 있는 영상 파일은 위 [+ 영상]으로 넣을 수 있습니다.</li>';
   renderRecUI();
 }
-function endSlide(){if(!S.slide)return;const z=S.slide.it.z;S.slide=null;$('#slide').hidden=true;shapes=[];sel=null;cur=null;if(z)zFrom(null);render();renderNow();renderCap()}
+function endSlide(){if(!S.slide)return;const z=S.slide.it.z,vf=S.slide.it.vf;S.slide=null;$('#slide').hidden=true;if(vf&&!S.xv)xvHide();shapes=[];sel=null;cur=null;if(z)zFrom(null);render();renderNow();renderCap()}
 function showSlide(it,hold){
   if(S.curKey)unloadKey();
+  S.xv=null;
   const el=$('#slide');
-  if(it.k==='snap'){el.hidden=true;el.innerHTML='';if(Math.abs(vid.currentTime-it.t)>.01)vid.currentTime=it.t}
-  else{el.className='slide'+(it.k==='img'?' im':'');el.innerHTML=it.k==='img'?`<img src="${esc(it.src)}" alt="">`:`<div class="tc"><h2>${esc(it.text)}</h2>${it.sub?`<p>${esc(it.sub)}</p>`:''}</div>`;el.hidden=false}
+  if(it.k==='snap'){el.hidden=true;el.innerHTML='';if(it.vf){xv.pause();xvShow(it.vf,it.t)}else{xvHide();if(Math.abs(vid.currentTime-it.t)>.01)vid.currentTime=it.t}}
+  else{xvHide();el.className='slide'+(it.k==='img'?' im':'');el.innerHTML=it.k==='img'?`<img src="${esc(it.src)}" alt="">`:`<div class="tc"><h2>${esc(it.text)}</h2>${it.sub?`<p>${esc(it.sub)}</p>`:''}</div>`;el.hidden=false}
   if(!Array.isArray(it.shapes))it.shapes=[];
   S.slide={it,t0:performance.now(),hold:!!hold};shapes=it.shapes;sel=null;cur=null;zFrom(it);render();renderNow();renderCap();
 }
-/* 📷 장면 찍기: 멈추고 지금 화면(영상 위치)을 목록에 넣음 — 이미지 데이터 대신 위치만 저장 */
+/* 📷 장면 캡쳐: 멈추고 지금 화면(영상 위치)을 목록에 넣음 — 이미지 데이터 대신 위치만 저장 (내 영상이면 그 파일의 위치) */
 function snapNow(){
-  if(!isPresent())return;if(!needVid())return;
-  if(S.slide){toast(S.slide.it.k==='snap'?'이미 장면 사진입니다 — 그대로 그리면 저장됩니다':'영상 화면에서 눌러주세요 — 이미지·제목 카드는 찍을 수 없습니다');return}
-  closeText(true);vid.pause();
-  const t=+vid.currentTime.toFixed(3),keep=JSON.parse(JSON.stringify(shapes.map(x=>{const{_bb,_lb,...r}=x;return r})));
-  const z=Z.s!==1?{s:Z.s,x:Z.tx/frame.offsetWidth,y:Z.ty/frame.offsetHeight}:null,e=S.clipItem?findEv(S.clipItem.ev):null;
-  const it={id:did++,k:'snap',t,dur:5,fi:false,fo:false,shapes:keep,name:e?nm(e):S.clipItem?S.clipItem.code:''};if(z)it.z=z;
-  const at=S.clipItem&&S.di>=0?S.di+1:insertAt();
+  if(!isPresent())return;
+  if(S.slide){toast(S.slide.it.k==='snap'?'이미 장면 캡쳐입니다 — 그대로 그리면 저장됩니다':'영상 화면에서 눌러주세요 — 이미지·제목 카드는 캡쳐할 수 없습니다');return}
+  const X=S.xv&&S.xv.it;if(!X&&!needVid())return;
+  closeText(true);const V=X?xv:vid;V.pause();
+  const t=+V.currentTime.toFixed(3),keep=JSON.parse(JSON.stringify(shapes.map(x=>{const{_bb,_lb,...r}=x;return r})));
+  const z=Z.s!==1?{s:Z.s,x:Z.tx/frame.offsetWidth,y:Z.ty/frame.offsetHeight}:null,e=!X&&S.clipItem?findEv(S.clipItem.ev):null;
+  const it={id:did++,k:'snap',t,dur:5,fi:false,fo:false,shapes:keep,name:X?X.name:e?nm(e):S.clipItem?S.clipItem.code:''};if(X)it.vf=X.fk;if(z)it.z=z;
+  const at=(S.clipItem||X)&&S.di>=0?S.di+1:insertAt();
   S.deck.splice(at,0,it);stopQueue();S.di=at;S.dsel=at;showSlide(it,true);save();renderDeck();
   const li=document.querySelector(`#dlist .di[data-i="${at}"]`);if(li)li.scrollIntoView({block:'nearest'});
-  toast(`장면 사진을 ${at+1}번째에 넣었습니다 — 왼쪽 도구로 그리면 바로 저장되고 영상에도 들어갑니다 · Space = 다음`);
+  toast(`장면 캡쳐를 ${at+1}번째에 넣었습니다 — 왼쪽 도구로 그리면 바로 저장되고 영상에도 들어갑니다 · Space = 다음`);
 }
 function playItem(i){
   if(!S.deck.length){toast('프레젠테이션 목록이 비어 있습니다');return}
   if(i>=S.deck.length){toast('마지막 클립입니다');return}
   i=Math.max(0,i);const it=S.deck[i];
-  if((it.k==='clip'||it.k==='snap')&&!needVid())return;
-  closeText(true);endSlide();S.di=i;S.dsel=i;S.queue=[];S.tmpSlow=null;
+  if(needMain(it)&&!needVid())return;
+  if(xMiss(it)){S.dsel=i;renderDeck();toast(`'${it.name}' 영상 파일이 연결되어 있지 않습니다 — 목록의 [파일 다시 연결]을 누르세요`);return}
+  closeText(true);endSlide();endXV();S.di=i;S.dsel=i;S.queue=[];S.tmpSlow=null;
   if(it.k==='clip'){
     const e=findEv(it.ev);S.clipItem=it;S.playing=it.ev;S.clipA=it.a;S.clipEnd=it.b;
     vid.currentTime=it.a;vid.play().catch(()=>{});setNow(e,{name:it.code,sub:'',c:catOf(it.cat).color});
+  }else if(it.k==='vid'){
+    vid.pause();S.clipItem=null;S.clipEnd=null;S.playing=null;S.xv={it,done:false};xvShow(it.fk,it.a);xv.playbackRate=S.prevRate;xv.play().catch(()=>{});
+    S.now={name:it.name,sub:'',c:XCOL};renderCap();
   }else{vid.pause();S.clipItem=null;S.clipEnd=null;S.playing=null;showSlide(it)}
   markPlaying();renderDeck();
   const li=document.querySelector(`#dlist .di[data-i="${i}"]`);if(li)li.scrollIntoView({block:'nearest'});
@@ -1740,7 +1837,14 @@ $('#dlist').addEventListener('click',e=>{
   if(b){
     if(b.dataset.fi!=null)it.fi=!it.fi;
     else if(b.dataset.fo!=null)it.fo=!it.fo;
-    else if(b.dataset.drm!=null){if(S.clipItem===it){S.clipItem=null;S.clipEnd=null}if(S.slide&&S.slide.it===it)endSlide();const cu=S.deck[S.di],sl=S.deck[S.dsel];S.deck.splice(i,1);S.di=S.deck.indexOf(cu);S.dsel=S.deck.indexOf(sl)}
+    else if(b.dataset.drm!=null){if(S.clipItem===it){S.clipItem=null;S.clipEnd=null}if(S.slide&&S.slide.it===it)endSlide();if(S.xv&&S.xv.it===it)endXV();const cu=S.deck[S.di],sl=S.deck[S.dsel];S.deck.splice(i,1);S.di=S.deck.indexOf(cu);S.dsel=S.deck.indexOf(sl);if(itFk(it))xfGC()}
+    else if(b.dataset.va!=null||b.dataset.vb!=null){
+      if(!(S.xv&&S.xv.it===it)){toast('이 영상을 재생한 뒤 원하는 위치에서 누르세요');return}
+      const t=+xv.currentTime.toFixed(2);
+      if(b.dataset.va!=null){if(t<it.b-.3)it.a=t;else{toast('시작은 끝보다 앞이어야 합니다');return}}else{if(t>it.a+.3)it.b=t;else{toast('끝은 시작보다 뒤여야 합니다');return}}
+    }
+    else if(b.dataset.vfull!=null){it.a=0;it.b=it.len}
+    else if(b.dataset.vrel!=null){relinkI=i;$('#vidFile').multiple=false;$('#vidFile').click();return}
     else if(b.dataset.ta!=null){const t=vid.currentTime;if(t<it.b-.3){it.a=+t.toFixed(2);if(S.clipItem===it)S.clipA=it.a}else toast('시작은 끝보다 앞이어야 합니다')}
     else if(b.dataset.tb!=null){const t=vid.currentTime;if(t>it.a+.3){it.b=+t.toFixed(2);if(S.clipItem===it)S.clipEnd=it.b}else toast('끝은 시작보다 뒤여야 합니다')}
     else if(b.dataset.sdel!=null){S.slows=S.slows.filter(s=>s.id!==+b.dataset.sdel);renderSlow()}
@@ -1755,6 +1859,7 @@ $('#dlist').addEventListener('click',e=>{
 $('#dlist').addEventListener('change',e=>{
   const g=e.target,ds=g.dataset,num=(v,a,b,d)=>clamp(+v||d,a,b);
   if(ds.dur!=null)S.deck[+ds.dur].dur=num(g.value,1,60,3);
+  else if(ds.vname!=null){const it=S.deck[+ds.vname];if(it&&g.value.trim())it.name=g.value.trim().slice(0,60);if(S.xv&&S.xv.it===it){S.now={name:it.name,sub:'',c:XCOL};renderNow()}}
   else if(ds.srate!=null){const s=S.slows.find(x=>x.id===+ds.srate);if(s)s.rate=+g.value;renderSlow()}
   else if(ds.kdur!=null){const k=S.keys.find(x=>x.id===+ds.kdur);if(k)k.dur=num(g.value,1,30,3)}
   else if(ds.ctext!=null){const c=S.caps.find(x=>x.id===+ds.ctext);if(c&&g.value.trim())c.text=g.value.trim();renderCap()}
@@ -1767,7 +1872,7 @@ $('#dlist').addEventListener('dragstart',e=>{const li=e.target.closest('.di');if
 $('#dlist').addEventListener('dragover',e=>{e.preventDefault();document.querySelectorAll('.di.over').forEach(x=>x.classList.remove('over'));const li=e.target.closest('.di');if(li)li.classList.add('over')});
 $('#dlist').addEventListener('drop',e=>{
   e.preventDefault();e.stopPropagation();document.querySelectorAll('.di.over').forEach(x=>x.classList.remove('over'));
-  const f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f&&/^image\//.test(f.type)){addImage(f);return}
+  if(dropFiles(e))return;
   const li=e.target.closest('.di');if(dragI==null)return;const to=li?+li.dataset.i:S.deck.length-1;if(to!==dragI)moveItem(dragI,to);dragI=null;
 });
 $('#dlist').addEventListener('dragend',()=>{dragI=null;document.querySelectorAll('.di.drag,.di.over').forEach(x=>x.classList.remove('drag','over'))});
@@ -1780,13 +1885,17 @@ function addImage(f){
 }
 $('#addSnap').addEventListener('click',snapNow);
 $('#addImg').addEventListener('click',()=>$('#imgFile').click());
+$('#addVid').addEventListener('click',()=>{relinkI=-1;$('#vidFile').multiple=true;$('#vidFile').click()});
+$('#vidFile').addEventListener('change',e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;if(relinkI>=0){const i=relinkI;relinkI=-1;relink(i,fs[0])}else addVideos(fs)});
+/* 목록(또는 프레젠테이션 화면)에 끌어다 놓은 파일: 이미지 → 이미지, 영상 → 내 영상 */
+function dropFiles(e){const fs=[...((e.dataTransfer&&e.dataTransfer.files)||[])];if(!fs.length)return false;fs.filter(f=>/^image\//.test(f.type)).forEach(addImage);const vs=fs.filter(isVidFile);if(vs.length)addVideos(vs);return true}
 $('#imgFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)addImage(f);e.target.value=''});
 $('#addTitle').addEventListener('click',()=>{$('#tmText').value='';$('#tmSub').value='';$('#tmDur').value=3;$('#tm').hidden=false;$('#tmText').focus()});
 $('#tmOk').addEventListener('click',()=>{const t=$('#tmText').value.trim();if(!t){$('#tmText').focus();return}const at=insertAt();S.deck.splice(at,0,{id:did++,k:'title',text:t,sub:$('#tmSub').value.trim(),dur:clamp(+$('#tmDur').value||3,1,60),fi:true,fo:true});if(S.di>=at)S.di++;S.dsel=at;$('#tm').hidden=true;save();renderDeck();toast(`제목 카드를 ${at+1}번째에 넣었습니다`)});
 $('#tmText').addEventListener('keydown',e=>{if(e.key==='Enter')$('#tmOk').click()});
 let deckArmed=0;
-$('#deckLoad').addEventListener('click',async()=>{if(S.deck.length&&!await ask({t:'클립 목록을 다시 만들까요?',p:'지금 프레젠테이션 클립 목록이 이벤트 목록(지금 필터 결과)으로 바뀝니다.\n직접 넣은 제목 카드·이미지·장면 사진과 바꾼 순서는 사라집니다.',ok:'다시 만들기'}))return;loadDeck(false)});
-$('#deckClear').addEventListener('click',async()=>{if(!S.deck.length)return;if(!await ask({t:'클립 목록을 비울까요?',p:`프레젠테이션 클립 ${S.deck.length}개가 목록에서 빠집니다.\n태그(이벤트 목록)는 그대로 남습니다.`,ok:'비우기',danger:1}))return;endSlide();S.clipItem=null;S.deck=[];S.di=-1;S.dsel=-1;save();renderDeck();toast('클립 목록을 비웠습니다')});
+$('#deckLoad').addEventListener('click',async()=>{if(S.deck.length&&!await ask({t:'클립 목록을 다시 만들까요?',p:'지금 프레젠테이션 클립 목록이 이벤트 목록(지금 필터 결과)으로 바뀝니다.\n직접 넣은 제목 카드·이미지·영상·장면 캡쳐와 바꾼 순서는 사라집니다.',ok:'다시 만들기'}))return;loadDeck(false);xfGC()});
+$('#deckClear').addEventListener('click',async()=>{if(!S.deck.length)return;if(!await ask({t:'클립 목록을 비울까요?',p:`프레젠테이션 클립 ${S.deck.length}개가 목록에서 빠집니다.\n태그(이벤트 목록)는 그대로 남습니다.`,ok:'비우기',danger:1}))return;endSlide();endXV();S.clipItem=null;S.deck=[];xfGC();S.di=-1;S.dsel=-1;save();renderDeck();toast('클립 목록을 비웠습니다')});
 $('#dPrev').addEventListener('click',()=>playItem(S.di-1));
 $('#dNext').addEventListener('click',()=>playItem(S.di+1));
 $('#deckPlay').addEventListener('click',()=>playItem(0));
@@ -1819,7 +1928,9 @@ function compose(){
   const{cv,cx}=REC,W=cv.width,H=cv.height,sl=S.slide&&S.slide.it.k!=='snap'?S.slide.it:null;
   cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.fillStyle='#000';cx.fillRect(0,0,W,H);
   const k=W/(frame.offsetWidth||W);cx.save();cx.translate(Z.tx*k,Z.ty*k);cx.scale(Z.s,Z.s);
-  if(sl)drawSlide(cx,W,H,sl);else if(vid.readyState>=2)cx.drawImage(vid,0,0,W,H);
+  if(sl)drawSlide(cx,W,H,sl);
+  else if(!xv.hidden){if(xv.readyState>=2&&xv.videoWidth){const q=Math.min(W/xv.videoWidth,H/xv.videoHeight),w=xv.videoWidth*q,h=xv.videoHeight*q;cx.drawImage(xv,(W-w)/2,(H-h)/2,w,h)}}
+  else if(vid.readyState>=2)cx.drawImage(vid,0,0,W,H);
   if(ink.width)cx.drawImage(ink,0,0,W,H);cx.restore();
   if(!S.slide){if(S.now&&$('#showName').checked)drawName(cx,W,H,S.now);const cp=S.capId!=null&&S.caps.find(x=>x.id===S.capId);if(cp)drawCap(cx,W,H,cp.text)}
   if(S.fade>0){cx.globalAlpha=S.fade;cx.fillStyle='#000';cx.fillRect(0,0,W,H);cx.globalAlpha=1}
@@ -1829,11 +1940,17 @@ function startRec(kind,name){
   if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){toast('이 브라우저는 녹화를 지원하지 않습니다 (크롬·엣지 최신 버전 필요)');return false}
   const vw=vid.videoWidth||1280,vh=vid.videoHeight||720,k=Math.min(1,1920/vw),cv=document.createElement('canvas');
   cv.width=Math.round(vw*k/2)*2;cv.height=Math.round(vh*k/2)*2;
-  const st=cv.captureStream(30);
-  try{const as=vid.captureStream?vid.captureStream():null;if(as)as.getAudioTracks().forEach(t=>st.addTrack(t))}catch(e){}
+  const st=cv.captureStream(30);let ac=null;
+  /* 목록에 내 영상이 있으면 경기 영상 소리 + 내 영상 소리를 섞어서 녹음 (내 영상은 파일이 바뀔 때마다 소리 트랙이 새로 생김) */
+  if(S.deck.some(itFk)&&window.AudioContext&&vid.captureStream){
+    try{ac=new AudioContext();const dst=ac.createMediaStreamDestination(),hook=ms=>{const add=t=>{if(t.kind!=='audio')return;try{ac.createMediaStreamSource(new MediaStream([t])).connect(dst)}catch(e){}};ms.getAudioTracks().forEach(add);ms.addEventListener('addtrack',e=>add(e.track))};
+      hook(vid.captureStream());hook(xv.captureStream());ac.resume().catch(()=>{});dst.stream.getAudioTracks().forEach(t=>st.addTrack(t))}
+    catch(e){if(ac)ac.close().catch(()=>{});ac=null}
+  }
+  if(!ac)try{const as=vid.captureStream?vid.captureStream():null;if(as)as.getAudioTracks().forEach(t=>st.addTrack(t))}catch(e){}
   const mime=pickMime();let mr;
-  try{mr=new MediaRecorder(st,mime?{mimeType:mime,videoBitsPerSecond:8e6}:{})}catch(e){st.getTracks().forEach(t=>t.stop());toast('녹화를 시작할 수 없습니다');return false}
-  Object.assign(REC,{on:true,kind,name,cv,cx:cv.getContext('2d'),st,mr,chunks:[],t0:performance.now(),mime:mr.mimeType||mime,stopAt:null});
+  try{mr=new MediaRecorder(st,mime?{mimeType:mime,videoBitsPerSecond:8e6}:{})}catch(e){st.getTracks().forEach(t=>t.stop());if(ac)ac.close().catch(()=>{});toast('녹화를 시작할 수 없습니다');return false}
+  Object.assign(REC,{on:true,kind,name,cv,cx:cv.getContext('2d'),st,mr,ac,chunks:[],t0:performance.now(),mime:mr.mimeType||mime,stopAt:null});
   mr.ondataavailable=e=>{if(e.data&&e.data.size)REC.chunks.push(e.data)};
   mr.onstop=finishRec;compose();mr.start(500);renderBadges();renderRecUI();return true;
 }
@@ -1931,6 +2048,7 @@ function remuxMp4(buf){
 async function finishRec(){
   const type=(REC.mime||'video/webm').split(';')[0],ext=type.includes('mp4')?'mp4':'webm',name=REC.name;let blob=new Blob(REC.chunks,{type});
   try{REC.st.getTracks().forEach(t=>t.stop())}catch(e){}
+  if(REC.ac){REC.ac.close().catch(()=>{});REC.ac=null}
   const kind=REC.kind;REC.kind=null;REC.chunks=[];renderRecUI();renderBadges();
   if(!blob.size){toast('녹화된 내용이 없습니다');return}
   if(ext==='mp4'){try{const fx=remuxMp4(await blob.arrayBuffer());if(fx&&fx.size)blob=fx}catch(e){}}
@@ -1969,12 +2087,13 @@ $('#renderBtn').addEventListener('click',async()=>{
   if(REC.on&&REC.kind==='render'){REC.kind='live';stopRec();vid.pause();toast('만들기를 멈췄습니다 — 여기까지 만든 영상입니다');return}
   if(REC.on)return;
   if(!S.deck.length){toast('프레젠테이션 목록이 비어 있습니다');return}
-  if(S.deck.some(it=>it.k==='clip'||it.k==='snap')&&!needVid())return;
-  stopQueue();endSlide();vid.pause();clearTemp();resetZoom();
+  if(S.deck.some(needMain)&&!needVid())return;
+  const ms=S.deck.findIndex(xMiss);if(ms>=0){S.dsel=ms;renderDeck();toast(`'${S.deck[ms].name}' 영상 파일을 먼저 다시 연결해 주세요 — 목록 ${ms+1}번`);return}
+  stopQueue();endSlide();endXV();vid.pause();clearTemp();resetZoom();
   const name='Presentation_'+stamp();
   if(await fastMake(S.deck.slice(),name,'render')!=='fallback')return;
-  if(!needVid())return;
-  const f=S.deck[0];if(f.k==='clip')await seekWait(f.a);
+  if(S.deck.some(needMain)&&!needVid())return;
+  const f=S.deck[0];if(f.k==='clip')await seekWait(f.a);else if(f.k==='vid')await xvPrep(f);
   if(startRec('render',name)){toast(`${FR.why?FR.why+' ':''}목록 ${S.deck.length}개를 순서대로 재생하며 영상으로 만듭니다 (약 ${fmtDur(S.deck.reduce((s,it)=>s+itemLen(it),0))} 걸림)`);playItem(0)}
 });
 async function exportClip(e){
@@ -2016,7 +2135,9 @@ function trackCfg(u8,t){
   let aot=asc[0]>>3;if(aot===31&&asc.length>1)aot=32+((asc[0]&7)<<3|asc[1]>>5);
   return{codec:'mp4a.40.'+aot,sampleRate:sr||48000,numberOfChannels:ch||2,description:asc};
 }
-function rotated(u8,t){const dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength),b=t.tkhd.b,o=b+(u8[b]?52:40);return!(dv.getInt32(o)>0&&dv.getInt32(o+4)===0&&dv.getInt32(o+12)===0&&dv.getInt32(o+16)>0)}
+/* 화면 회전 정보(tkhd 행렬) → 0·90·180·270도 (시계 방향, 휴대폰 세로 영상 등). 뒤집기·기울이기 같은 다른 변형이면 null */
+function rotOf(u8,t){const dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength),b=t.tkhd.b,o=b+(u8[b]?52:40),a=dv.getInt32(o),p=dv.getInt32(o+4),c=dv.getInt32(o+12),d=dv.getInt32(o+16);
+  if(!p&&!c&&a>0&&d>0)return 0;if(!a&&!d&&p>0&&c<0)return 90;if(!p&&!c&&a<0&&d<0)return 180;if(!a&&!d&&p<0&&c>0)return 270;return null}
 /* 영상 프레임 공급: at(m) = 미디어 시각 m에 가장 가까운 프레임 (필요하면 키프레임으로 건너뜀) */
 function vSource(file,vt,cfg){
   const SY=[];for(let i=0;i<vt.n;i++)if(!vt.sync||vt.sync[i])SY.push(i);
@@ -2103,10 +2224,16 @@ async function pickAEnc(sr,nc){
   return null;
 }
 /* 한 장면 그리기 (영상/이미지/제목 + 그림 + 이름 + 자막 + 페이드) */
+/* 프레임을 회전(rot)해서 화면비 ar 상자에 맞춰(남는 곳은 검게) 그림. ar 없으면 화면 전체 */
+function drawFr(cx,fr,W,H,rot,ar){
+  let bw=W,bh=H;if(ar){if(W/H>ar)bw=H*ar;else bh=W/ar}
+  if(!rot){cx.drawImage(fr,(W-bw)/2,(H-bh)/2,bw,bh);return}
+  cx.save();cx.translate(W/2,H/2);cx.rotate(rot*Math.PI/180);const sw=rot%180?bh:bw,sh=rot%180?bw:bh;cx.drawImage(fr,-sw/2,-sh/2,sw,sh);cx.restore();
+}
 function drawOut(cx,lx,lc,W,H,o){
   cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.fillStyle='#000';cx.fillRect(0,0,W,H);
   cx.save();if(o.z){cx.translate(o.z.x*W,o.z.y*H);cx.scale(o.z.s,o.z.s)}
-  if(o.slide)drawSlide(cx,W,H,o.slide);else if(o.fr)cx.drawImage(o.fr,0,0,W,H);
+  if(o.slide)drawSlide(cx,W,H,o.slide);else if(o.fr)drawFr(cx,o.fr,W,H,o.rot||0,o.ar||0);
   if(o.shp&&o.shp.length){paintLayer(lx,o.shp,W,H);cx.drawImage(lc,0,0,W,H)}
   cx.restore();
   if(o.name)drawName(cx,W,H,o.name);
@@ -2182,52 +2309,64 @@ async function fastMake(items,name,kind){
   const auto=$('#autoSlow').checked,showNm=$('#showName').checked,SG=SEGS();
   const plan=items.map(it=>planOne(it,auto,SG)).filter(p=>p.L>.02&&p.P.length);
   if(!plan.length){toast('만들 내용이 없습니다');return'cancel'}
-  const needV=plan.some(p=>p.it.k==='clip'||p.it.k==='snap');
-  let idx=null,vt=null,at=null,vcfg=null,acfg=null;
-  if(needV){
-    if(!S.file||!/\.(mp4|m4v|mov)$/i.test(S.file.name)){FR.why='mp4·mov가 아닌 영상은 빠르게 만들 수 없어';return'fallback'}
-    try{idx=await mp4Index(S.file)}catch(e){FR.why='이 영상 구조는 빠르게 만들 수 없어';return'fallback'}
-    vt=idx.TR.find(t=>t.typ==='vide');at=idx.TR.find(t=>t.typ==='soun');
-    vcfg=vt&&trackCfg(idx.u8,vt);
-    if(!vcfg||rotated(idx.u8,vt)){FR.why='이 영상 형식은 빠르게 만들 수 없어';return'fallback'}
-    try{if(!(await VideoDecoder.isConfigSupported(vcfg)).supported)throw 0}catch(e){FR.why='이 영상 압축 형식은 빠르게 만들 수 없어';return'fallback'}
-    if(at&&window.AudioDecoder){acfg=trackCfg(idx.u8,at);if(acfg)try{if(!(await AudioDecoder.isConfigSupported(acfg)).supported)acfg=null}catch(e){acfg=null}}
+  /* 영상 공급원: '' = 경기 영상, fk = 내 영상 파일 */
+  const needV=plan.some(p=>needMain(p.it)),xks=[...new Set(plan.map(p=>itFk(p.it)).filter(Boolean))],SRC=new Map();
+  async function prep(key,file,label){
+    const pre=label?`내 영상 '${label}' — `:'';
+    if(!file||!/\.(mp4|m4v|mov)$/i.test(file.name||label)){FR.why=pre+'mp4·mov가 아닌 영상은 빠르게 만들 수 없어';return false}
+    let idx;try{idx=await mp4Index(file)}catch(e){FR.why=pre+'이 영상 구조는 빠르게 만들 수 없어';return false}
+    const vt=idx.TR.find(t=>t.typ==='vide'),at=idx.TR.find(t=>t.typ==='soun'),vcfg=vt&&trackCfg(idx.u8,vt),rot=vt?rotOf(idx.u8,vt):null;
+    if(!vcfg||rot==null){FR.why=pre+'이 영상 형식은 빠르게 만들 수 없어';return false}
+    try{if(!(await VideoDecoder.isConfigSupported(vcfg)).supported)throw 0}catch(e){FR.why=pre+'이 영상 압축 형식은 빠르게 만들 수 없어';return false}
+    let acfg=null;if(at&&window.AudioDecoder){acfg=trackCfg(idx.u8,at);if(acfg)try{if(!(await AudioDecoder.isConfigSupported(acfg)).supported)acfg=null}catch(e){acfg=null}}
+    const v=key&&S.deck.find(x=>x.k==='vid'&&x.fk===key&&x.w),cw=vcfg.codedWidth||16,ch=vcfg.codedHeight||9;
+    SRC.set(key,{file,vt,at,vcfg,acfg,rot,label,ar:key?(v?v.w/v.h:rot%180?ch/cw:cw/ch):0,src:null});return true;
   }
-  const vw=vid.videoWidth||(vcfg&&vcfg.codedWidth)||1280,vh=vid.videoHeight||(vcfg&&vcfg.codedHeight)||720,k=Math.min(1,1920/vw,1920/vh);
-  const W=Math.max(16,Math.round(vw*k/2)*2),H=Math.max(16,Math.round(vh*k/2)*2);
+  if(needV&&!await prep('',S.file,''))return'fallback';
+  for(const fk of xks){const x=XF.get(fk);if(!x){toast('연결되지 않은 영상 파일이 있습니다 — 목록에서 [파일 다시 연결]');return'cancel'}if(!await prep(fk,x.file,x.file.name||fk.split('|')[0]))return'fallback'}
+  const M=SRC.get('');
+  let vw=vid.videoWidth||(M&&(M.rot%180?M.vcfg.codedHeight:M.vcfg.codedWidth))||0,vh=vid.videoHeight||(M&&(M.rot%180?M.vcfg.codedWidth:M.vcfg.codedHeight))||0;
+  if(!vw||!vh){const x=xks.length&&SRC.get(xks[0]),v=x&&S.deck.find(y=>y.k==='vid'&&y.fk===xks[0]&&y.w);if(v){vw=v.w;vh=v.h}else if(x){vw=x.rot%180?x.vcfg.codedHeight:x.vcfg.codedWidth;vh=x.rot%180?x.vcfg.codedWidth:x.vcfg.codedHeight}}
+  if(!vw||!vh){vw=1280;vh=720}
+  const k=Math.min(1,1920/vw,1920/vh),W=Math.max(16,Math.round(vw*k/2)*2),H=Math.max(16,Math.round(vh*k/2)*2);
   const venc=await pickVEnc(W,H);if(!venc){FR.why='이 컴퓨터에서 H.264 압축을 쓸 수 없어';return'fallback'}
-  const wantA=!!(acfg&&plan.some(p=>p.P.some(x=>x.k==='play'&&x.rate===1)));
-  const aenc=wantA?await pickAEnc(acfg.sampleRate,acfg.numberOfChannels):null;
-  const notes=[];if(at&&!acfg)notes.push('원본 소리 형식을 읽지 못해 소리 없이 만들었습니다');else if(wantA&&!aenc)notes.push('이 브라우저는 소리 압축을 못 해 소리 없이 만들었습니다');
+  const srcOf=it=>SRC.get(itFk(it)||'')||null,AS=[...SRC.values()].filter(x=>x.acfg);
+  const wantA=plan.some(p=>{const x=srcOf(p.it);return x&&x.acfg&&p.P.some(q=>q.k==='play'&&q.rate===1)});
+  const a0=(M&&M.acfg)||(AS[0]&&AS[0].acfg);
+  const aenc=wantA?await pickAEnc(a0.sampleRate,Math.max(...AS.map(x=>x.acfg.numberOfChannels||2))):null;
+  const notes=[];
+  if(M&&M.at&&!M.acfg)notes.push(xks.length?'경기 영상의 소리 형식을 읽지 못해 그 부분은 소리 없이 만들었습니다':'원본 소리 형식을 읽지 못해 소리 없이 만들었습니다');
+  for(const x of SRC.values())if(x.label&&x.at&&!x.acfg)notes.push(`'${x.label}'의 소리 형식을 읽지 못했습니다`);
+  if(wantA&&!aenc)notes.push('이 브라우저는 소리 압축을 못 해 소리 없이 만들었습니다');
   await Promise.all(plan.filter(p=>p.it.k==='img').map(p=>{const im=imgOf(p.it.src);return im.complete&&im.naturalWidth?0:im.decode?im.decode().catch(()=>{}):0}));
   try{await document.fonts.ready}catch(e){}
   const total=plan.reduce((s,p)=>s+Math.max(1,Math.round(p.L*FPS)),0),T0=performance.now();
   Object.assign(FR,{on:true,cancel:false,kind,p:0});renderRecUI();
   toast(kind==='render'?`빠르게 만드는 중 — ${plan.length}개 · 영상 ${fmtDur(total/FPS)} 분량 (버튼을 다시 누르면 취소)`:`클립 영상 만드는 중… (${fmtDur(total/FPS)} 분량)`);
-  const V=[],A=[];let vDesc=null,aDesc=null,err=null,src=null,ve=null,ae=null,aFail=false;
+  const V=[],A=[];let vDesc=null,aDesc=null,err=null,ve=null,ae=null,aFail=false;
+  const vsrc=x=>x.src||(x.src=vSource(x.file,x.vt,x.vcfg));
   try{
     ve=new VideoEncoder({output:(c,m)=>{if(!vDesc&&m&&m.decoderConfig&&m.decoderConfig.description)vDesc=u8of(m.decoderConfig.description);const b=new Uint8Array(c.byteLength);c.copyTo(b);V.push({b,key:c.type==='key',ts:c.timestamp})},error:e=>{err=e}});
     ve.configure(venc);
     if(aenc){ae=new AudioEncoder({output:(c,m)=>{if(!aDesc&&m&&m.decoderConfig&&m.decoderConfig.description)aDesc=u8of(m.decoderConfig.description);const b=new Uint8Array(c.byteLength);c.copyTo(b);A.push({b,ts:c.timestamp,dur:c.duration})},error:e=>{err=e}});ae.configure(aenc)}
-    if(needV)src=vSource(S.file,vt,vcfg);
     const cv=document.createElement('canvas');cv.width=W;cv.height=H;const cx=cv.getContext('2d');
     const lc=document.createElement('canvas');lc.width=W;lc.height=H;const lx=lc.getContext('2d');
     const srO=aenc?aenc.sampleRate:0,nc=aenc?aenc.numberOfChannels:0,qWait=e=>new Promise(r=>{e.addEventListener('dequeue',r,{once:true});setTimeout(r,50)});
     let f=0,aPos=0;
     for(const pi of plan){
-      const it=pi.it,nF=Math.max(1,Math.round(pi.L*FPS)),f0=f,Lo=nF/FPS,ev=it.k==='clip'?findEv(it.ev):null;
-      const nmT=it.k==='clip'&&showNm?(ev?{name:nm(ev),sub:[kwText(ev.kw),plText(ev)].filter(Boolean).join(' · '),c:catOf(ev.cat).color}:{name:it.code,sub:'',c:catOf(it.cat).color}):null;
+      const it=pi.it,nF=Math.max(1,Math.round(pi.L*FPS)),f0=f,Lo=nF/FPS,ev=it.k==='clip'?findEv(it.ev):null,SX=srcOf(it);
+      const nmT=it.k==='vid'&&showNm?{name:it.name,sub:'',c:XCOL}:it.k==='clip'&&showNm?(ev?{name:nm(ev),sub:[kwText(ev.kw),plText(ev)].filter(Boolean).join(' · '),c:catOf(ev.cat).color}:{name:it.code,sub:'',c:catOf(it.cat).color}):null;
       const fadeAt=tl=>{let op=0;if(it.fi&&tl<FD)op=1-tl/FD;if(it.fo&&Lo-tl<FD)op=Math.max(op,1-Math.max(0,Lo-tl)/FD);return clamp(op,0,1)};
       for(let j=0;j<nF;j++,f++){
         if(FR.cancel)throw new Error('cancel');if(err)throw err;
         const tl=j/FPS;let pc=pi.P[pi.P.length-1];for(const p of pi.P)if(tl<p.T0+p.d){pc=p;break}
         let fr=null,m=null,shp=null,z=null,slide=null;
-        if(pc.k==='play'){m=Math.min(pc.m1,pc.m0+(tl-pc.T0)*pc.rate);fr=await src.at(m)}
-        else if(pc.k==='hold'){m=pc.m;fr=await src.at(m);shp=pc.key.shapes;z=pc.key.z}
-        else if(pc.k==='snap'){fr=await src.at(it.t);shp=it.shapes;z=it.z}
+        if(pc.k==='play'){m=Math.min(pc.m1,pc.m0+(tl-pc.T0)*pc.rate);fr=await vsrc(SX).at(m)}
+        else if(pc.k==='hold'){m=pc.m;fr=await vsrc(SX).at(m);shp=pc.key.shapes;z=pc.key.z}
+        else if(pc.k==='snap'){fr=await vsrc(SX).at(it.t);shp=it.shapes;z=it.z}
         else{slide=it;shp=it.shapes;z=it.z}
-        const cp=m!=null&&S.caps.find(c=>m>=c.a&&m<c.b);
-        drawOut(cx,lx,lc,W,H,{fr,slide,shp,z,name:nmT,cap:cp?cp.text:null,fade:fadeAt(tl)});
+        const cp=m!=null&&it.k==='clip'&&S.caps.find(c=>m>=c.a&&m<c.b);
+        drawOut(cx,lx,lc,W,H,{fr,rot:SX?SX.rot:0,ar:SX?SX.ar:0,slide,shp,z,name:nmT,cap:cp?cp.text:null,fade:fadeAt(tl)});
         while(ve.encodeQueueSize>4)await qWait(ve);
         const vf=new VideoFrame(cv,{timestamp:Math.round(f*1e6/FPS),duration:Math.round(1e6/FPS)});
         ve.encode(vf,{keyFrame:f%(FPS*2)===0});vf.close();
@@ -2236,8 +2375,8 @@ async function fastMake(items,name,kind){
       if(ae){
         const aEnd=Math.round((f0+nF)/FPS*srO),n=aEnd-aPos,buf=Array.from({length:nc},()=>new Float32Array(n));
         for(const p of pi.P){
-          if(p.k!=='play'||p.rate!==1)continue;
-          let r=null;try{r=await aPCM(S.file,at,acfg,p.m0,p.m1)}catch(e){aFail=true}
+          if(p.k!=='play'||p.rate!==1||!SX||!SX.acfg)continue;
+          let r=null;try{r=await aPCM(SX.file,SX.at,SX.acfg,p.m0,p.m1)}catch(e){aFail=true}
           if(!r)continue;const o=Math.round(p.T0*srO);
           for(let c=0;c<nc;c++){const x=resamp(r.ch[Math.min(c,r.ch.length-1)],srO/r.sr),L=Math.max(0,Math.min(x.length,n-o));if(L)buf[c].set(x.subarray(0,L),o)}
         }
@@ -2262,7 +2401,7 @@ async function fastMake(items,name,kind){
     if(e&&e.message==='cancel'){toast('만들기를 취소했습니다');return'cancel'}
     console.warn('fast render failed',e);FR.why='빠르게 만들지 못해서';return'fallback';
   }finally{
-    if(src)src.close();for(const x of[ve,ae])if(x&&x.state!=='closed')try{x.close()}catch(e){}
+    for(const x of SRC.values())if(x.src)x.src.close();for(const x of[ve,ae])if(x&&x.state!=='closed')try{x.close()}catch(e){}
     FR.on=false;FR.cancel=false;FR.kind=null;renderRecUI();
   }
 }
@@ -2429,16 +2568,17 @@ addEventListener('keydown',ev=>{
     case'PageDown':ev.preventDefault();if(isPresent())playItem(S.di+1);else jumpEv(1);return;
     case'PageUp':ev.preventDefault();if(isPresent())playItem(S.di-1);else jumpEv(-1);return;
     case'Enter':if(cur&&cur.t==='poly'){ev.preventDefault();finishPoly()}else if(!isPresent()&&!S.trimEdit&&!ev.repeat){ev.preventDefault();editTarget()}return;
-    case'BracketLeft':setSlowIn();return;
-    case'BracketRight':setSlowOut();return;
+    case'BracketLeft':if(S.xv){xvNo();return}setSlowIn();return;
+    case'BracketRight':if(S.xv){xvNo();return}setSlowOut();return;
     case'Delete':case'Backspace':
       if(sel!=null){shapes.splice(sel,1);sel=null;render();return}
       if(ev.code==='Delete'&&S.sel!=null&&!isPresent()){S.events=S.events.filter(x=>x.id!==S.sel);S.sel=null;save();renderAll();toast('삭제했습니다')}return;
     case'Escape':
       if(cur){cur=null;render()}else if(sel!=null){sel=null;render()}else if(!$('#qp').hidden){S.qpId=null;renderQP()}else if(Z.s!==1)resetZoom();else if(tool!=='none')setTool('none');else if(isPresent())present(false);return;
   }
+  if(S.xv&&!ev.shiftKey&&['KeyV','KeyJ','BracketLeft','BracketRight'].includes(ev.code)){ev.preventDefault();xvNo();return}
   if(ev.code==='KeyV'&&!ev.shiftKey){replay();return}
-  if(ev.code==='KeyK'&&!ev.shiftKey){ev.preventDefault();keyframe();return}
+  if(ev.code==='KeyK'&&!ev.shiftKey){ev.preventDefault();S.xv?snapNow():keyframe();return}
   if(ev.code==='KeyJ'&&!ev.shiftKey){ev.preventDefault();caption();return}
   if(isPresent()&&ev.code==='KeyP'&&!ev.shiftKey){ev.preventDefault();snapNow();return}
   if(isPresent()||S.trimEdit)return;
@@ -2912,7 +3052,7 @@ load();cleanKw();
 if(S.events.length)$('#empty').hidden=true;
 renderPanel();renderAll();renderDeck();fit();requestAnimationFrame(tick);
 /* 자동 시험용 (화면 동작에는 영향 없음) */
-Object.defineProperty(window,'__cn',{get:()=>({S,TV,target:target(),findEv,clipItem,save,vid})});
+Object.defineProperty(window,'__cn',{get:()=>({S,TV,target:target(),findEv,clipItem,save,vid,xv,XF,idbKeys,xfGC,renderDeck})});
 }
 </script>
 </body>
